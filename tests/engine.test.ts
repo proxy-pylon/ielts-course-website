@@ -1,0 +1,260 @@
+import { describe, expect, it } from "vitest";
+import {
+  checkAnswer,
+  formatPunctuatedSentence,
+  getEvidenceSegments,
+} from "@/lib/engine/grade";
+import {
+  calculateRollingSkillLevel,
+  getMissedQuestionIds,
+  getRecentLessonAccuracy,
+  getUnitStats,
+  updateStreak,
+} from "@/lib/engine/mastery";
+import { pickNextEndlessItem, type PracticeItem } from "@/lib/engine/selector";
+import { mergeGuestProgress } from "@/lib/storage/remote-repo";
+import { buildLessonsMapFromAttempts } from "@/lib/storage/supabase-repo";
+import { getAllLessons } from "@/lib/content-loader";
+import type { QuestionAttempt, UserProgressState } from "@/types";
+
+describe("grading engine", () => {
+  const allQuestions = getAllLessons().flatMap((l) => l.questions);
+
+  it("grades TFNG, MCQ, Cloze, and Punctuation questions accurately", () => {
+    const tfng = allQuestions.find((q) => q.type === "tfng")!;
+    expect(checkAnswer(tfng, tfng.answer)).toBe(true);
+    expect(checkAnswer(tfng, tfng.answer.toLowerCase())).toBe(true);
+    expect(checkAnswer(tfng, "INVALID")).toBe(false);
+
+    const mcq = allQuestions.find((q) => q.type === "mcq")!;
+    expect(checkAnswer(mcq, mcq.answerId)).toBe(true);
+    expect(checkAnswer(mcq, "wrong-choice")).toBe(false);
+
+    const cloze = allQuestions.find((q) => q.type === "cloze")!;
+    expect(checkAnswer(cloze, cloze.answer)).toBe(true);
+    expect(checkAnswer(cloze, "incorrect")).toBe(false);
+
+    const punc = allQuestions.find((q) => q.type === "punctuation")!;
+    expect(checkAnswer(punc, punc.answer)).toBe(true);
+    expect(checkAnswer(punc, "???")).toBe(false);
+  });
+
+  it("splits passage into highlighted evidence segments", () => {
+    const segments = getEvidenceSegments(
+      "Alpha beta gamma delta.",
+      "beta gamma"
+    );
+    expect(segments).toEqual([
+      { text: "Alpha ", highlighted: false },
+      { text: "beta gamma", highlighted: true },
+      { text: " delta.", highlighted: false },
+    ]);
+  });
+
+  it("formats punctuated sentences cleanly", () => {
+    expect(formatPunctuatedSentence("Hello", ",", "world.")).toBe(
+      "Hello, world."
+    );
+    expect(formatPunctuatedSentence("Subject", "", "verb.")).toBe(
+      "Subject verb."
+    );
+    expect(formatPunctuatedSentence("First", "—", "second.")).toBe(
+      "First — second."
+    );
+  });
+});
+
+describe("endless selector & progress stats", () => {
+  const makeAttempt = (
+    questionId: string,
+    isCorrect: boolean,
+    answeredAt = "2026-12-29T10:00:00Z"
+  ): QuestionAttempt => ({
+    questionId,
+    lessonSlug: "clauses-and-agreement",
+    unitSlug: "grammar",
+    isCorrect,
+    usedHint: false,
+    answeredAt,
+  });
+
+  it("computes rolling skill level from recent attempts", () => {
+    expect(calculateRollingSkillLevel([])).toBe("not-started");
+    expect(calculateRollingSkillLevel([makeAttempt("q1", false)])).toBe(
+      "attempted"
+    );
+    expect(
+      calculateRollingSkillLevel([
+        makeAttempt("q1", true),
+        makeAttempt("q2", false),
+      ])
+    ).toBe("familiar");
+    expect(
+      calculateRollingSkillLevel([
+        makeAttempt("q1", true),
+        makeAttempt("q2", true),
+        makeAttempt("q3", true),
+        makeAttempt("q4", false),
+      ])
+    ).toBe("proficient");
+    expect(
+      calculateRollingSkillLevel([
+        makeAttempt("q1", true),
+        makeAttempt("q2", true),
+        makeAttempt("q3", true),
+        makeAttempt("q4", true),
+        makeAttempt("q5", true),
+        makeAttempt("q6", true),
+      ])
+    ).toBe("mastered");
+  });
+
+  it("computes unit answered count and accuracy", () => {
+    const stats = getUnitStats("grammar", [
+      makeAttempt("q1", true),
+      makeAttempt("q2", true),
+      makeAttempt("q3", false),
+    ]);
+    expect(stats).toEqual({ answered: 3, accuracy: 67 });
+  });
+
+  it("computes accuracy over the most recent 10 answers for a lesson", () => {
+    expect(
+      getRecentLessonAccuracy("grammar", "clauses-and-agreement", [])
+    ).toBeNull();
+
+    // 2 older misses followed by 10 correct answers → rolling last-10 accuracy is 100% (10/10)
+    const attempts: QuestionAttempt[] = [
+      makeAttempt("q1", false),
+      makeAttempt("q2", false),
+      ...Array.from({ length: 10 }, (_, i) => makeAttempt(`q${i + 3}`, true)),
+    ];
+    expect(
+      getRecentLessonAccuracy("grammar", "clauses-and-agreement", attempts)
+    ).toEqual({ count: 10, correct: 10, percent: 100 });
+  });
+
+  it("endless selector prioritizes unseen items and avoids recent repeats", () => {
+    const grammarLesson = getAllLessons().find((l) => l.unitSlug === "grammar")!;
+    const pool: PracticeItem[] = grammarLesson.questions.map((question) => ({
+      question,
+      unitSlug: grammarLesson.unitSlug,
+      lessonSlug: grammarLesson.slug,
+    }));
+
+    const attempts: QuestionAttempt[] = pool
+      .slice(0, pool.length - 1)
+      .map((item) => makeAttempt(item.question.id, true));
+    const lastUnseenId = pool[pool.length - 1].question.id;
+
+    const picked = pickNextEndlessItem(
+      pool,
+      attempts,
+      [pool[0].question.id],
+      () => 0.1
+    );
+    expect(picked?.question.id).toBe(lastUnseenId);
+
+    // Never repeats immediately when pool has multiple items
+    const nextAfter = pickNextEndlessItem(
+      pool,
+      pool.map((i) => makeAttempt(i.question.id, true)),
+      [lastUnseenId],
+      () => 0.2
+    );
+    expect(nextAfter).not.toBeNull();
+    expect(nextAfter?.question.id).not.toBe(lastUnseenId);
+  });
+
+  it("tracks consecutive daily streaks accurately", () => {
+    expect(updateStreak(0, null, "2026-12-29")).toEqual({
+      streakDays: 1,
+      lastActiveDate: "2026-12-29",
+    });
+    expect(updateStreak(3, "2026-12-28", "2026-12-29")).toEqual({
+      streakDays: 4,
+      lastActiveDate: "2026-12-29",
+    });
+    expect(updateStreak(3, "2026-12-29", "2026-12-29")).toEqual({
+      streakDays: 3,
+      lastActiveDate: "2026-12-29",
+    });
+    expect(updateStreak(5, "2026-12-20", "2026-12-29")).toEqual({
+      streakDays: 1,
+      lastActiveDate: "2026-12-29",
+    });
+  });
+
+  it("removes questions from missed list once answered correctly later", () => {
+    const missed = getMissedQuestionIds([
+      makeAttempt("q1", false, "2026-12-29T10:00:00Z"),
+      makeAttempt("q2", false, "2026-12-29T10:01:00Z"),
+      makeAttempt("q1", true, "2026-12-29T10:05:00Z"),
+    ]);
+    expect(missed).toEqual(["q2"]);
+  });
+
+  it("merges guest localStorage progress into a remote account state", () => {
+    const local: UserProgressState = {
+      version: 1,
+      userId: null,
+      lessons: {
+        "grammar/clauses-and-agreement": {
+          lessonSlug: "clauses-and-agreement",
+          unitSlug: "grammar",
+          mastery: "mastered",
+          bestScore: 100,
+          attemptsCount: 6,
+          totalAnswered: 6,
+          totalCorrect: 6,
+          lastPracticedAt: "2026-12-29T12:00:00Z",
+        },
+      },
+      attempts: [],
+      streakDays: 4,
+      lastActiveDate: "2026-12-29",
+    };
+    const remote: UserProgressState = {
+      version: 1,
+      userId: "user-123",
+      lessons: {
+        "grammar/clauses-and-agreement": {
+          lessonSlug: "clauses-and-agreement",
+          unitSlug: "grammar",
+          mastery: "familiar",
+          bestScore: 70,
+          attemptsCount: 2,
+          totalAnswered: 2,
+          totalCorrect: 1,
+          lastPracticedAt: "2026-12-28T12:00:00Z",
+        },
+      },
+      attempts: [],
+      streakDays: 2,
+      lastActiveDate: "2026-12-28",
+    };
+
+    const merged = mergeGuestProgress(local, remote);
+    expect(merged.userId).toBe("user-123");
+    expect(merged.lessons["grammar/clauses-and-agreement"].mastery).toBe(
+      "mastered"
+    );
+    expect(merged.lessons["grammar/clauses-and-agreement"].totalAnswered).toBe(
+      6
+    );
+    expect(merged.streakDays).toBe(4);
+  });
+
+  it("reconstructs per-lesson progress cleanly from remote attempt rows", () => {
+    const lessonsMap = buildLessonsMapFromAttempts([
+      makeAttempt("q1", true, "2026-12-29T10:00:00Z"),
+      makeAttempt("q2", false, "2026-12-29T10:01:00Z"),
+      makeAttempt("q3", true, "2026-12-29T10:02:00Z"),
+      makeAttempt("q4", true, "2026-12-29T10:03:00Z"),
+    ]);
+    const entry = lessonsMap["grammar/clauses-and-agreement"];
+    expect(entry.totalAnswered).toBe(4);
+    expect(entry.totalCorrect).toBe(3);
+    expect(entry.mastery).toBe("proficient");
+  });
+});

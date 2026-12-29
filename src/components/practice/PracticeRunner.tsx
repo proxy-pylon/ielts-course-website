@@ -1,0 +1,473 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  BookMarked,
+  CheckCircle2,
+  Flame,
+  Lightbulb,
+  RotateCcw,
+  XCircle,
+} from "lucide-react";
+import { useProgress } from "@/hooks/use-progress";
+import {
+  checkAnswer,
+  getCorrectAnswerDisplay,
+} from "@/lib/engine/grade";
+import {
+  pickNextEndlessItem,
+  type PracticeItem,
+} from "@/lib/engine/selector";
+import { TfngQuestion } from "./questions/TfngQuestion";
+import { McqQuestion } from "./questions/McqQuestion";
+import { ClozeQuestion } from "./questions/ClozeQuestion";
+import { PunctuationQuestion } from "./questions/PunctuationQuestion";
+import { cn } from "@/lib/utils";
+import type { Lesson, Question } from "@/types";
+
+export type { PracticeItem };
+
+interface PracticeRunnerProps {
+  title: string;
+  backHref: string;
+  backLabel: string;
+  items: PracticeItem[];
+  studyTip?: Lesson["studyTip"];
+  mode: "endless" | "review";
+}
+
+const DIFFICULTY_LABEL: Record<Question["difficulty"], string> = {
+  foundation: "Band 6.5",
+  "band-7": "Band 7.5",
+  "band-8-plus": "Band 8.5+",
+};
+
+export function PracticeRunner({
+  title,
+  backHref,
+  backLabel,
+  items,
+  studyTip,
+  mode,
+}: PracticeRunnerProps) {
+  const { progress, isLoaded, recordAttempt } = useProgress();
+
+  const [currentItem, setCurrentItem] = useState<PracticeItem | null>(
+    items[0] ?? null
+  );
+  const [reviewQueue, setReviewQueue] = useState<PracticeItem[]>(items);
+  const [reviewIndex, setReviewIndex] = useState(0);
+  const [recentIds, setRecentIds] = useState<string[]>(
+    items[0] ? [items[0].question.id] : []
+  );
+
+  const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
+  const [isChecked, setIsChecked] = useState(false);
+  const [hintsShown, setHintsShown] = useState(0);
+  const [showStudyTip, setShowStudyTip] = useState(false);
+
+  const [sessionSolved, setSessionSolved] = useState(0);
+  const [sessionCorrect, setSessionCorrect] = useState(0);
+  const [currentStreak, setCurrentStreak] = useState(0);
+  const [lastIsCorrect, setLastIsCorrect] = useState<boolean | null>(null);
+  const [showSummary, setShowSummary] = useState(false);
+
+  const initializedEndlessRef = useRef(false);
+
+  useEffect(() => {
+    if (mode !== "endless" || !isLoaded || initializedEndlessRef.current) {
+      return;
+    }
+    initializedEndlessRef.current = true;
+    const first = pickNextEndlessItem(items, progress.attempts, []);
+    if (first) {
+      setCurrentItem(first);
+      setRecentIds([first.question.id]);
+    }
+  }, [mode, isLoaded, items, progress.attempts]);
+
+  const activeItem =
+    mode === "endless" ? currentItem : reviewQueue[reviewIndex] ?? null;
+  const currentQuestion = activeItem?.question;
+  const canCheck = selectedAnswer !== null && !isChecked;
+
+  const handleCheck = useCallback(() => {
+    if (!activeItem || selectedAnswer === null || isChecked) return;
+
+    const isCorrect = checkAnswer(activeItem.question, selectedAnswer);
+    const usedHint = hintsShown > 0;
+    const answeredAt = new Date().toISOString();
+
+    recordAttempt({
+      questionId: activeItem.question.id,
+      lessonSlug: activeItem.lessonSlug,
+      unitSlug: activeItem.unitSlug,
+      isCorrect,
+      usedHint,
+      answeredAt,
+    });
+
+    setIsChecked(true);
+    setLastIsCorrect(isCorrect);
+    setSessionSolved((n) => n + 1);
+    if (isCorrect) {
+      setSessionCorrect((n) => n + 1);
+      setCurrentStreak((s) => s + 1);
+    } else {
+      setCurrentStreak(0);
+    }
+  }, [activeItem, selectedAnswer, isChecked, hintsShown, recordAttempt]);
+
+  const handleNext = useCallback(() => {
+    if (!isChecked) return;
+
+    setSelectedAnswer(null);
+    setIsChecked(false);
+    setLastIsCorrect(null);
+    setHintsShown(0);
+
+    if (mode === "review") {
+      if (reviewIndex + 1 < reviewQueue.length) {
+        setReviewIndex((i) => i + 1);
+      } else {
+        setShowSummary(true);
+      }
+      return;
+    }
+
+    const next = pickNextEndlessItem(items, progress.attempts, recentIds);
+    if (next) {
+      setCurrentItem(next);
+      setRecentIds((prev) => [...prev.slice(-20), next.question.id]);
+    }
+  }, [
+    isChecked,
+    mode,
+    reviewIndex,
+    reviewQueue.length,
+    items,
+    progress.attempts,
+    recentIds,
+  ]);
+
+  const handleContinueEndless = () => {
+    setShowSummary(false);
+    if (mode === "endless" && isChecked) {
+      handleNext();
+    } else if (mode === "review") {
+      setReviewQueue(items);
+      setReviewIndex(0);
+      setSelectedAnswer(null);
+      setIsChecked(false);
+      setLastIsCorrect(null);
+      setHintsShown(0);
+    }
+  };
+
+  if (!activeItem || !currentQuestion) {
+    return null;
+  }
+
+  const sessionAccuracy =
+    sessionSolved > 0 ? Math.round((sessionCorrect / sessionSolved) * 100) : 0;
+
+  if (showSummary) {
+    return (
+      <div className="mx-auto max-w-xl px-4 py-12 sm:px-6">
+        <div className="rounded-2xl border border-slate-200 bg-white p-7 text-center shadow-xs sm:p-9">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+            <Award className="h-6 w-6" />
+          </div>
+          <h1 className="mt-4 text-xl font-bold text-slate-900">
+            Session Recap
+          </h1>
+          <p className="mt-1 text-sm text-slate-500">{title}</p>
+
+          <div className="mt-6 grid grid-cols-3 gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+            <div>
+              <p className="text-xs font-medium text-slate-500">Solved</p>
+              <p className="mt-1 text-2xl font-bold text-slate-900">
+                {sessionSolved}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs font-medium text-slate-500">Correct</p>
+              <p className="mt-1 text-2xl font-bold text-slate-900">
+                {sessionCorrect}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs font-medium text-slate-500">Accuracy</p>
+              <p className="mt-1 text-2xl font-bold text-slate-900">
+                {sessionSolved > 0 ? `${sessionAccuracy}%` : "—"}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            {mode === "endless" && (
+              <button
+                type="button"
+                onClick={handleContinueEndless}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+              >
+                <RotateCcw className="h-4 w-4" />
+                <span>Keep Practicing</span>
+              </button>
+            )}
+            <Link
+              href={backHref}
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-blue-700"
+            >
+              <span>{backLabel}</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-6 pb-28 sm:px-6">
+      {/* Compact Top Bar */}
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <Link
+            href={backHref}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Back</span>
+          </Link>
+          <div>
+            <h1 className="text-sm font-bold text-slate-900 sm:text-base">
+              {title}
+            </h1>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+              <span className="font-medium text-slate-600">
+                {currentQuestion.skillTag}
+              </span>
+              <span>·</span>
+              <span>{DIFFICULTY_LABEL[currentQuestion.difficulty]}</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2.5">
+          {studyTip && (
+            <button
+              type="button"
+              onClick={() => setShowStudyTip((v) => !v)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-700"
+            >
+              <BookMarked className="h-3.5 w-3.5 text-blue-600" />
+              <span>{showStudyTip ? "Hide tips" : "Tips"}</span>
+            </button>
+          )}
+
+          <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700">
+            {mode === "review" ? (
+              <span>
+                {reviewIndex + 1} / {reviewQueue.length}
+              </span>
+            ) : (
+              <>
+                <span>Solved: {sessionSolved}</span>
+                {sessionSolved > 0 && (
+                  <>
+                    <span className="text-slate-300">·</span>
+                    <span className="text-emerald-700">{sessionAccuracy}%</span>
+                  </>
+                )}
+                {currentStreak >= 2 && (
+                  <>
+                    <span className="text-slate-300">·</span>
+                    <span className="inline-flex items-center gap-0.5 text-amber-600">
+                      <Flame className="h-3.5 w-3.5" />
+                      {currentStreak}
+                    </span>
+                  </>
+                )}
+              </>
+            )}
+          </div>
+
+          {mode === "endless" && sessionSolved > 0 && (
+            <button
+              type="button"
+              onClick={() => setShowSummary(true)}
+              className="cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+            >
+              Finish
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Collapsible Tips */}
+      {studyTip && showStudyTip && (
+        <div className="mb-5 rounded-2xl border border-blue-200/80 bg-blue-50/70 p-4">
+          <ul className="space-y-1.5 text-sm text-blue-950">
+            {studyTip.bullets.map((b, i) => (
+              <li key={i} className="flex items-start gap-2">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* Question Renderer */}
+      <div>
+        {currentQuestion.type === "tfng" && (
+          <TfngQuestion
+            question={currentQuestion}
+            selected={selectedAnswer ?? ""}
+            isChecked={isChecked}
+            onSelect={(val) => setSelectedAnswer(val)}
+          />
+        )}
+        {currentQuestion.type === "mcq" && (
+          <McqQuestion
+            question={currentQuestion}
+            selected={selectedAnswer ?? ""}
+            isChecked={isChecked}
+            onSelect={(val) => setSelectedAnswer(val)}
+          />
+        )}
+        {currentQuestion.type === "cloze" && (
+          <ClozeQuestion
+            question={currentQuestion}
+            selected={selectedAnswer ?? ""}
+            isChecked={isChecked}
+            onSelect={(val) => setSelectedAnswer(val)}
+          />
+        )}
+        {currentQuestion.type === "punctuation" && (
+          <PunctuationQuestion
+            question={currentQuestion}
+            selected={selectedAnswer}
+            isChecked={isChecked}
+            onSelect={(val) => setSelectedAnswer(val)}
+          />
+        )}
+      </div>
+
+      {/* Progressive Hints */}
+      {!isChecked && currentQuestion.hints.length > 0 && (
+        <div className="mx-auto mt-5 max-w-3xl lg:max-w-none">
+          {hintsShown > 0 && (
+            <div className="mb-3 space-y-2">
+              {currentQuestion.hints.slice(0, hintsShown).map((hint, idx) => (
+                <div
+                  key={idx}
+                  className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-sm text-amber-950"
+                >
+                  <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                  <div>
+                    <span className="font-semibold">Hint {idx + 1}:</span>{" "}
+                    {hint}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {hintsShown < currentQuestion.hints.length && (
+            <button
+              type="button"
+              onClick={() => setHintsShown((h) => h + 1)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-amber-700 hover:bg-amber-50"
+            >
+              <Lightbulb className="h-4 w-4" />
+              <span>
+                {hintsShown === 0
+                  ? `Hint (1/${currentQuestion.hints.length})`
+                  : `Next hint (${hintsShown + 1}/${currentQuestion.hints.length})`}
+              </span>
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* Post-Check Explanation */}
+      {isChecked && lastIsCorrect !== null && (
+        <div
+          className={cn(
+            "mt-6 rounded-2xl border p-5 shadow-xs",
+            lastIsCorrect
+              ? "border-emerald-200 bg-emerald-50/90"
+              : "border-rose-200 bg-rose-50/90"
+          )}
+          role="status"
+          aria-live="polite"
+        >
+          <div className="flex items-start gap-3">
+            {lastIsCorrect ? (
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+            ) : (
+              <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
+            )}
+            <div className="space-y-1 text-sm">
+              <p
+                className={cn(
+                  "font-bold",
+                  lastIsCorrect ? "text-emerald-900" : "text-rose-900"
+                )}
+              >
+                {lastIsCorrect
+                  ? "Correct"
+                  : `Answer: ${getCorrectAnswerDisplay(currentQuestion)}`}
+              </p>
+              <p className="leading-relaxed text-slate-800">
+                {currentQuestion.explanation}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Sticky Bottom Action Bar */}
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-end px-4 py-3.5 sm:px-6">
+          <div className="flex items-center gap-3">
+            {!isChecked ? (
+              <button
+                type="button"
+                disabled={!canCheck}
+                onClick={handleCheck}
+                className={cn(
+                  "inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold shadow-xs transition-all",
+                  canCheck
+                    ? "cursor-pointer bg-blue-600 text-white hover:bg-blue-700"
+                    : "cursor-not-allowed bg-slate-200 text-slate-400"
+                )}
+              >
+                <span>Check Answer</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={handleNext}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-blue-700"
+              >
+                <span>
+                  {mode === "review" && reviewIndex + 1 >= reviewQueue.length
+                    ? "Finish Review"
+                    : "Next Question"}
+                </span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,76 @@
+-- Run this script once in Supabase Dashboard -> SQL Editor -> New query -> Run.
+-- It creates the two tables for synced IELTS progress and enables strict Row-Level Security.
+
+create table if not exists public.question_attempts (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  question_id text not null,
+  unit_slug text not null,
+  lesson_slug text not null,
+  is_correct boolean not null,
+  used_hint boolean not null default false,
+  answered_at timestamptz not null default now(),
+  constraint question_attempts_user_question_time_unique
+    unique (user_id, question_id, answered_at)
+);
+
+create index if not exists question_attempts_user_answered_idx
+  on public.question_attempts (user_id, answered_at desc);
+
+create table if not exists public.user_stats (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  streak_days integer not null default 0,
+  last_active_date text,
+  updated_at timestamptz not null default now()
+);
+
+-- Enable Row-Level Security (users can only read/write their own rows)
+alter table public.question_attempts enable row level security;
+alter table public.user_stats enable row level security;
+
+-- Grant table privileges to authenticated users (RLS still restricts every row to auth.uid() = user_id)
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.question_attempts to authenticated;
+grant select, insert, update, delete on public.user_stats to authenticated;
+
+drop policy if exists "Users can view own attempts" on public.question_attempts;
+create policy "Users can view own attempts"
+  on public.question_attempts for select
+  using (auth.uid() = user_id);
+
+drop policy if exists "Users can insert own attempts" on public.question_attempts;
+create policy "Users can insert own attempts"
+  on public.question_attempts for insert
+  with check (auth.uid() = user_id);
+
+drop policy if exists "Users can update own attempts" on public.question_attempts;
+create policy "Users can update own attempts"
+  on public.question_attempts for update
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+drop policy if exists "Users can delete own attempts" on public.question_attempts;
+create policy "Users can delete own attempts"
+  on public.question_attempts for delete
+  using (auth.uid() = user_id);
+
+drop policy if exists "Users can view own stats" on public.user_stats;
+create policy "Users can view own stats"
+  on public.user_stats for select
+  using (auth.uid() = user_id);
+
+drop policy if exists "Users can insert own stats" on public.user_stats;
+create policy "Users can insert own stats"
+  on public.user_stats for insert
+  with check (auth.uid() = user_id);
+
+drop policy if exists "Users can update own stats" on public.user_stats;
+create policy "Users can update own stats"
+  on public.user_stats for update
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+drop policy if exists "Users can delete own stats" on public.user_stats;
+create policy "Users can delete own stats"
+  on public.user_stats for delete
+  using (auth.uid() = user_id);

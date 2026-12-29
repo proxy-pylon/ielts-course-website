@@ -6,6 +6,8 @@ dist/
 build/
 .next/
 out/
+*.tsbuildinfo
+next-env.d.ts
 
 # Environment variables
 .env
@@ -25,3 +27,7 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+# Local reference PDFs & study materials
+*.pdf
+books-and-texts/
