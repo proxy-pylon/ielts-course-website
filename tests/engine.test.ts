@@ -14,6 +14,7 @@ import {
 import { pickNextEndlessItem, type PracticeItem } from "@/lib/engine/selector";
 import { mergeGuestProgress } from "@/lib/storage/remote-repo";
 import { buildLessonsMapFromAttempts } from "@/lib/storage/supabase-repo";
+import { generateGoogleNoncePair } from "@/lib/auth/google-nonce";
 import { getAllLessons } from "@/lib/content-loader";
 import type { QuestionAttempt, UserProgressState } from "@/types";
 
@@ -256,5 +257,12 @@ describe("endless selector & progress stats", () => {
     expect(entry.totalAnswered).toBe(4);
     expect(entry.totalCorrect).toBe(3);
     expect(entry.mastery).toBe("proficient");
+  });
+
+  it("generates a valid raw + SHA-256 hashed nonce pair for Google Identity Services", async () => {
+    const { rawNonce, hashedNonce } = await generateGoogleNoncePair();
+    expect(rawNonce).toMatch(/^[0-9a-f]{64}$/);
+    expect(hashedNonce).toMatch(/^[0-9a-f]{64}$/);
+    expect(hashedNonce).not.toBe(rawNonce);
   });
 });
