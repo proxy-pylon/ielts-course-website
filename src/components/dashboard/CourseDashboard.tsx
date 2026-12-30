@@ -38,48 +38,43 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
       : units.filter((u) => u.slug === activeFilter);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      {/* Editorial Minimalist Header */}
-      <section className="mb-8 flex flex-col gap-4 border-b border-neutral-200 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-neutral-800">
-        <div>
-          <h1 className="font-serif text-2xl font-semibold tracking-tight text-neutral-950 sm:text-3xl dark:text-white">
-            Your daily dose of IELTS improvement
-          </h1>
-          <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-neutral-500 tabular-nums sm:text-sm dark:text-neutral-400">
-            <span>
-              <strong className="font-semibold text-neutral-900 dark:text-neutral-100">
-                {totalAnswered}
-              </strong>{" "}
-              solved
-            </span>
-            <span className="text-neutral-300 dark:text-neutral-700">·</span>
-            <span>
-              <strong className="font-semibold text-neutral-900 dark:text-neutral-100">
-                {overallAccuracy !== null ? `${overallAccuracy}%` : "—"}
-              </strong>{" "}
-              accuracy
-            </span>
-            <span className="text-neutral-300 dark:text-neutral-700">·</span>
-            <span>
-              <strong className="font-semibold text-neutral-900 dark:text-neutral-100">
-                {isLoaded ? progress.streakDays : 0}d
-              </strong>{" "}
-              streak
-            </span>
-            {isLoaded && totalAnswered > 0 && (
-              <>
-                <span className="text-neutral-300 dark:text-neutral-700">·</span>
-                <button
-                  type="button"
-                  onClick={() => setConfirmResetOpen(true)}
-                  className="cursor-pointer font-medium text-neutral-400 underline-offset-4 transition-colors hover:text-neutral-800 hover:underline dark:text-neutral-500 dark:hover:text-neutral-200"
-                >
-                  Reset
-                </button>
-              </>
-            )}
-          </p>
-        </div>
+    <div className="mx-auto max-w-5xl px-4 py-7 sm:px-6">
+      {/* Compact Stats & Action Row */}
+      <section className="mb-7 flex flex-col gap-4 border-b border-neutral-200 pb-5 sm:flex-row sm:items-center sm:justify-between dark:border-neutral-800">
+        <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-neutral-500 tabular-nums sm:text-sm dark:text-neutral-400">
+          <span>
+            <strong className="font-semibold text-neutral-900 dark:text-neutral-100">
+              {totalAnswered}
+            </strong>{" "}
+            solved
+          </span>
+          <span className="text-neutral-300 dark:text-neutral-700">·</span>
+          <span>
+            <strong className="font-semibold text-neutral-900 dark:text-neutral-100">
+              {overallAccuracy !== null ? `${overallAccuracy}%` : "—"}
+            </strong>{" "}
+            accuracy
+          </span>
+          <span className="text-neutral-300 dark:text-neutral-700">·</span>
+          <span>
+            <strong className="font-semibold text-neutral-900 dark:text-neutral-100">
+              {isLoaded ? progress.streakDays : 0}d
+            </strong>{" "}
+            streak
+          </span>
+          {isLoaded && totalAnswered > 0 && (
+            <>
+              <span className="text-neutral-300 dark:text-neutral-700">·</span>
+              <button
+                type="button"
+                onClick={() => setConfirmResetOpen(true)}
+                className="cursor-pointer font-medium text-neutral-400 underline-offset-4 transition-colors hover:text-neutral-800 hover:underline dark:text-neutral-500 dark:hover:text-neutral-200"
+              >
+                Reset
+              </button>
+            </>
+          )}
+        </p>
 
         <div className="flex flex-wrap items-center gap-2">
           {missedCount > 0 && (

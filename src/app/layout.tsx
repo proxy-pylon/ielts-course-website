@@ -54,26 +54,31 @@ export default function RootLayout({
           <VocabProvider>
             <TopNav />
             <main className="flex-1">{children}</main>
-            <footer className="border-t border-neutral-200/80 bg-white py-5 dark:border-neutral-800/80 dark:bg-[#0e0e0e]">
-              <div className="mx-auto flex max-w-5xl items-center justify-center gap-3 px-4 text-xs text-neutral-500 sm:px-6 dark:text-neutral-400">
-                <Link
-                  href="/about"
-                  className="font-medium text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100"
-                >
-                  About
-                </Link>
-                <span
-                  className="text-neutral-300 dark:text-neutral-700"
-                  aria-hidden="true"
-                >
-                  ·
-                </span>
-                <Link
-                  href="/privacy"
-                  className="font-medium text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100"
-                >
-                  Privacy Policy
-                </Link>
+            <footer className="border-t border-neutral-200/80 bg-white py-6 dark:border-neutral-800/80 dark:bg-[#0e0e0e]">
+              <div className="mx-auto flex max-w-5xl flex-col items-center gap-2 px-4 text-center sm:px-6">
+                <p className="font-serif text-xs text-neutral-400 italic dark:text-neutral-500">
+                  Your daily dose of IELTS improvement
+                </p>
+                <div className="flex items-center justify-center gap-3 text-xs text-neutral-500 dark:text-neutral-400">
+                  <Link
+                    href="/about"
+                    className="font-medium text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100"
+                  >
+                    About
+                  </Link>
+                  <span
+                    className="text-neutral-300 dark:text-neutral-700"
+                    aria-hidden="true"
+                  >
+                    ·
+                  </span>
+                  <Link
+                    href="/privacy"
+                    className="font-medium text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100"
+                  >
+                    Privacy Policy
+                  </Link>
+                </div>
               </div>
             </footer>
           </VocabProvider>
