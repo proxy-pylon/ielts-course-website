@@ -244,8 +244,15 @@ export function PracticeRunner({
     );
   }
 
+  const isSplitPane =
+    currentQuestion.type === "tfng" ||
+    currentQuestion.type === "sentence-completion" ||
+    currentQuestion.type === "matching-headings" ||
+    currentQuestion.type === "reading-mcq";
+  const contentWidthClass = isSplitPane ? "" : "mx-auto max-w-3xl";
+
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 pb-28 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-6 pb-10 sm:px-6">
       {/* Compact Top Bar */}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -411,40 +418,20 @@ export function PracticeRunner({
         )}
       </div>
 
-      {/* Progressive Hints */}
-      {!isChecked && currentQuestion.hints.length > 0 && (
-        <div className="mx-auto mt-5 max-w-3xl lg:max-w-none">
-          {hintsShown > 0 && (
-            <div className="mb-3 space-y-2">
-              {currentQuestion.hints.slice(0, hintsShown).map((hint, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-sm text-amber-950"
-                >
-                  <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-                  <div>
-                    <span className="font-semibold">Hint {idx + 1}:</span>{" "}
-                    {hint}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {hintsShown < currentQuestion.hints.length && (
-            <button
-              type="button"
-              onClick={() => setHintsShown((h) => h + 1)}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-amber-700 hover:bg-amber-50"
+      {/* Revealed Hints */}
+      {!isChecked && hintsShown > 0 && (
+        <div className={cn("mt-4 space-y-2", contentWidthClass)}>
+          {currentQuestion.hints.slice(0, hintsShown).map((hint, idx) => (
+            <div
+              key={idx}
+              className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-sm text-amber-950"
             >
-              <Lightbulb className="h-4 w-4" />
-              <span>
-                {hintsShown === 0
-                  ? `Hint (1/${currentQuestion.hints.length})`
-                  : `Next hint (${hintsShown + 1}/${currentQuestion.hints.length})`}
-              </span>
-            </button>
-          )}
+              <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+              <div>
+                <span className="font-semibold">Hint {idx + 1}:</span> {hint}
+              </div>
+            </div>
+          ))}
         </div>
       )}
 
@@ -452,7 +439,8 @@ export function PracticeRunner({
       {isChecked && lastIsCorrect !== null && (
         <div
           className={cn(
-            "mt-6 rounded-2xl border p-5 shadow-xs",
+            "mt-5 rounded-2xl border p-5 shadow-xs",
+            contentWidthClass,
             lastIsCorrect
               ? "border-emerald-200 bg-emerald-50/90"
               : "border-rose-200 bg-rose-50/90"
@@ -485,39 +473,59 @@ export function PracticeRunner({
         </div>
       )}
 
-      {/* Sticky Bottom Action Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-end px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-3">
-            {!isChecked ? (
-              <button
-                type="button"
-                disabled={!canCheck}
-                onClick={handleCheck}
-                className={cn(
-                  "inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold shadow-xs transition-all",
-                  canCheck
-                    ? "cursor-pointer bg-blue-600 text-white hover:bg-blue-700"
-                    : "cursor-not-allowed bg-slate-200 text-slate-400"
-                )}
-              >
-                <span>Check Answer</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={handleNext}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-blue-700"
-              >
-                <span>
-                  {mode === "review" && reviewIndex + 1 >= reviewQueue.length
-                    ? "Finish Review"
-                    : "Next Question"}
-                </span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            )}
-          </div>
+      {/* Inline Action Row */}
+      <div
+        className={cn(
+          "mt-4 flex items-center justify-between gap-3",
+          contentWidthClass
+        )}
+      >
+        <div>
+          {!isChecked && hintsShown < currentQuestion.hints.length && (
+            <button
+              type="button"
+              onClick={() => setHintsShown((h) => h + 1)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-amber-700 hover:bg-amber-50"
+            >
+              <Lightbulb className="h-4 w-4" />
+              <span>
+                {hintsShown === 0
+                  ? `Hint (1/${currentQuestion.hints.length})`
+                  : `Next hint (${hintsShown + 1}/${currentQuestion.hints.length})`}
+              </span>
+            </button>
+          )}
+        </div>
+
+        <div className="flex items-center gap-3">
+          {!isChecked ? (
+            <button
+              type="button"
+              disabled={!canCheck}
+              onClick={handleCheck}
+              className={cn(
+                "inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold shadow-xs transition-all",
+                canCheck
+                  ? "cursor-pointer bg-blue-600 text-white hover:bg-blue-700"
+                  : "cursor-not-allowed bg-slate-200 text-slate-400"
+              )}
+            >
+              <span>Check Answer</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={handleNext}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-blue-700"
+            >
+              <span>
+                {mode === "review" && reviewIndex + 1 >= reviewQueue.length
+                  ? "Finish Review"
+                  : "Next Question"}
+              </span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          )}
         </div>
       </div>
     </div>
