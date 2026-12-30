@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Cloud, CloudOff, Flame, GraduationCap } from "lucide-react";
+import { Cloud, CloudOff, GraduationCap } from "lucide-react";
 import { useProgress } from "@/hooks/use-progress";
 import { useVocab } from "@/components/providers/VocabProvider";
 import { isAdminEmail } from "@/lib/auth/admin";
@@ -99,14 +99,6 @@ export function TopNav() {
         </div>
 
         <div className="flex items-center gap-3">
-          <span
-            className="hidden items-center gap-1 text-xs font-medium text-neutral-500 tabular-nums md:inline-flex"
-            title="Daily practice streak"
-          >
-            <Flame className="h-3.5 w-3.5 text-neutral-400" />
-            <span>{isLoaded ? progress.streakDays : 0}d</span>
-          </span>
-
           {!authLoading &&
             (user ? (
               <div className="flex items-center gap-3">
