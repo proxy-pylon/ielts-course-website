@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Bookmark,
   Cloud,
   CloudOff,
   Flame,
@@ -14,6 +15,7 @@ import {
   Shield,
 } from "lucide-react";
 import { useProgress } from "@/hooks/use-progress";
+import { useVocab } from "@/components/providers/VocabProvider";
 import { isAdminEmail } from "@/lib/auth/admin";
 import { getMissedQuestionIds } from "@/lib/engine/mastery";
 import { cn } from "@/lib/utils";
@@ -29,9 +31,11 @@ export function TopNav() {
     syncError,
     signOut,
   } = useProgress();
+  const { cards, isLoaded: vocabLoaded } = useVocab();
   const missedCount = isLoaded
     ? getMissedQuestionIds(progress.attempts).length
     : 0;
+  const vocabCount = vocabLoaded ? cards.length : 0;
   const showAdmin = isAdminEmail(user?.email);
 
   return (
@@ -89,6 +93,24 @@ export function TopNav() {
             {missedCount > 0 && (
               <span className="rounded-full bg-rose-100 px-1.5 py-0.5 text-xs font-semibold text-rose-700">
                 {missedCount}
+              </span>
+            )}
+          </Link>
+
+          <Link
+            href="/word-bank"
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
+              pathname === "/word-bank"
+                ? "bg-blue-50 text-blue-700"
+                : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+            )}
+          >
+            <Bookmark className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Word Bank</span>
+            {vocabCount > 0 && (
+              <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-xs font-semibold text-amber-800">
+                {vocabCount}
               </span>
             )}
           </Link>

@@ -119,3 +119,48 @@ drop policy if exists "Admin can delete questions" on public.questions;
 create policy "Admin can delete questions"
   on public.questions for delete
   using (lower(coalesce(auth.jwt() ->> 'email', '')) = 'adil.akimshe@gmail.com');
+
+-- =====================================================================
+-- Personal Word Bank (Sentence Mining flashcards, private per user)
+-- =====================================================================
+
+create table if not exists public.vocab_cards (
+  id text primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  word text not null,
+  sentence text not null,
+  meaning text not null,
+  part_of_speech text,
+  note text,
+  source_title text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists vocab_cards_user_created_idx
+  on public.vocab_cards (user_id, created_at desc);
+
+alter table public.vocab_cards enable row level security;
+
+grant select, insert, update, delete on public.vocab_cards to authenticated;
+
+drop policy if exists "Users can view own vocab cards" on public.vocab_cards;
+create policy "Users can view own vocab cards"
+  on public.vocab_cards for select
+  using (auth.uid() = user_id);
+
+drop policy if exists "Users can insert own vocab cards" on public.vocab_cards;
+create policy "Users can insert own vocab cards"
+  on public.vocab_cards for insert
+  with check (auth.uid() = user_id);
+
+drop policy if exists "Users can update own vocab cards" on public.vocab_cards;
+create policy "Users can update own vocab cards"
+  on public.vocab_cards for update
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+drop policy if exists "Users can delete own vocab cards" on public.vocab_cards;
+create policy "Users can delete own vocab cards"
+  on public.vocab_cards for delete
+  using (auth.uid() = user_id);

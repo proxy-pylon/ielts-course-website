@@ -1,4 +1,6 @@
 import { CheckCircle2, XCircle } from "lucide-react";
+import { formatPunctuatedSentence } from "@/lib/engine/grade";
+import { MineableText } from "@/components/vocab/MineableText";
 import { cn } from "@/lib/utils";
 import type { PunctuationQuestion as PunctuationQuestionType } from "@/types";
 
@@ -17,6 +19,11 @@ export function PunctuationQuestion({
 }: PunctuationQuestionProps) {
   const hasSelection = selected !== null;
   const isCorrect = selected === question.answer;
+  const fullSentence = formatPunctuatedSentence(
+    question.beforeSlot,
+    isChecked ? question.answer : selected ?? "",
+    question.afterSlot
+  );
 
   const renderSlotChip = (value: string | null) => {
     if (value === null) return " ? ";
@@ -31,7 +38,14 @@ export function PunctuationQuestion({
       {/* Interactive live sentence preview */}
       <div className="mt-4 rounded-xl border border-slate-200/90 bg-slate-50/80 p-5 sm:p-6">
         <p className="font-serif text-lg leading-[1.95] text-slate-900 sm:text-xl">
-          <span>{question.beforeSlot}</span>
+          <span>
+            <MineableText
+              text={question.beforeSlot}
+              fullText={fullSentence}
+              baseOffset={0}
+              sourceTitle={question.skillTag}
+            />
+          </span>
           <span
             className={cn(
               "mx-1 inline-flex min-w-8 items-center justify-center rounded-md border px-2 py-0.5 font-mono text-base font-bold transition-all",
@@ -55,10 +69,17 @@ export function PunctuationQuestion({
               {renderSlotChip(question.answer)}
             </span>
           )}
-          <span>{question.afterSlot}</span>
+          <span>
+            <MineableText
+              text={question.afterSlot}
+              fullText={fullSentence}
+              baseOffset={Math.max(0, fullSentence.indexOf(question.afterSlot))}
+              sourceTitle={question.skillTag}
+            />
+          </span>
         </p>
         <p className="mt-3 text-xs text-slate-500">
-          Select an option below to preview how the punctuation affects the sentence rhythm.
+          Select an option below to preview punctuation, or click any word to save it to your Word Bank.
         </p>
       </div>
 

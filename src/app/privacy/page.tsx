@@ -55,10 +55,11 @@ export default function PrivacyPage() {
                 profile picture URL.
               </li>
               <li>
-                <strong>Practice progress:</strong> each question you answer
-                (question ID, skill category, whether your answer was correct,
-                whether you used a hint, and timestamp) plus your daily practice
-                streak.
+                <strong>Practice progress &amp; Word Bank:</strong> each
+                question you answer (question ID, skill category, whether your
+                answer was correct, whether you used a hint, and timestamp),
+                your daily practice streak, and any vocabulary flashcards you
+                save to your Word Bank (word, sentence, meaning, and notes).
               </li>
             </ul>
             <p className="mt-2">

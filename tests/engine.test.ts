@@ -21,6 +21,11 @@ import {
   toQuestionRow,
   validateBulkImportJson,
 } from "@/lib/questions-codec";
+import {
+  extractSentenceAtOffset,
+  highlightWordInSentence,
+  tokenizeText,
+} from "@/lib/vocab/mining";
 import { getAllLessons } from "@/lib/content-loader";
 import type { QuestionAttempt, UserProgressState } from "@/types";
 
@@ -315,5 +320,36 @@ describe("endless selector & progress stats", () => {
     expect(bulk.valid).toHaveLength(1);
     expect(bulk.valid[0].question.id).toBe("bulk-test-01");
     expect(bulk.errors).toHaveLength(1);
+  });
+
+  it("extracts exact sentences and highlights mined words cleanly", () => {
+    const text =
+      "Dr. Lin warned that runoff increases. At 7.5 p.m., precarious bridges closed! Did residents evacuate?";
+    const precariousIdx = text.indexOf("precarious");
+    expect(extractSentenceAtOffset(text, precariousIdx)).toBe(
+      "At 7.5 p.m., precarious bridges closed!"
+    );
+
+    const warnedIdx = text.indexOf("warned");
+    expect(extractSentenceAtOffset(text, warnedIdx)).toBe(
+      "Dr. Lin warned that runoff increases."
+    );
+
+    const tokens = tokenizeText("Self-healing concrete works.");
+    expect(tokens.filter((t) => t.isWord).map((t) => t.text)).toEqual([
+      "Self-healing",
+      "concrete",
+      "works",
+    ]);
+
+    const highlighted = highlightWordInSentence(
+      "Its survival remains precarious today.",
+      "precarious"
+    );
+    expect(highlighted).toEqual([
+      { text: "Its survival remains ", highlighted: false },
+      { text: "precarious", highlighted: true },
+      { text: " today.", highlighted: false },
+    ]);
   });
 });

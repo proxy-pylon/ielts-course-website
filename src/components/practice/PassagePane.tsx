@@ -1,5 +1,6 @@
 import { BookOpen } from "lucide-react";
 import { getEvidenceSegments } from "@/lib/engine/grade";
+import { MineableText } from "@/components/vocab/MineableText";
 import { cn } from "@/lib/utils";
 import type { TfngQuestion } from "@/types";
 
@@ -14,6 +15,13 @@ export function PassagePane({ question, showEvidence }: PassagePaneProps) {
     : [{ text: question.passage, highlighted: false }];
 
   const isNotGiven = question.answer === "NOT GIVEN";
+
+  let offset = 0;
+  const segmentsWithOffsets = segments.map((seg) => {
+    const start = offset;
+    offset += seg.text.length;
+    return { ...seg, start };
+  });
 
   return (
     <div className="flex h-full flex-col rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
@@ -34,7 +42,7 @@ export function PassagePane({ question, showEvidence }: PassagePaneProps) {
       </h3>
 
       <p className="mt-3 font-serif text-[16px] leading-[1.85] text-slate-800 sm:text-[17px]">
-        {segments.map((seg, idx) =>
+        {segmentsWithOffsets.map((seg, idx) =>
           seg.highlighted ? (
             <mark
               key={idx}
@@ -45,18 +53,34 @@ export function PassagePane({ question, showEvidence }: PassagePaneProps) {
                   : "bg-emerald-100 ring-1 ring-emerald-300/80"
               )}
             >
-              {seg.text}
+              <MineableText
+                text={seg.text}
+                fullText={question.passage}
+                baseOffset={seg.start}
+                sourceTitle={question.passageTitle}
+              />
             </mark>
           ) : (
-            <span key={idx}>{seg.text}</span>
+            <span key={idx}>
+              <MineableText
+                text={seg.text}
+                fullText={question.passage}
+                baseOffset={seg.start}
+                sourceTitle={question.passageTitle}
+              />
+            </span>
           )
         )}
+      </p>
+
+      <p className="mt-3 text-[11px] text-slate-400">
+        Click any word to save it to your Word Bank.
       </p>
 
       {showEvidence && question.evidenceQuote && (
         <div
           className={cn(
-            "mt-4 rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed",
+            "mt-3 rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed",
             isNotGiven
               ? "border-amber-200 bg-amber-50/70 text-amber-900"
               : "border-emerald-200 bg-emerald-50/70 text-emerald-900"

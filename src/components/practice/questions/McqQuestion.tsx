@@ -1,4 +1,5 @@
 import { CheckCircle2, XCircle } from "lucide-react";
+import { MineableText } from "@/components/vocab/MineableText";
 import { cn } from "@/lib/utils";
 import type { McqQuestion as McqQuestionType } from "@/types";
 
@@ -22,7 +23,13 @@ export function McqQuestion({
       {question.context && (
         <div className="mb-5 rounded-xl border border-slate-200/80 bg-slate-50/80 p-4 sm:p-5">
           <p className="font-serif text-base leading-relaxed text-slate-800 sm:text-lg">
-            {question.context}
+            <MineableText
+              text={question.context}
+              sourceTitle={question.skillTag}
+            />
+          </p>
+          <p className="mt-2 text-[11px] text-slate-400">
+            Click any word to save it to your Word Bank.
           </p>
         </div>
       )}

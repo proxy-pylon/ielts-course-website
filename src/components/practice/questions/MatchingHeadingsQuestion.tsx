@@ -1,5 +1,6 @@
 import { BookOpen, CheckCircle2, XCircle } from "lucide-react";
 import { getEvidenceSegments } from "@/lib/engine/grade";
+import { MineableText } from "@/components/vocab/MineableText";
 import { cn } from "@/lib/utils";
 import type { MatchingHeadingsQuestion as MatchingHeadingsQuestionType } from "@/types";
 
@@ -20,6 +21,13 @@ export function MatchingHeadingsQuestion({
     ? getEvidenceSegments(question.paragraph, question.evidenceQuote)
     : [{ text: question.paragraph, highlighted: false }];
 
+  let offset = 0;
+  const segmentsWithOffsets = segments.map((seg) => {
+    const start = offset;
+    offset += seg.text.length;
+    return { ...seg, start };
+  });
+
   return (
     <div className="grid gap-6 lg:grid-cols-12">
       {/* Left: Paragraph */}
@@ -36,18 +44,34 @@ export function MatchingHeadingsQuestion({
           </div>
 
           <p className="mt-4 font-serif text-[16px] leading-[1.85] text-slate-800 sm:text-[17px]">
-            {segments.map((seg, idx) =>
+            {segmentsWithOffsets.map((seg, idx) =>
               seg.highlighted ? (
                 <mark
                   key={idx}
                   className="rounded-xs bg-emerald-100 px-1 py-0.5 text-slate-900 ring-1 ring-emerald-300/80"
                 >
-                  {seg.text}
+                  <MineableText
+                    text={seg.text}
+                    fullText={question.paragraph}
+                    baseOffset={seg.start}
+                    sourceTitle={question.passageTitle}
+                  />
                 </mark>
               ) : (
-                <span key={idx}>{seg.text}</span>
+                <span key={idx}>
+                  <MineableText
+                    text={seg.text}
+                    fullText={question.paragraph}
+                    baseOffset={seg.start}
+                    sourceTitle={question.passageTitle}
+                  />
+                </span>
               )
             )}
+          </p>
+
+          <p className="mt-3 text-[11px] text-slate-400">
+            Click any word to save it to your Word Bank.
           </p>
 
           {isChecked && question.evidenceQuote && (

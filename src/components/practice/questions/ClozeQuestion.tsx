@@ -1,4 +1,5 @@
 import { CheckCircle2, XCircle } from "lucide-react";
+import { MineableText } from "@/components/vocab/MineableText";
 import { cn } from "@/lib/utils";
 import type { ClozeQuestion as ClozeQuestionType } from "@/types";
 
@@ -17,6 +18,20 @@ export function ClozeQuestion({
 }: ClozeQuestionProps) {
   const isCorrect = selected === question.answer;
   const blankText = selected || "________";
+  const filledWord = isChecked ? question.answer : selected || "___";
+  const afterJoin =
+    question.afterBlank.startsWith(",") ||
+    question.afterBlank.startsWith(".") ||
+    question.afterBlank.startsWith(";")
+      ? question.afterBlank
+      : ` ${question.afterBlank}`;
+  const fullSentence = `${
+    question.beforeBlank ? `${question.beforeBlank} ` : ""
+  }${filledWord === "(no article)" ? "" : filledWord}${
+    question.afterBlank ? afterJoin : ""
+  }`
+    .replace(/\s+/g, " ")
+    .trim();
 
   return (
     <div className="mx-auto max-w-3xl rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-8">
@@ -25,7 +40,16 @@ export function ClozeQuestion({
       {/* Live-filled sentence preview */}
       <div className="mt-4 rounded-xl border border-slate-200/90 bg-slate-50/80 p-5 sm:p-6">
         <p className="font-serif text-lg leading-[1.9] text-slate-900 sm:text-xl">
-          {question.beforeBlank && <span>{question.beforeBlank} </span>}
+          {question.beforeBlank && (
+            <span>
+              <MineableText
+                text={question.beforeBlank}
+                fullText={fullSentence}
+                baseOffset={0}
+                sourceTitle={question.skillTag}
+              />{" "}
+            </span>
+          )}
           <span
             className={cn(
               "inline-block rounded-lg border-b-2 px-2.5 py-0.5 font-sans text-base font-semibold transition-colors sm:text-lg",
@@ -52,11 +76,35 @@ export function ClozeQuestion({
             <span>
               {question.afterBlank.startsWith(",") ||
               question.afterBlank.startsWith(".") ||
-              question.afterBlank.startsWith(";")
-                ? question.afterBlank
-                : ` ${question.afterBlank}`}
+              question.afterBlank.startsWith(";") ? (
+                <MineableText
+                  text={question.afterBlank}
+                  fullText={fullSentence}
+                  baseOffset={Math.max(
+                    0,
+                    fullSentence.indexOf(question.afterBlank)
+                  )}
+                  sourceTitle={question.skillTag}
+                />
+              ) : (
+                <>
+                  {" "}
+                  <MineableText
+                    text={question.afterBlank}
+                    fullText={fullSentence}
+                    baseOffset={Math.max(
+                      0,
+                      fullSentence.indexOf(question.afterBlank)
+                    )}
+                    sourceTitle={question.skillTag}
+                  />
+                </>
+              )}
             </span>
           )}
+        </p>
+        <p className="mt-2.5 text-[11px] text-slate-400">
+          Click any word in the sentence to save it to your Word Bank.
         </p>
       </div>
 
