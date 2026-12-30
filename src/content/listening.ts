@@ -647,6 +647,194 @@ export const listeningLessons: Lesson[] = [
         explanation:
           "Volunteers upload sightings to a shared national database, enabling ecologists to track regional trends.",
       },
+      {
+        id: "lsc-13",
+        type: "listening-gapfill",
+        difficulty: "band-7",
+        skillTag: "Part 1 · Swapped Location Trap",
+        audioUrl: "/audio/listening/lsc-13.mp3",
+        contextTitle: "Riverside Running Club",
+        wordLimit: "ONE WORD ONLY",
+        fieldLabel: "Meeting point",
+        beforeBlank: "On Thursday evenings, the group currently meets outside the",
+        afterBlank: ".",
+        acceptedAnswers: ["pavilion"],
+        prompt: "Complete the club notes below.",
+        transcript:
+          "RUNNER: I'd love to join Thursday evening's run. Do you still gather outside the central library?\nLEADER: We used to meet at the library until last month, when the council started resurfacing the plaza. For Sunday speed sessions we're over at the athletics stadium, but on Thursday evenings we now meet outside the park pavilion.",
+        evidenceQuote:
+          "on Thursday evenings we now meet outside the park pavilion.",
+        hints: [
+          "Three places are mentioned—eliminate the old location ('used to') and the Sunday location.",
+        ],
+        explanation:
+          "The library was the old meeting point and the stadium is only for Sunday sessions; Thursday evenings now meet outside the pavilion.",
+      },
+      {
+        id: "lsc-14",
+        type: "listening-gapfill",
+        difficulty: "band-8-plus",
+        skillTag: "Part 1 · Banned vs Required Item",
+        audioUrl: "/audio/listening/lsc-14.mp3",
+        contextTitle: "Night Sky Stargazing Walk",
+        wordLimit: "ONE WORD ONLY",
+        fieldLabel: "What to bring",
+        beforeBlank: "Participants are asked to bring a",
+        afterBlank: "for the walk.",
+        acceptedAnswers: ["blanket"],
+        prompt: "Complete the event notes below.",
+        transcript:
+          "GUEST: For the stargazing walk on Saturday night, should I bring a bright torch or my own telescope?\nRANGER: Oh, please leave torches at home—white light ruins everyone's night vision, and we already provide binoculars and telescopes at the summit. The one item we do ask participants to bring is a warm blanket to sit on during the constellation talk.",
+        evidenceQuote:
+          "The one item we do ask participants to bring is a warm blanket to sit on",
+        hints: [
+          "Watch out: torches are discouraged and telescopes are already provided by the ranger.",
+        ],
+        explanation:
+          "Torches are banned because they spoil night vision and telescopes are supplied; participants are asked to bring a blanket.",
+      },
+      {
+        id: "lsc-15",
+        type: "listening-gapfill",
+        difficulty: "band-7",
+        skillTag: "Part 1 · Free vs Discount Trap",
+        audioUrl: "/audio/listening/lsc-15.mp3",
+        contextTitle: "Harbour City Visitor Pass",
+        wordLimit: "ONE WORD ONLY",
+        fieldLabel: "Free entry",
+        beforeBlank: "This summer, the weekend pass includes free admission to the",
+        afterBlank: ".",
+        acceptedAnswers: ["observatory"],
+        prompt: "Complete the visitor guide below.",
+        transcript:
+          "TOURIST: Does the weekend city pass still get us free admission to the aquarium? My friend used it there last year.\nCLERK: That partnership actually finished in May, so the aquarium isn't covered anymore, and the cathedral only offers a small discount rather than free entry. Instead, this summer's weekend pass includes free admission to the hillside observatory.",
+        evidenceQuote:
+          "this summer's weekend pass includes free admission to the hillside observatory.",
+        hints: [
+          "The aquarium ended in May, and the cathedral only gives a discount—listen for what is actually free.",
+        ],
+        explanation:
+          "Neither the aquarium (expired) nor the cathedral (discount only) gives free admission; this summer's pass covers free entry to the observatory.",
+      },
+      {
+        id: "lsc-16",
+        type: "listening-gapfill",
+        difficulty: "band-8-plus",
+        skillTag: "Part 1 · Outdated Schedule Trap",
+        audioUrl: "/audio/listening/lsc-16.mp3",
+        contextTitle: "Community Language Exchange",
+        wordLimit: "ONE WORD ONLY",
+        fieldLabel: "Spanish conversation table",
+        beforeBlank: "The intermediate Spanish group now meets every",
+        afterBlank: "evening.",
+        acceptedAnswers: ["Wednesday"],
+        prompt: "Complete the schedule below.",
+        transcript:
+          "STUDENT: Hi! The poster in the window says the intermediate Spanish table runs on Tuesday evenings—is that still right?\nHOST: Ah, we really need to print new posters! We shifted the beginner Spanish table to Thursday evenings, and the intermediate group now meets every Wednesday evening instead—Tuesday is strictly French this term.",
+        evidenceQuote:
+          "the intermediate group now meets every Wednesday evening instead",
+        hints: [
+          "Three weekdays appear: match the exact level ('intermediate', not 'beginner') and language ('Spanish', not 'French').",
+        ],
+        explanation:
+          "Tuesday is now French and Thursday is the beginner Spanish group; the intermediate Spanish group meets on Wednesday.",
+      },
+      {
+        id: "lsc-17",
+        type: "listening-gapfill",
+        difficulty: "band-8-plus",
+        skillTag: "Part 4 · Rejected Causes Trap",
+        audioUrl: "/audio/listening/lsc-17.mp3",
+        contextTitle: "Decline of Coastal Seagrass",
+        wordLimit: "ONE WORD ONLY",
+        fieldLabel: "Primary cause",
+        beforeBlank:
+          "Recent sediment tests indicate that seagrass loss in the bay is mainly driven by",
+        afterBlank: ".",
+        acceptedAnswers: ["runoff", "run-off"],
+        prompt: "Complete the lecture notes below.",
+        transcript:
+          "LECTURER: Over the past decade, dense seagrass meadows along the southern bay have shrunk by nearly forty percent. Local commentators initially blamed commercial shipping wakes, while national news reports pointed straight to ocean warming. Yet five years of detailed sediment tests revealed a different culprit: agricultural runoff washing fertiliser into the estuary is the main driver choking out the seagrass.",
+        evidenceQuote:
+          "agricultural runoff washing fertiliser into the estuary is the main driver choking out the seagrass.",
+        hints: [
+          "Ignore what commentators and news reports blamed—wait for 'Yet five years of detailed sediment tests revealed...'.",
+        ],
+        explanation:
+          "Shipping and warming were early assumptions; the sediment tests proved agricultural runoff is the main driver.",
+      },
+      {
+        id: "lsc-18",
+        type: "listening-gapfill",
+        difficulty: "band-8-plus",
+        skillTag: "Part 4 · Contrasting Groups Trap",
+        audioUrl: "/audio/listening/lsc-18.mp3",
+        contextTitle: "Nocturnal Bird Navigation",
+        wordLimit: "ONE WORD ONLY",
+        fieldLabel: "Young migrants",
+        beforeBlank:
+          "On their first autumn migration, young songbirds rely mainly on the",
+        afterBlank: "to find their route.",
+        acceptedAnswers: ["stars"],
+        prompt: "Complete the lecture notes below.",
+        transcript:
+          "LECTURER: Migratory songbirds travel thousands of kilometres at night with astonishing accuracy, yet young and adult birds navigate differently. Experienced adults rely heavily on familiar visual cues such as the coastline, while tailwinds help both groups conserve energy. First-year songbirds, however, have never seen the route before—planetarium experiments show that on their first autumn journey they rely mainly on the stars.",
+        evidenceQuote:
+          "on their first autumn journey they rely mainly on the stars.",
+        hints: [
+          "'Coastline' applies to experienced adults, not first-year birds—listen after 'however'.",
+        ],
+        explanation:
+          "Experienced adults follow the coastline and tailwinds only save energy; first-year songbirds rely mainly on the stars.",
+      },
+      {
+        id: "lsc-19",
+        type: "listening-gapfill",
+        difficulty: "band-8-plus",
+        skillTag: "Part 4 · Overturned Theories Trap",
+        audioUrl: "/audio/listening/lsc-19.mp3",
+        contextTitle: "Bronze Age Bone Plaques",
+        wordLimit: "ONE WORD ONLY",
+        fieldLabel: "Revised interpretation",
+        beforeBlank:
+          "Microscopic analysis suggests the notched bone plaques were actually used as",
+        afterBlank: ".",
+        acceptedAnswers: ["calendars"],
+        prompt: "Complete the lecture notes below.",
+        transcript:
+          "LECTURER: When nineteenth-century antiquarians excavated flat, notched bone plaques across northern Europe, they confidently labelled them as personal ornaments, and a later generation of scholars speculated they were fragments of hunting weapons. High-powered microscopic analysis has overturned both claims: the grooves were cut with distinct tools at regular lunar intervals, suggesting the plaques were actually used as portable calendars.",
+        evidenceQuote:
+          "suggesting the plaques were actually used as portable calendars.",
+        hints: [
+          "Both 'ornaments' and 'weapons' are rejected—wait for what microscopic analysis overturned them with.",
+        ],
+        explanation:
+          "Microscopic analysis overturned both earlier guesses (ornaments and weapons), pointing to portable calendars.",
+      },
+      {
+        id: "lsc-20",
+        type: "listening-gapfill",
+        difficulty: "band-8-plus",
+        skillTag: "Part 4 · Contrasting Materials Trap",
+        audioUrl: "/audio/listening/lsc-20.mp3",
+        contextTitle: "Wetland Bio-Filtration",
+        wordLimit: "ONE WORD ONLY",
+        fieldLabel: "Inland moss beds",
+        beforeBlank:
+          "Unlike coastal reeds, inland moss beds are especially effective at absorbing excess",
+        afterBlank: ".",
+        acceptedAnswers: ["nitrogen"],
+        prompt: "Complete the lecture notes below.",
+        transcript:
+          "LECTURER: Constructed wetlands are increasingly used to purify polluted water naturally, though different plant beds target very different contaminants. Coastal reed beds are prized for trapping heavy metals before they reach harbour mud, and peatlands are widely studied for locking away carbon. Inland moss beds, by contrast, play a distinct chemical role: they are remarkably effective at absorbing excess nitrogen from nearby farms.",
+        evidenceQuote:
+          "they are remarkably effective at absorbing excess nitrogen from nearby farms.",
+        hints: [
+          "Metals belong to coastal reeds and carbon belongs to peatlands—listen after 'Inland moss beds, by contrast...'.",
+        ],
+        explanation:
+          "Coastal reeds trap heavy metals and peatlands store carbon; inland moss beds specifically absorb excess nitrogen.",
+      },
     ],
   },
 ];
