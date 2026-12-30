@@ -7,14 +7,22 @@ import {
 import type { PracticeItem } from "@/lib/engine/selector";
 import type { Question, UnitSlug } from "@/types";
 
+export type QuestionStatus = "draft" | "published";
+
 export interface QuestionRow {
   id: string;
   unit_slug: string;
   lesson_slug: string;
   type: string;
   difficulty: string;
+  status?: string | null;
   payload: unknown;
   created_at?: string;
+}
+
+export interface ManagedQuestionItem extends PracticeItem {
+  status: QuestionStatus;
+  createdAt?: string;
 }
 
 export const BulkQuestionItemSchema = z.object({
@@ -25,12 +33,20 @@ export const BulkQuestionItemSchema = z.object({
 
 export type BulkQuestionItem = z.infer<typeof BulkQuestionItemSchema>;
 
-export function toQuestionRow(item: PracticeItem): {
+export function normalizeQuestionStatus(raw?: string | null): QuestionStatus {
+  return raw === "draft" ? "draft" : "published";
+}
+
+export function toQuestionRow(
+  item: PracticeItem,
+  status: QuestionStatus = "published"
+): {
   id: string;
   unit_slug: UnitSlug;
   lesson_slug: string;
   type: Question["type"];
   difficulty: Question["difficulty"];
+  status: QuestionStatus;
   payload: Question;
   updated_at: string;
 } {
@@ -40,6 +56,7 @@ export function toQuestionRow(item: PracticeItem): {
     lesson_slug: item.lessonSlug,
     type: item.question.type,
     difficulty: item.question.difficulty,
+    status,
     payload: item.question,
     updated_at: new Date().toISOString(),
   };
@@ -56,6 +73,26 @@ export function parseQuestionRows(rows: QuestionRow[]): PracticeItem[] {
       unitSlug,
       lessonSlug: row.lesson_slug,
       question: parsedQuestion.data,
+    });
+  }
+  return items;
+}
+
+export function parseManagedQuestionRows(
+  rows: QuestionRow[]
+): ManagedQuestionItem[] {
+  const items: ManagedQuestionItem[] = [];
+  for (const row of rows) {
+    const unitSlug = normalizeUnitSlug(row.unit_slug);
+    if (!unitSlug) continue;
+    const parsedQuestion = QuestionSchema.safeParse(row.payload);
+    if (!parsedQuestion.success) continue;
+    items.push({
+      unitSlug,
+      lessonSlug: row.lesson_slug,
+      question: parsedQuestion.data,
+      status: normalizeQuestionStatus(row.status),
+      createdAt: row.created_at,
     });
   }
   return items;

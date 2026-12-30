@@ -1,0 +1,784 @@
+"use client";
+
+import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { Check, Code2, SlidersHorizontal, X } from "lucide-react";
+import { QuestionSchema } from "@/lib/schemas/content";
+import type {
+  ManagedQuestionItem,
+  QuestionStatus,
+} from "@/lib/questions-codec";
+import type { Difficulty, Lesson, Question, UnitMetadata, UnitSlug } from "@/types";
+import { cn } from "@/lib/utils";
+
+interface QuestionEditorModalProps {
+  item: ManagedQuestionItem;
+  units: UnitMetadata[];
+  lessons: Lesson[];
+  busy: boolean;
+  onClose: () => void;
+  onSave: (
+    updated: ManagedQuestionItem,
+    nextStatus: QuestionStatus
+  ) => Promise<void>;
+}
+
+export function QuestionEditorModal({
+  item,
+  units,
+  lessons,
+  busy,
+  onClose,
+  onSave,
+}: QuestionEditorModalProps) {
+  const [editorMode, setEditorMode] = useState<"form" | "json">("form");
+  const [unitSlug, setUnitSlug] = useState<UnitSlug>(item.unitSlug);
+  const [lessonSlug, setLessonSlug] = useState(item.lessonSlug);
+  const [status, setStatus] = useState<QuestionStatus>(item.status);
+  const [difficulty, setDifficulty] = useState<Difficulty>(
+    item.question.difficulty
+  );
+  const [skillTag, setSkillTag] = useState(item.question.skillTag);
+  const [prompt, setPrompt] = useState(item.question.prompt);
+  const [hintsText, setHintsText] = useState(item.question.hints.join("\n"));
+  const [explanation, setExplanation] = useState(item.question.explanation);
+
+  // Type-specific editable fields
+  const [passageTitle, setPassageTitle] = useState(
+    "passageTitle" in item.question ? item.question.passageTitle : ""
+  );
+  const [passageBody, setPassageBody] = useState(
+    item.question.type === "matching-headings"
+      ? item.question.paragraph
+      : "passage" in item.question
+      ? item.question.passage
+      : ""
+  );
+  const [evidenceQuote, setEvidenceQuote] = useState(
+    "evidenceQuote" in item.question ? item.question.evidenceQuote ?? "" : ""
+  );
+  const [tfngAnswer, setTfngAnswer] = useState<string>(
+    item.question.type === "tfng" ? item.question.answer : "TRUE"
+  );
+  const [mcqContext, setMcqContext] = useState(
+    item.question.type === "mcq" ? item.question.context ?? "" : ""
+  );
+  const [mcqChoices, setMcqChoices] = useState(
+    item.question.type === "mcq" ? item.question.choices : []
+  );
+  const [mcqAnswerId, setMcqAnswerId] = useState(
+    item.question.type === "mcq" ? item.question.answerId : "a"
+  );
+  const [beforeBlank, setBeforeBlank] = useState(
+    item.question.type === "cloze" || item.question.type === "sentence-completion"
+      ? item.question.beforeBlank
+      : ""
+  );
+  const [afterBlank, setAfterBlank] = useState(
+    item.question.type === "cloze" || item.question.type === "sentence-completion"
+      ? item.question.afterBlank
+      : ""
+  );
+  const [clozeOptionsText, setClozeOptionsText] = useState(
+    item.question.type === "cloze" ? item.question.options.join(", ") : ""
+  );
+  const [clozeAnswer, setClozeAnswer] = useState(
+    item.question.type === "cloze" ? item.question.answer : ""
+  );
+  const [wordLimit, setWordLimit] = useState(
+    item.question.type === "sentence-completion" ? item.question.wordLimit : ""
+  );
+  const [acceptedText, setAcceptedText] = useState(
+    item.question.type === "sentence-completion"
+      ? item.question.acceptedAnswers.join(", ")
+      : ""
+  );
+  const [paragraphLabel, setParagraphLabel] = useState(
+    item.question.type === "matching-headings"
+      ? item.question.paragraphLabel
+      : ""
+  );
+  const [headings, setHeadings] = useState(
+    item.question.type === "matching-headings" ? item.question.headings : []
+  );
+  const [headingAnswerId, setHeadingAnswerId] = useState(
+    item.question.type === "matching-headings" ? item.question.answerId : "i"
+  );
+  const [beforeSlot, setBeforeSlot] = useState(
+    item.question.type === "punctuation" ? item.question.beforeSlot : ""
+  );
+  const [afterSlot, setAfterSlot] = useState(
+    item.question.type === "punctuation" ? item.question.afterSlot : ""
+  );
+  const [puncAnswer, setPuncAnswer] = useState(
+    item.question.type === "punctuation" ? item.question.answer : ""
+  );
+
+  // Raw JSON mode state
+  const [rawJson, setRawJson] = useState(() =>
+    JSON.stringify(item.question, null, 2)
+  );
+  const [error, setError] = useState<string | null>(null);
+
+  const unitLessons = useMemo(
+    () => lessons.filter((l) => l.unitSlug === unitSlug),
+    [lessons, unitSlug]
+  );
+
+  useEffect(() => {
+    if (!unitLessons.some((l) => l.slug === lessonSlug)) {
+      setLessonSlug(unitLessons[0]?.slug ?? "");
+    }
+  }, [unitLessons, lessonSlug]);
+
+  const buildCandidateFromForm = (): unknown => {
+    const hints = hintsText
+      .split("\n")
+      .map((h) => h.trim())
+      .filter(Boolean);
+    const base = {
+      id: item.question.id,
+      prompt: prompt.trim(),
+      difficulty,
+      skillTag: skillTag.trim(),
+      hints,
+      explanation: explanation.trim(),
+    };
+
+    switch (item.question.type) {
+      case "tfng":
+        return {
+          ...base,
+          type: "tfng",
+          mode: item.question.mode,
+          passageTitle: passageTitle.trim(),
+          passage: passageBody.trim(),
+          evidenceQuote: evidenceQuote.trim() || undefined,
+          answer: tfngAnswer,
+        };
+      case "mcq":
+        return {
+          ...base,
+          type: "mcq",
+          context: mcqContext.trim() || undefined,
+          choices: mcqChoices
+            .map((c) => ({ id: c.id, text: c.text.trim() }))
+            .filter((c) => c.text.length > 0),
+          answerId: mcqAnswerId,
+        };
+      case "cloze":
+        return {
+          ...base,
+          type: "cloze",
+          beforeBlank: beforeBlank.trim(),
+          afterBlank: afterBlank.trim(),
+          options: clozeOptionsText
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean),
+          answer: clozeAnswer.trim(),
+        };
+      case "punctuation":
+        return {
+          ...base,
+          type: "punctuation",
+          beforeSlot: beforeSlot.trim(),
+          afterSlot: afterSlot.trim(),
+          options: item.question.options,
+          answer: puncAnswer,
+        };
+      case "sentence-completion":
+        return {
+          ...base,
+          type: "sentence-completion",
+          passageTitle: passageTitle.trim(),
+          passage: passageBody.trim(),
+          wordLimit: wordLimit.trim(),
+          beforeBlank: beforeBlank.trim(),
+          afterBlank: afterBlank.trim(),
+          acceptedAnswers: acceptedText
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean),
+          evidenceQuote: evidenceQuote.trim() || undefined,
+        };
+      case "matching-headings":
+        return {
+          ...base,
+          type: "matching-headings",
+          passageTitle: passageTitle.trim(),
+          paragraphLabel: paragraphLabel.trim(),
+          paragraph: passageBody.trim(),
+          headings: headings
+            .map((h) => ({ id: h.id, text: h.text.trim() }))
+            .filter((h) => h.text.length > 0),
+          answerId: headingAnswerId,
+          evidenceQuote: evidenceQuote.trim() || undefined,
+        };
+    }
+  };
+
+  const handleSave = async (
+    e: FormEvent,
+    overrideStatus?: QuestionStatus
+  ) => {
+    e.preventDefault();
+    setError(null);
+
+    let candidate: unknown;
+    if (editorMode === "json") {
+      try {
+        candidate = JSON.parse(rawJson);
+      } catch (err) {
+        setError(
+          `Invalid JSON: ${err instanceof Error ? err.message : "syntax error"}`
+        );
+        return;
+      }
+    } else {
+      candidate = buildCandidateFromForm();
+    }
+
+    const parsed = QuestionSchema.safeParse(candidate);
+    if (!parsed.success) {
+      setError(
+        parsed.error.issues
+          .map((i) => `${i.path.join(".") || "question"}: ${i.message}`)
+          .join(" · ")
+      );
+      return;
+    }
+
+    const finalStatus = overrideStatus ?? status;
+    await onSave(
+      {
+        unitSlug,
+        lessonSlug,
+        question: parsed.data as Question,
+        status: finalStatus,
+        createdAt: item.createdAt,
+      },
+      finalStatus
+    );
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-[2px]"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+          <div>
+            <h2 className="text-base font-bold text-slate-900">
+              Edit Question{" "}
+              <span className="font-mono text-sm font-normal text-slate-500">
+                ({item.question.id})
+              </span>
+            </h2>
+            <p className="text-xs text-slate-500 uppercase">
+              {item.question.type}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <div className="inline-flex rounded-lg bg-slate-100 p-0.5 text-xs font-semibold">
+              <button
+                type="button"
+                onClick={() => setEditorMode("form")}
+                className={cn(
+                  "inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1",
+                  editorMode === "form"
+                    ? "bg-white text-slate-900 shadow-2xs"
+                    : "text-slate-500"
+                )}
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5" />
+                <span>Form</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const candidate = buildCandidateFromForm();
+                  setRawJson(JSON.stringify(candidate, null, 2));
+                  setEditorMode("json");
+                }}
+                className={cn(
+                  "inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1",
+                  editorMode === "json"
+                    ? "bg-white text-slate-900 shadow-2xs"
+                    : "text-slate-500"
+                )}
+              >
+                <Code2 className="h-3.5 w-3.5" />
+                <span>JSON</span>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="cursor-pointer rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              aria-label="Close"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Body */}
+        <form
+          onSubmit={(e) => void handleSave(e)}
+          className="flex-1 space-y-4 overflow-y-auto p-5"
+        >
+          {/* Placement & Status */}
+          <div className="grid gap-3 sm:grid-cols-4">
+            <div>
+              <label className="block text-xs font-semibold text-slate-700">
+                Category
+              </label>
+              <select
+                value={unitSlug}
+                onChange={(e) => setUnitSlug(e.target.value as UnitSlug)}
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
+              >
+                {units.map((u) => (
+                  <option key={u.slug} value={u.slug}>
+                    {u.title}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700">
+                Sub-skill
+              </label>
+              <select
+                value={lessonSlug}
+                onChange={(e) => setLessonSlug(e.target.value)}
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
+              >
+                {unitLessons.map((l) => (
+                  <option key={l.slug} value={l.slug}>
+                    {l.title}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700">
+                Difficulty
+              </label>
+              <select
+                value={difficulty}
+                onChange={(e) => setDifficulty(e.target.value as Difficulty)}
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
+              >
+                <option value="foundation">Band 6.5</option>
+                <option value="band-7">Band 7.5</option>
+                <option value="band-8-plus">Band 8.5+</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700">
+                Status
+              </label>
+              <select
+                value={status}
+                onChange={(e) => setStatus(e.target.value as QuestionStatus)}
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
+              >
+                <option value="published">Published (Live)</option>
+                <option value="draft">Draft (Hidden)</option>
+              </select>
+            </div>
+          </div>
+
+          {editorMode === "json" ? (
+            <div>
+              <label className="block text-xs font-semibold text-slate-700">
+                Question Payload JSON (validated by Zod)
+              </label>
+              <textarea
+                rows={16}
+                value={rawJson}
+                onChange={(e) => setRawJson(e.target.value)}
+                className="mt-1 w-full rounded-xl border border-slate-300 p-3 font-mono text-xs leading-relaxed text-slate-800"
+              />
+            </div>
+          ) : (
+            <>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Skill Tag
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={skillTag}
+                    onChange={(e) => setSkillTag(e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Prompt / Statement
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={prompt}
+                    onChange={(e) => setPrompt(e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
+              </div>
+
+              {(item.question.type === "tfng" ||
+                item.question.type === "sentence-completion" ||
+                item.question.type === "matching-headings") && (
+                <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700">
+                        Passage Title
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={passageTitle}
+                        onChange={(e) => setPassageTitle(e.target.value)}
+                        className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                      />
+                    </div>
+                    {item.question.type === "tfng" && (
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700">
+                          Correct Answer
+                        </label>
+                        <select
+                          value={tfngAnswer}
+                          onChange={(e) => setTfngAnswer(e.target.value)}
+                          className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                        >
+                          {(item.question.mode === "tfng"
+                            ? ["TRUE", "FALSE", "NOT GIVEN"]
+                            : ["YES", "NO", "NOT GIVEN"]
+                          ).map((opt) => (
+                            <option key={opt} value={opt}>
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+                    {item.question.type === "sentence-completion" && (
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700">
+                          Word Limit
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={wordLimit}
+                          onChange={(e) => setWordLimit(e.target.value)}
+                          className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                        />
+                      </div>
+                    )}
+                    {item.question.type === "matching-headings" && (
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700">
+                          Paragraph Label
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={paragraphLabel}
+                          onChange={(e) => setParagraphLabel(e.target.value)}
+                          className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Passage / Paragraph
+                    </label>
+                    <textarea
+                      required
+                      rows={4}
+                      value={passageBody}
+                      onChange={(e) => setPassageBody(e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Evidence Quote (verbatim substring)
+                    </label>
+                    <input
+                      type="text"
+                      value={evidenceQuote}
+                      onChange={(e) => setEvidenceQuote(e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                    />
+                  </div>
+
+                  {item.question.type === "sentence-completion" && (
+                    <div className="grid gap-3 sm:grid-cols-3">
+                      <input
+                        type="text"
+                        placeholder="Before blank"
+                        value={beforeBlank}
+                        onChange={(e) => setBeforeBlank(e.target.value)}
+                        className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                      />
+                      <input
+                        type="text"
+                        placeholder="After blank"
+                        value={afterBlank}
+                        onChange={(e) => setAfterBlank(e.target.value)}
+                        className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                      />
+                      <input
+                        type="text"
+                        required
+                        placeholder="Accepted answers (comma-separated)"
+                        value={acceptedText}
+                        onChange={(e) => setAcceptedText(e.target.value)}
+                        className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                      />
+                    </div>
+                  )}
+
+                  {item.question.type === "matching-headings" && (
+                    <div className="space-y-2">
+                      {headings.map((h, i) => (
+                        <div key={h.id} className="flex items-center gap-2">
+                          <span className="w-6 text-center font-serif text-xs font-bold text-slate-600">
+                            {h.id}
+                          </span>
+                          <input
+                            type="text"
+                            value={h.text}
+                            onChange={(e) => {
+                              const next = [...headings];
+                              next[i] = { ...h, text: e.target.value };
+                              setHeadings(next);
+                            }}
+                            className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm"
+                          />
+                        </div>
+                      ))}
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700">
+                          Correct Heading
+                        </label>
+                        <select
+                          value={headingAnswerId}
+                          onChange={(e) => setHeadingAnswerId(e.target.value)}
+                          className="mt-1 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm"
+                        >
+                          {headings.map((h) => (
+                            <option key={h.id} value={h.id}>
+                              {h.id}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {item.question.type === "mcq" && (
+                <div className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                  <textarea
+                    rows={2}
+                    placeholder="Context sentence (optional)"
+                    value={mcqContext}
+                    onChange={(e) => setMcqContext(e.target.value)}
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                  />
+                  {mcqChoices.map((c, i) => (
+                    <div key={c.id} className="flex items-center gap-2">
+                      <span className="w-6 text-center text-xs font-bold uppercase text-slate-600">
+                        {c.id}
+                      </span>
+                      <input
+                        type="text"
+                        value={c.text}
+                        onChange={(e) => {
+                          const next = [...mcqChoices];
+                          next[i] = { ...c, text: e.target.value };
+                          setMcqChoices(next);
+                        }}
+                        className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm"
+                      />
+                    </div>
+                  ))}
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Correct Choice
+                    </label>
+                    <select
+                      value={mcqAnswerId}
+                      onChange={(e) => setMcqAnswerId(e.target.value)}
+                      className="mt-1 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm"
+                    >
+                      {mcqChoices.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.id.toUpperCase()}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              )}
+
+              {item.question.type === "cloze" && (
+                <div className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:grid-cols-2">
+                  <input
+                    type="text"
+                    placeholder="Before blank"
+                    value={beforeBlank}
+                    onChange={(e) => setBeforeBlank(e.target.value)}
+                    className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                  />
+                  <input
+                    type="text"
+                    placeholder="After blank"
+                    value={afterBlank}
+                    onChange={(e) => setAfterBlank(e.target.value)}
+                    className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                  />
+                  <input
+                    type="text"
+                    required
+                    placeholder="Options (comma-separated)"
+                    value={clozeOptionsText}
+                    onChange={(e) => setClozeOptionsText(e.target.value)}
+                    className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                  />
+                  <input
+                    type="text"
+                    required
+                    placeholder="Exact answer"
+                    value={clozeAnswer}
+                    onChange={(e) => setClozeAnswer(e.target.value)}
+                    className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                  />
+                </div>
+              )}
+
+              {item.question.type === "punctuation" && (
+                <div className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:grid-cols-3">
+                  <input
+                    type="text"
+                    required
+                    value={beforeSlot}
+                    onChange={(e) => setBeforeSlot(e.target.value)}
+                    className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                  />
+                  <input
+                    type="text"
+                    required
+                    value={afterSlot}
+                    onChange={(e) => setAfterSlot(e.target.value)}
+                    className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                  />
+                  <select
+                    value={puncAnswer}
+                    onChange={(e) => setPuncAnswer(e.target.value)}
+                    className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                  >
+                    {item.question.options.map((opt) => (
+                      <option key={opt.label} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Hints (one per line)
+                  </label>
+                  <textarea
+                    rows={2}
+                    required
+                    value={hintsText}
+                    onChange={(e) => setHintsText(e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Explanation
+                  </label>
+                  <textarea
+                    rows={2}
+                    required
+                    value={explanation}
+                    onChange={(e) => setExplanation(e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
+              </div>
+            </>
+          )}
+
+          {error && (
+            <p className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-800">
+              {error}
+            </p>
+          )}
+
+          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 pt-3">
+            <button
+              type="button"
+              onClick={onClose}
+              className="cursor-pointer rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              Cancel
+            </button>
+
+            {item.status === "draft" && (
+              <button
+                type="button"
+                disabled={busy}
+                onClick={(e) => void handleSave(e, "published")}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-emerald-700 disabled:opacity-60"
+              >
+                <Check className="h-4 w-4" />
+                <span>Save &amp; Publish</span>
+              </button>
+            )}
+
+            <button
+              type="submit"
+              disabled={busy}
+              className="cursor-pointer rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-blue-700 disabled:opacity-60"
+            >
+              Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}

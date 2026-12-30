@@ -57,7 +57,8 @@ export async function loadPracticeItems(filter?: {
 
     let query = supabase
       .from("questions")
-      .select("id, unit_slug, lesson_slug, type, difficulty, payload, created_at")
+      .select("id, unit_slug, lesson_slug, type, difficulty, status, payload, created_at")
+      .eq("status", "published")
       .order("created_at", { ascending: true });
 
     if (filter?.unitSlug) {

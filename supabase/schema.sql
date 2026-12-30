@@ -85,13 +85,20 @@ create table if not exists public.questions (
   lesson_slug text not null,
   type text not null,
   difficulty text not null,
+  status text not null default 'published' check (status in ('draft', 'published')),
   payload jsonb not null,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
 
+alter table public.questions
+  add column if not exists status text not null default 'published';
+
 create index if not exists questions_unit_lesson_idx
   on public.questions (unit_slug, lesson_slug);
+
+create index if not exists questions_status_idx
+  on public.questions (status, created_at desc);
 
 alter table public.questions enable row level security;
 
@@ -102,7 +109,10 @@ grant insert, update, delete on public.questions to authenticated;
 drop policy if exists "Anyone can read questions" on public.questions;
 create policy "Anyone can read questions"
   on public.questions for select
-  using (true);
+  using (
+    status = 'published'
+    or lower(coalesce(auth.jwt() ->> 'email', '')) = 'adil.akimshe@gmail.com'
+  );
 
 drop policy if exists "Admin can insert questions" on public.questions;
 create policy "Admin can insert questions"
@@ -164,3 +174,89 @@ drop policy if exists "Users can delete own vocab cards" on public.vocab_cards;
 create policy "Users can delete own vocab cards"
   on public.vocab_cards for delete
   using (auth.uid() = user_id);
+
+-- =====================================================================
+-- Admin Analytics RPCs (locked to adil.akimshe@gmail.com; no service key needed)
+-- =====================================================================
+
+create or replace function public.get_admin_student_stats()
+returns table (
+  user_id uuid,
+  email text,
+  provider text,
+  created_at timestamptz,
+  streak_days integer,
+  total_solved bigint,
+  accuracy_pct numeric,
+  vocab_cards_count bigint,
+  last_practiced timestamptz
+)
+language plpgsql
+security definer
+set search_path = public, auth
+as $$
+begin
+  if lower(coalesce(auth.jwt() ->> 'email', '')) <> 'adil.akimshe@gmail.com' then
+    raise exception 'Admin access required';
+  end if;
+
+  return query
+  select
+    u.id as user_id,
+    u.email::text as email,
+    coalesce(u.raw_app_meta_data ->> 'provider', 'email')::text as provider,
+    u.created_at,
+    coalesce(s.streak_days, 0) as streak_days,
+    count(distinct a.id) as total_solved,
+    round(
+      100.0 * count(distinct a.id) filter (where a.is_correct)
+      / nullif(count(distinct a.id), 0),
+      1
+    ) as accuracy_pct,
+    (select count(*) from public.vocab_cards v where v.user_id = u.id) as vocab_cards_count,
+    max(a.answered_at) as last_practiced
+  from auth.users u
+  left join public.question_attempts a on a.user_id = u.id
+  left join public.user_stats s on s.user_id = u.id
+  group by u.id, u.email, u.raw_app_meta_data, u.created_at, s.streak_days
+  order by last_practiced desc nulls last, u.created_at desc;
+end;
+$$;
+
+create or replace function public.get_admin_hardest_questions()
+returns table (
+  question_id text,
+  unit_slug text,
+  lesson_slug text,
+  attempts_count bigint,
+  accuracy_pct numeric
+)
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if lower(coalesce(auth.jwt() ->> 'email', '')) <> 'adil.akimshe@gmail.com' then
+    raise exception 'Admin access required';
+  end if;
+
+  return query
+  select
+    a.question_id,
+    max(a.unit_slug) as unit_slug,
+    max(a.lesson_slug) as lesson_slug,
+    count(*) as attempts_count,
+    round(
+      100.0 * count(*) filter (where a.is_correct) / nullif(count(*), 0),
+      1
+    ) as accuracy_pct
+  from public.question_attempts a
+  group by a.question_id
+  having count(*) >= 2
+  order by accuracy_pct asc, attempts_count desc
+  limit 25;
+end;
+$$;
+
+grant execute on function public.get_admin_student_stats() to authenticated;
+grant execute on function public.get_admin_hardest_questions() to authenticated;

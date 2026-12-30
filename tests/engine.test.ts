@@ -17,6 +17,7 @@ import { buildLessonsMapFromAttempts } from "@/lib/storage/supabase-repo";
 import { generateGoogleNoncePair } from "@/lib/auth/google-nonce";
 import { isAdminEmail } from "@/lib/auth/admin";
 import {
+  parseManagedQuestionRows,
   parseQuestionRows,
   toQuestionRow,
   validateBulkImportJson,
@@ -304,7 +305,11 @@ describe("endless selector & progress stats", () => {
       question: firstLesson.questions[0],
     };
 
-    const row = toQuestionRow(item);
+    const row = toQuestionRow(item, "draft");
+    expect(row.status).toBe("draft");
+    const managed = parseManagedQuestionRows([row]);
+    expect(managed).toHaveLength(1);
+    expect(managed[0].status).toBe("draft");
     const parsedBack = parseQuestionRows([row]);
     expect(parsedBack).toHaveLength(1);
     expect(parsedBack[0].question.id).toBe(item.question.id);

@@ -4,25 +4,33 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 import Link from "next/link";
 import {
   CheckCircle2,
+  ClipboardCheck,
   Database,
   FileUp,
+  Pencil,
   Plus,
   RefreshCw,
   Search,
   ShieldAlert,
   Trash2,
   Upload,
+  Users,
 } from "lucide-react";
 import { useProgress } from "@/hooks/use-progress";
 import { isAdminEmail } from "@/lib/auth/admin";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { QuestionSchema } from "@/lib/schemas/content";
 import {
-  parseQuestionRows,
+  parseManagedQuestionRows,
   toQuestionRow,
   validateBulkImportJson,
+  type ManagedQuestionItem,
   type QuestionRow,
+  type QuestionStatus,
 } from "@/lib/questions-codec";
+import { DraftReviewQueue } from "./DraftReviewQueue";
+import { QuestionEditorModal } from "./QuestionEditorModal";
+import { StudentsAnalyticsTab } from "./StudentsAnalyticsTab";
 import { cn } from "@/lib/utils";
 import type { PracticeItem } from "@/lib/engine/selector";
 import type { Difficulty, Lesson, Question, UnitMetadata, UnitSlug } from "@/types";
@@ -32,13 +40,13 @@ interface AdminDashboardProps {
   lessons: Lesson[];
 }
 
-type TabKey = "manage" | "add" | "bulk";
+type TabKey = "review" | "manage" | "students" | "add" | "bulk";
 
 const EXAMPLE_BULK_JSON = `[
   {
     "unitSlug": "vocabulary",
     "lessonSlug": "common-ielts-vocabulary",
-    "id": "vocab-custom-01",
+    "id": "vocab-ai-01",
     "type": "mcq",
     "difficulty": "foundation",
     "skillTag": "Common IELTS Synonym",
@@ -74,8 +82,11 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
   const supabase = createSupabaseBrowserClient();
   const isAdmin = isAdminEmail(user?.email);
 
-  const [tab, setTab] = useState<TabKey>("manage");
-  const [dbItems, setDbItems] = useState<PracticeItem[]>([]);
+  const [tab, setTab] = useState<TabKey>("review");
+  const [dbItems, setDbItems] = useState<ManagedQuestionItem[]>([]);
+  const [editingItem, setEditingItem] = useState<ManagedQuestionItem | null>(
+    null
+  );
   const [loadingDb, setLoadingDb] = useState(false);
   const [busy, setBusy] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
@@ -83,6 +94,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
 
   // Manage tab filters
   const [filterUnit, setFilterUnit] = useState<"all" | UnitSlug>("all");
+  const [filterStatus, setFilterStatus] = useState<"all" | QuestionStatus>("all");
   const [searchQuery, setSearchQuery] = useState("");
 
   // Add single question state
@@ -96,6 +108,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
   );
   const [formType, setFormType] = useState<Question["type"]>("mcq");
   const [formDifficulty, setFormDifficulty] = useState<Difficulty>("foundation");
+  const [formStatus, setFormStatus] = useState<QuestionStatus>("published");
   const [formSkillTag, setFormSkillTag] = useState("");
   const [formPrompt, setFormPrompt] = useState("");
   const [formHint, setFormHint] = useState("");
@@ -142,9 +155,10 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
   const [mhHeading5, setMhHeading5] = useState("");
   const [mhAnswerId, setMhAnswerId] = useState("i");
 
-  // Bulk JSON state
+  // Bulk JSON state (defaults to Draft so AI-generated batches go through Review Queue!)
   const [bulkUnit, setBulkUnit] = useState<UnitSlug>("vocabulary");
   const [bulkLesson, setBulkLesson] = useState("common-ielts-vocabulary");
+  const [bulkStatus, setBulkStatus] = useState<QuestionStatus>("draft");
   const [bulkJson, setBulkJson] = useState("");
 
   const builtInItems: PracticeItem[] = useMemo(
@@ -159,7 +173,6 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
     [lessons]
   );
 
-  // Sync default lesson whenever selected unit changes
   useEffect(() => {
     if (!formUnitLessons.some((l) => l.slug === formLesson)) {
       setFormLesson(formUnitLessons[0]?.slug ?? "");
@@ -182,17 +195,19 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
     setErrorMessage(null);
     const { data, error } = await supabase
       .from("questions")
-      .select("id, unit_slug, lesson_slug, type, difficulty, payload, created_at")
+      .select(
+        "id, unit_slug, lesson_slug, type, difficulty, status, payload, created_at"
+      )
       .order("created_at", { ascending: false });
 
     setLoadingDb(false);
     if (error) {
       setErrorMessage(
-        `${error.message}. If you haven't created the questions table yet, run the updated supabase/schema.sql in Supabase SQL Editor.`
+        `${error.message}. Run the updated supabase/schema.sql in Supabase SQL Editor if you haven't added the status column yet.`
       );
       return;
     }
-    setDbItems(parseQuestionRows((data ?? []) as QuestionRow[]));
+    setDbItems(parseManagedQuestionRows((data ?? []) as QuestionRow[]));
   }, [supabase, isAdmin]);
 
   useEffect(() => {
@@ -201,19 +216,25 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
     }
   }, [isAdmin, fetchDbQuestions]);
 
+  const draftItems = useMemo(
+    () => dbItems.filter((item) => item.status === "draft"),
+    [dbItems]
+  );
+  const publishedCount = dbItems.length - draftItems.length;
+
   const handleSeedBuiltIn = async () => {
     if (!supabase) return;
     setBusy(true);
     setErrorMessage(null);
     setStatusMessage(null);
     try {
-      const rows = builtInItems.map(toQuestionRow);
+      const rows = builtInItems.map((item) => toQuestionRow(item, "published"));
       const { error } = await supabase
         .from("questions")
         .upsert(rows, { onConflict: "id" });
       if (error) throw error;
       setStatusMessage(
-        `Synced ${rows.length} built-in questions to Supabase.`
+        `Synced ${rows.length} built-in questions to Supabase (published).`
       );
       await fetchDbQuestions();
     } catch (err) {
@@ -223,9 +244,96 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
     }
   };
 
-  const handleDeleteQuestion = async (id: string) => {
+  const handleSaveEdited = async (
+    updated: ManagedQuestionItem,
+    nextStatus: QuestionStatus
+  ) => {
     if (!supabase) return;
-    if (!window.confirm(`Delete question "${id}" from Supabase?`)) return;
+    setBusy(true);
+    setErrorMessage(null);
+    setStatusMessage(null);
+    try {
+      const row = toQuestionRow(updated, nextStatus);
+      const { error } = await supabase
+        .from("questions")
+        .upsert(row, { onConflict: "id" });
+      if (error) throw error;
+      setDbItems((prev) =>
+        prev.map((item) =>
+          item.question.id === updated.question.id
+            ? { ...updated, status: nextStatus }
+            : item
+        )
+      );
+      setEditingItem(null);
+      setStatusMessage(
+        nextStatus === "published"
+          ? `Saved & published "${updated.question.id}".`
+          : `Saved draft "${updated.question.id}".`
+      );
+    } catch (err) {
+      setErrorMessage(getSupabaseError(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleApproveDraft = async (item: ManagedQuestionItem) => {
+    if (!supabase) return;
+    setBusy(true);
+    setErrorMessage(null);
+    setStatusMessage(null);
+    try {
+      const { error } = await supabase
+        .from("questions")
+        .update({ status: "published", updated_at: new Date().toISOString() })
+        .eq("id", item.question.id);
+      if (error) throw error;
+      setDbItems((prev) =>
+        prev.map((x) =>
+          x.question.id === item.question.id ? { ...x, status: "published" } : x
+        )
+      );
+      setStatusMessage(`Approved & published "${item.question.id}".`);
+    } catch (err) {
+      setErrorMessage(getSupabaseError(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleToggleStatus = async (item: ManagedQuestionItem) => {
+    if (!supabase) return;
+    const nextStatus: QuestionStatus =
+      item.status === "published" ? "draft" : "published";
+    setBusy(true);
+    setErrorMessage(null);
+    try {
+      const { error } = await supabase
+        .from("questions")
+        .update({ status: nextStatus, updated_at: new Date().toISOString() })
+        .eq("id", item.question.id);
+      if (error) throw error;
+      setDbItems((prev) =>
+        prev.map((x) =>
+          x.question.id === item.question.id ? { ...x, status: nextStatus } : x
+        )
+      );
+    } catch (err) {
+      setErrorMessage(getSupabaseError(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleDeleteQuestion = async (id: string, skipConfirm = false) => {
+    if (!supabase) return;
+    if (
+      !skipConfirm &&
+      !window.confirm(`Delete question "${id}" from Supabase?`)
+    ) {
+      return;
+    }
     setBusy(true);
     setErrorMessage(null);
     setStatusMessage(null);
@@ -358,17 +466,24 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
 
     setBusy(true);
     try {
-      const row = toQuestionRow({
-        unitSlug: formUnit,
-        lessonSlug: formLesson,
-        question: parsed.data,
-      });
+      const row = toQuestionRow(
+        {
+          unitSlug: formUnit,
+          lessonSlug: formLesson,
+          question: parsed.data,
+        },
+        formStatus
+      );
       const { error } = await supabase
         .from("questions")
         .upsert(row, { onConflict: "id" });
       if (error) throw error;
 
-      setStatusMessage(`Added question "${id}" to Supabase (live now!).`);
+      setStatusMessage(
+        formStatus === "draft"
+          ? `Added "${id}" to Review Queue (draft).`
+          : `Added & published "${id}".`
+      );
       setFormPrompt("");
       setFormHint("");
       setFormExplanation("");
@@ -411,16 +526,23 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
     setErrorMessage(null);
     setStatusMessage(null);
     try {
-      const rows = bulkValidation.valid.map(toQuestionRow);
+      const rows = bulkValidation.valid.map((item) =>
+        toQuestionRow(item, bulkStatus)
+      );
       const { error } = await supabase
         .from("questions")
         .upsert(rows, { onConflict: "id" });
       if (error) throw error;
       setStatusMessage(
-        `Imported ${rows.length} ${rows.length === 1 ? "question" : "questions"} into Supabase.`
+        bulkStatus === "draft"
+          ? `Imported ${rows.length} ${rows.length === 1 ? "question" : "questions"} into the Review Queue (drafts).`
+          : `Imported & published ${rows.length} ${rows.length === 1 ? "question" : "questions"}.`
       );
       setBulkJson("");
       await fetchDbQuestions();
+      if (bulkStatus === "draft") {
+        setTab("review");
+      }
     } catch (err) {
       setErrorMessage(getSupabaseError(err));
     } finally {
@@ -431,6 +553,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
   const filteredDbItems = useMemo(() => {
     return dbItems.filter((item) => {
       if (filterUnit !== "all" && item.unitSlug !== filterUnit) return false;
+      if (filterStatus !== "all" && item.status !== filterStatus) return false;
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         const hay = `${item.question.id} ${item.lessonSlug} ${item.question.skillTag} ${item.question.prompt}`.toLowerCase();
@@ -438,7 +561,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
       }
       return true;
     });
-  }, [dbItems, filterUnit, searchQuery]);
+  }, [dbItems, filterUnit, filterStatus, searchQuery]);
 
   if (authLoading) {
     return (
@@ -481,16 +604,15 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       {/* Header */}
       <header className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div>
-          <h1 className="text-xl font-bold text-slate-900">
-            Question Bank Admin
-          </h1>
+          <h1 className="text-xl font-bold text-slate-900">Admin Dashboard</h1>
           <p className="mt-1 text-xs text-slate-500">
-            Supabase live questions: <strong>{dbItems.length}</strong> ·
-            Built-in fallback: <strong>{builtInItems.length}</strong>
+            Published: <strong>{publishedCount}</strong> · Drafts in review:{" "}
+            <strong>{draftItems.length}</strong> · Built-in fallback:{" "}
+            <strong>{builtInItems.length}</strong>
           </p>
         </div>
 
@@ -501,7 +623,9 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
             onClick={() => void fetchDbQuestions()}
             className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
           >
-            <RefreshCw className={cn("h-3.5 w-3.5", loadingDb && "animate-spin")} />
+            <RefreshCw
+              className={cn("h-3.5 w-3.5", loadingDb && "animate-spin")}
+            />
             <span>Refresh</span>
           </button>
 
@@ -512,7 +636,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
             className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 disabled:opacity-60"
           >
             <Database className="h-3.5 w-3.5" />
-            <span>Sync {builtInItems.length} Built-in Questions to Supabase</span>
+            <span>Sync {builtInItems.length} Built-in Questions</span>
           </button>
         </div>
       </header>
@@ -531,15 +655,40 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
       )}
 
       {/* Tabs */}
-      <div className="mt-6 flex items-center gap-2 border-b border-slate-200">
+      <div className="mt-6 flex items-center gap-1 overflow-x-auto border-b border-slate-200">
         {(
           [
-            { id: "manage", label: `Manage (${dbItems.length})`, icon: Database },
-            { id: "add", label: "Add Question", icon: Plus },
-            { id: "bulk", label: "Bulk JSON Import", icon: Upload },
+            {
+              id: "review",
+              label: "Review Queue",
+              badge: draftItems.length,
+              badgeTone: "amber",
+              icon: ClipboardCheck,
+            },
+            {
+              id: "manage",
+              label: `Manage (${dbItems.length})`,
+              icon: Database,
+            },
+            {
+              id: "students",
+              label: "Students",
+              icon: Users,
+            },
+            {
+              id: "add",
+              label: "Add Question",
+              icon: Plus,
+            },
+            {
+              id: "bulk",
+              label: "Bulk JSON Import",
+              icon: Upload,
+            },
           ] as const
         ).map((t) => {
           const Icon = t.icon;
+          const badgeCount = "badge" in t ? t.badge : 0;
           return (
             <button
               key={t.id}
@@ -550,7 +699,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
                 setStatusMessage(null);
               }}
               className={cn(
-                "inline-flex cursor-pointer items-center gap-1.5 border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors",
+                "inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors",
                 tab === t.id
                   ? "border-blue-600 text-blue-700"
                   : "border-transparent text-slate-500 hover:text-slate-900"
@@ -558,16 +707,33 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
             >
               <Icon className="h-4 w-4" />
               <span>{t.label}</span>
+              {badgeCount > 0 && (
+                <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-800">
+                  {badgeCount}
+                </span>
+              )}
             </button>
           );
         })}
       </div>
 
-      {/* TAB 1: MANAGE */}
+      {/* TAB 1: AI DRAFT REVIEW QUEUE */}
+      {tab === "review" && (
+        <DraftReviewQueue
+          drafts={draftItems}
+          busy={busy}
+          onApprove={handleApproveDraft}
+          onReject={(item) => handleDeleteQuestion(item.question.id, true)}
+          onEdit={(item) => setEditingItem(item)}
+          onGoToBulkImport={() => setTab("bulk")}
+        />
+      )}
+
+      {/* TAB 2: MANAGE QUESTIONS */}
       {tab === "manage" && (
         <section className="mt-5 space-y-4">
           <div className="flex flex-wrap items-center gap-3">
-            <div className="relative flex-1 min-w-52">
+            <div className="relative min-w-52 flex-1">
               <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400" />
               <input
                 type="text"
@@ -579,8 +745,22 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
             </div>
 
             <select
+              value={filterStatus}
+              onChange={(e) =>
+                setFilterStatus(e.target.value as "all" | QuestionStatus)
+              }
+              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-blue-600"
+            >
+              <option value="all">All Statuses</option>
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+            </select>
+
+            <select
               value={filterUnit}
-              onChange={(e) => setFilterUnit(e.target.value as "all" | UnitSlug)}
+              onChange={(e) =>
+                setFilterUnit(e.target.value as "all" | UnitSlug)
+              }
               className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-blue-600"
             >
               <option value="all">All Categories</option>
@@ -598,7 +778,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
                 No questions in Supabase yet.
               </p>
               <p className="mt-1 text-xs text-slate-500">
-                Click <strong>Sync {builtInItems.length} Built-in Questions to Supabase</strong> above to populate your live table in one click.
+                Click <strong>Sync {builtInItems.length} Built-in Questions</strong> above to populate your live table in one click.
               </p>
             </div>
           ) : (
@@ -613,6 +793,16 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
                       <span className="font-mono font-semibold text-slate-500">
                         {item.question.id}
                       </span>
+                      <span
+                        className={cn(
+                          "rounded-full px-2 py-0.5 font-semibold",
+                          item.status === "published"
+                            ? "bg-emerald-50 text-emerald-700"
+                            : "bg-amber-100 text-amber-800"
+                        )}
+                      >
+                        {item.status}
+                      </span>
                       <span className="rounded-full bg-slate-100 px-2 py-0.5 font-semibold text-slate-700">
                         {item.unitSlug}
                       </span>
@@ -625,15 +815,40 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
                       {item.question.prompt}
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={() => void handleDeleteQuestion(item.question.id)}
-                    className="shrink-0 cursor-pointer rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
-                    title="Delete question"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
+
+                  <div className="flex shrink-0 items-center gap-1">
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => void handleToggleStatus(item)}
+                      className="cursor-pointer rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                      title={
+                        item.status === "published"
+                          ? "Move back to draft"
+                          : "Publish live"
+                      }
+                    >
+                      {item.status === "published" ? "Unpublish" : "Publish"}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => setEditingItem(item)}
+                      className="cursor-pointer rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-800"
+                      title="Edit question"
+                    >
+                      <Pencil className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => void handleDeleteQuestion(item.question.id)}
+                      className="cursor-pointer rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                      title="Delete question"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -641,13 +856,30 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
         </section>
       )}
 
-      {/* TAB 2: ADD SINGLE QUESTION */}
+      {/* TAB 3: STUDENTS & ANALYTICS */}
+      {tab === "students" && (
+        <StudentsAnalyticsTab
+          supabase={supabase}
+          onEditQuestionById={(questionId) => {
+            const found = dbItems.find((i) => i.question.id === questionId);
+            if (found) {
+              setEditingItem(found);
+            } else {
+              setErrorMessage(
+                `Question "${questionId}" is not in Supabase yet—click "Sync Built-in Questions" first to edit it.`
+              );
+            }
+          }}
+        />
+      )}
+
+      {/* TAB 4: ADD SINGLE QUESTION */}
       {tab === "add" && (
         <form
           onSubmit={handleCreateSingle}
           className="mt-5 space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
         >
-          <div className="grid gap-4 sm:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-5">
             <div>
               <label className="block text-xs font-semibold text-slate-700">
                 Category
@@ -688,7 +920,9 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
               </label>
               <select
                 value={formType}
-                onChange={(e) => setFormType(e.target.value as Question["type"])}
+                onChange={(e) =>
+                  setFormType(e.target.value as Question["type"])
+                }
                 className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
               >
                 <option value="tfng">TFNG / YNNG</option>
@@ -714,6 +948,22 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
                 <option value="foundation">Band 6.5</option>
                 <option value="band-7">Band 7.5</option>
                 <option value="band-8-plus">Band 8.5+</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700">
+                Save As
+              </label>
+              <select
+                value={formStatus}
+                onChange={(e) =>
+                  setFormStatus(e.target.value as QuestionStatus)
+                }
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              >
+                <option value="published">Published (Live)</option>
+                <option value="draft">Draft (Review Queue)</option>
               </select>
             </div>
           </div>
@@ -748,7 +998,6 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
             </div>
           </div>
 
-          {/* Type-specific fields */}
           {formType === "tfng" && (
             <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
               <div className="grid gap-3 sm:grid-cols-3">
@@ -804,47 +1053,34 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-700">
-                  Short Passage
-                </label>
-                <textarea
-                  required
-                  rows={4}
-                  value={passage}
-                  onChange={(e) => setPassage(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
-                />
-              </div>
+              <textarea
+                required
+                rows={4}
+                placeholder="Short Passage"
+                value={passage}
+                onChange={(e) => setPassage(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              />
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-700">
-                  Evidence Quote (optional, must match passage text verbatim)
-                </label>
-                <input
-                  type="text"
-                  value={evidenceQuote}
-                  onChange={(e) => setEvidenceQuote(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
-                />
-              </div>
+              <input
+                type="text"
+                placeholder="Evidence Quote (optional, must match passage text verbatim)"
+                value={evidenceQuote}
+                onChange={(e) => setEvidenceQuote(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              />
             </div>
           )}
 
           {formType === "mcq" && (
             <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-              <div>
-                <label className="block text-xs font-semibold text-slate-700">
-                  Context Sentence (optional)
-                </label>
-                <textarea
-                  rows={2}
-                  value={mcqContext}
-                  onChange={(e) => setMcqContext(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
-                />
-              </div>
-
+              <textarea
+                rows={2}
+                placeholder="Context Sentence (optional)"
+                value={mcqContext}
+                onChange={(e) => setMcqContext(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              />
               <div className="grid gap-3 sm:grid-cols-2">
                 <input
                   type="text"
@@ -878,100 +1114,83 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
                   className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
                 />
               </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-700">
-                  Correct Choice
-                </label>
-                <select
-                  value={mcqAnswerId}
-                  onChange={(e) => setMcqAnswerId(e.target.value)}
-                  className="mt-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
-                >
-                  <option value="a">A</option>
-                  <option value="b">B</option>
-                  <option value="c">C</option>
-                  <option value="d">D</option>
-                </select>
-              </div>
+              <select
+                value={mcqAnswerId}
+                onChange={(e) => setMcqAnswerId(e.target.value)}
+                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              >
+                <option value="a">Correct: A</option>
+                <option value="b">Correct: B</option>
+                <option value="c">Correct: C</option>
+                <option value="d">Correct: D</option>
+              </select>
             </div>
           )}
 
           {formType === "cloze" && (
-            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-              <div className="grid gap-3 sm:grid-cols-2">
-                <input
-                  type="text"
-                  placeholder="Text before blank (optional)"
-                  value={beforeBlank}
-                  onChange={(e) => setBeforeBlank(e.target.value)}
-                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
-                />
-                <input
-                  type="text"
-                  required
-                  placeholder="Text after blank"
-                  value={afterBlank}
-                  onChange={(e) => setAfterBlank(e.target.value)}
-                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
-                />
-              </div>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <input
-                  type="text"
-                  required
-                  placeholder="Comma-separated options (e.g. Despite, Although, Whereas, However)"
-                  value={clozeOptionsText}
-                  onChange={(e) => setClozeOptionsText(e.target.value)}
-                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
-                />
-                <input
-                  type="text"
-                  required
-                  placeholder="Exact correct option"
-                  value={clozeAnswer}
-                  onChange={(e) => setClozeAnswer(e.target.value)}
-                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
-                />
-              </div>
+            <div className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:grid-cols-2">
+              <input
+                type="text"
+                placeholder="Text before blank (optional)"
+                value={beforeBlank}
+                onChange={(e) => setBeforeBlank(e.target.value)}
+                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              />
+              <input
+                type="text"
+                required
+                placeholder="Text after blank"
+                value={afterBlank}
+                onChange={(e) => setAfterBlank(e.target.value)}
+                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              />
+              <input
+                type="text"
+                required
+                placeholder="Comma-separated options"
+                value={clozeOptionsText}
+                onChange={(e) => setClozeOptionsText(e.target.value)}
+                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              />
+              <input
+                type="text"
+                required
+                placeholder="Exact correct option"
+                value={clozeAnswer}
+                onChange={(e) => setClozeAnswer(e.target.value)}
+                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              />
             </div>
           )}
 
           {formType === "punctuation" && (
-            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-              <div className="grid gap-3 sm:grid-cols-2">
-                <input
-                  type="text"
-                  required
-                  placeholder="Text before punctuation slot"
-                  value={beforeSlot}
-                  onChange={(e) => setBeforeSlot(e.target.value)}
-                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
-                />
-                <input
-                  type="text"
-                  required
-                  placeholder="Text after punctuation slot"
-                  value={afterSlot}
-                  onChange={(e) => setAfterSlot(e.target.value)}
-                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-slate-700">
-                  Correct Punctuation
-                </label>
-                <select
-                  value={puncAnswer}
-                  onChange={(e) => setPuncAnswer(e.target.value)}
-                  className="mt-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
-                >
-                  <option value=",">Comma (,)</option>
-                  <option value=";">Semicolon (;)</option>
-                  <option value=":">Colon (:)</option>
-                  <option value="">No punctuation</option>
-                </select>
-              </div>
+            <div className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:grid-cols-3">
+              <input
+                type="text"
+                required
+                placeholder="Text before slot"
+                value={beforeSlot}
+                onChange={(e) => setBeforeSlot(e.target.value)}
+                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              />
+              <input
+                type="text"
+                required
+                placeholder="Text after slot"
+                value={afterSlot}
+                onChange={(e) => setAfterSlot(e.target.value)}
+                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              />
+              <select
+                value={puncAnswer}
+                onChange={(e) => setPuncAnswer(e.target.value)}
+                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              >
+                <option value=",">Comma (,)</option>
+                <option value=";">Semicolon (;)</option>
+                <option value=":">Colon (:)</option>
+                <option value="">No punctuation</option>
+              </select>
             </div>
           )}
 
@@ -1023,14 +1242,14 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
                 <input
                   type="text"
                   required
-                  placeholder="Accepted answers (comma-separated, e.g. water)"
+                  placeholder="Accepted answers (comma-separated)"
                   value={scAcceptedText}
                   onChange={(e) => setScAcceptedText(e.target.value)}
                   className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
                 />
                 <input
                   type="text"
-                  placeholder="Evidence quote (optional, exact substring)"
+                  placeholder="Evidence quote (optional, verbatim)"
                   value={evidenceQuote}
                   onChange={(e) => setEvidenceQuote(e.target.value)}
                   className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
@@ -1121,7 +1340,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
               </div>
               <input
                 type="text"
-                placeholder="Evidence quote (optional, exact substring)"
+                placeholder="Evidence quote (optional, verbatim)"
                 value={evidenceQuote}
                 onChange={(e) => setEvidenceQuote(e.target.value)}
                 className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
@@ -1139,11 +1358,9 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
                 required
                 value={formHint}
                 onChange={(e) => setFormHint(e.target.value)}
-                placeholder="Helpful clue without revealing the answer"
                 className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
               />
             </div>
-
             <div>
               <label className="block text-xs font-semibold text-slate-700">
                 Explanation
@@ -1153,7 +1370,6 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
                 required
                 value={formExplanation}
                 onChange={(e) => setFormExplanation(e.target.value)}
-                placeholder="Why the answer is correct"
                 className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
               />
             </div>
@@ -1165,19 +1381,19 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
             className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-blue-700 disabled:opacity-60"
           >
             <Plus className="h-4 w-4" />
-            <span>Save Question to Supabase</span>
+            <span>Save Question</span>
           </button>
         </form>
       )}
 
-      {/* TAB 3: BULK JSON IMPORT */}
+      {/* TAB 5: BULK JSON IMPORT (AI BATCH STAGING) */}
       {tab === "bulk" && (
         <section className="mt-5 space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-700">
-                  Default Category (if omitted in JSON)
+                  Default Category
                 </label>
                 <select
                   value={bulkUnit}
@@ -1206,6 +1422,22 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
                       {l.title}
                     </option>
                   ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700">
+                  Import Destination
+                </label>
+                <select
+                  value={bulkStatus}
+                  onChange={(e) =>
+                    setBulkStatus(e.target.value as QuestionStatus)
+                  }
+                  className="mt-1 rounded-xl border border-amber-300 bg-amber-50/70 px-3 py-2 text-sm font-semibold text-amber-900"
+                >
+                  <option value="draft">Draft → Review Queue (Recommended for AI)</option>
+                  <option value="published">Publish Live Immediately</option>
                 </select>
               </div>
             </div>
@@ -1240,7 +1472,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
             rows={12}
             value={bulkJson}
             onChange={(e) => setBulkJson(e.target.value)}
-            placeholder="Paste a JSON array of questions here..."
+            placeholder="Paste an AI-generated JSON array of questions here..."
             className="w-full rounded-xl border border-slate-300 p-3 font-mono text-xs leading-relaxed text-slate-800 outline-none focus:border-blue-600"
           />
 
@@ -1282,13 +1514,24 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
           >
             <Upload className="h-4 w-4" />
             <span>
-              Import {bulkValidation?.valid.length ?? 0} Valid{" "}
-              {(bulkValidation?.valid.length ?? 0) === 1
-                ? "Question"
-                : "Questions"}
+              {bulkStatus === "draft"
+                ? `Send ${bulkValidation?.valid.length ?? 0} to Review Queue`
+                : `Import & Publish ${bulkValidation?.valid.length ?? 0}`}
             </span>
           </button>
         </section>
+      )}
+
+      {/* Inline Question Editor Modal */}
+      {editingItem && (
+        <QuestionEditorModal
+          item={editingItem}
+          units={units}
+          lessons={lessons}
+          busy={busy}
+          onClose={() => setEditingItem(null)}
+          onSave={handleSaveEdited}
+        />
       )}
     </div>
   );
