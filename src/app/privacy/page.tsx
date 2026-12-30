@@ -12,21 +12,21 @@ export default function PrivacyPage() {
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
       <Link
         href="/"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
       >
         <ArrowLeft className="h-4 w-4" />
         <span>Back to skills</span>
       </Link>
 
-      <article className="mt-5 rounded-xl border border-neutral-200 bg-white p-7 sm:p-9">
-        <h1 className="font-serif text-3xl font-semibold tracking-tight text-neutral-950">
+      <article className="mt-5 rounded-xl border border-neutral-200 bg-white p-7 sm:p-9 dark:border-neutral-800 dark:bg-[#141414]">
+        <h1 className="font-serif text-3xl font-semibold tracking-tight text-neutral-950 dark:text-white">
           Privacy Policy
         </h1>
-        <p className="mt-1 text-xs text-neutral-500">
+        <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
           Last updated: December 29, 2026
         </p>
 
-        <div className="mt-6 space-y-6 text-sm leading-relaxed text-slate-700">
+        <div className="mt-6 space-y-6 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300 [&_h2]:text-neutral-950 dark:[&_h2]:text-white">
           <section>
             <h2 className="text-base font-bold text-slate-900">
               1. Practicing Without an Account (Guest Mode)

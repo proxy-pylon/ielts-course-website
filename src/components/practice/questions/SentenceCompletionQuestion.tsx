@@ -34,17 +34,17 @@ export function SentenceCompletionQuestion({
     <div className="grid gap-6 lg:grid-cols-12">
       {/* Left: Short Reading Passage */}
       <div className="lg:col-span-7">
-        <div className="flex h-full flex-col rounded-xl border border-neutral-200 bg-white p-6 sm:p-7">
-          <h3 className="text-lg font-semibold text-neutral-950 sm:text-xl">
+        <div className="flex h-full flex-col rounded-xl border border-neutral-200 bg-white p-6 sm:p-7 dark:border-neutral-800 dark:bg-[#141414]">
+          <h3 className="text-lg font-semibold text-neutral-950 sm:text-xl dark:text-white">
             {question.passageTitle}
           </h3>
 
-          <p className="mt-3.5 text-[15.5px] leading-[1.8] text-neutral-800 sm:text-[16px]">
+          <p className="mt-3.5 text-[15.5px] leading-[1.8] text-neutral-800 sm:text-[16px] dark:text-neutral-200">
             {segmentsWithOffsets.map((seg, idx) =>
               seg.highlighted ? (
                 <mark
                   key={idx}
-                  className="rounded-xs bg-emerald-100 px-1 py-0.5 text-slate-900 ring-1 ring-emerald-300/80"
+                  className="rounded-xs bg-emerald-100 px-1 py-0.5 text-neutral-950 ring-1 ring-emerald-300/80 dark:bg-emerald-900/60 dark:text-emerald-50 dark:ring-emerald-700/80"
                 >
                   <MineableText
                     text={seg.text}
@@ -69,21 +69,21 @@ export function SentenceCompletionQuestion({
       </div>
 
       {/* Right: Fill-in-the-blank sentence */}
-      <div className="flex flex-col justify-between rounded-xl border border-neutral-200 bg-white p-6 sm:p-7 lg:col-span-5">
+      <div className="flex flex-col justify-between rounded-xl border border-neutral-200 bg-white p-6 sm:p-7 lg:col-span-5 dark:border-neutral-800 dark:bg-[#141414]">
         <div>
-          <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
+          <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase dark:text-neutral-500">
             Complete the sentence below.
           </p>
-          <p className="mt-1.5 text-sm leading-snug text-neutral-600">
+          <p className="mt-1.5 text-sm leading-snug text-neutral-600 dark:text-neutral-400">
             Choose{" "}
-            <strong className="font-semibold text-neutral-950">
+            <strong className="font-semibold text-neutral-950 dark:text-white">
               {question.wordLimit}
             </strong>{" "}
             from the passage for your answer.
           </p>
 
-          <div className="mt-5 border-t border-neutral-100 pt-5">
-            <p className="text-base leading-[2.1] text-neutral-950">
+          <div className="mt-5 border-t border-neutral-100 pt-5 dark:border-neutral-800/80">
+            <p className="text-base leading-[2.1] text-neutral-950 dark:text-neutral-100">
               {question.beforeBlank && <span>{question.beforeBlank} </span>}
               <input
                 type="text"
@@ -95,15 +95,15 @@ export function SentenceCompletionQuestion({
                 spellCheck={false}
                 aria-label="Fill in the blank"
                 className={cn(
-                  "mx-1 inline-block w-40 rounded-lg border-2 bg-white px-2.5 py-1 font-sans text-sm font-semibold outline-none transition-colors sm:w-44 sm:text-base",
+                  "mx-1 inline-block w-40 rounded-lg border-2 bg-white px-2.5 py-1 font-sans text-sm font-semibold outline-none transition-colors sm:w-44 sm:text-base dark:bg-[#0e0e0e]",
                   !isChecked &&
-                    "border-neutral-300 text-neutral-950 focus:border-neutral-900 focus:ring-2 focus:ring-neutral-200",
+                    "border-neutral-300 text-neutral-950 focus:border-neutral-900 focus:ring-2 focus:ring-neutral-200 dark:border-neutral-700 dark:text-white dark:focus:border-neutral-200 dark:focus:ring-neutral-800",
                   isChecked &&
                     isCorrect &&
-                    "border-emerald-500 bg-emerald-50 text-emerald-900",
+                    "border-emerald-500 bg-emerald-50 text-emerald-900 dark:border-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-200",
                   isChecked &&
                     !isCorrect &&
-                    "border-rose-400 bg-rose-50 text-rose-900 line-through"
+                    "border-rose-400 bg-rose-50 text-rose-900 line-through dark:border-rose-600 dark:bg-rose-950/50 dark:text-rose-200"
                 )}
               />
               {isChecked && !isCorrect && (

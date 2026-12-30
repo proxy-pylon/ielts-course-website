@@ -32,22 +32,22 @@ export function MatchingHeadingsQuestion({
     <div className="grid gap-6 lg:grid-cols-12">
       {/* Left: Paragraph */}
       <div className="lg:col-span-7">
-        <div className="flex h-full flex-col rounded-xl border border-neutral-200 bg-white p-6 sm:p-7">
+        <div className="flex h-full flex-col rounded-xl border border-neutral-200 bg-white p-6 sm:p-7 dark:border-neutral-800 dark:bg-[#141414]">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="text-lg font-semibold text-neutral-950 sm:text-xl">
+            <h3 className="text-lg font-semibold text-neutral-950 sm:text-xl dark:text-white">
               {question.passageTitle}
             </h3>
-            <span className="text-xs font-medium text-neutral-400">
+            <span className="text-xs font-medium text-neutral-400 dark:text-neutral-500">
               {question.paragraphLabel}
             </span>
           </div>
 
-          <p className="mt-3.5 text-[15.5px] leading-[1.8] text-neutral-800 sm:text-[16px]">
+          <p className="mt-3.5 text-[15.5px] leading-[1.8] text-neutral-800 sm:text-[16px] dark:text-neutral-200">
             {segmentsWithOffsets.map((seg, idx) =>
               seg.highlighted ? (
                 <mark
                   key={idx}
-                  className="rounded-xs bg-emerald-100 px-1 py-0.5 text-slate-900 ring-1 ring-emerald-300/80"
+                  className="rounded-xs bg-emerald-100 px-1 py-0.5 text-neutral-950 ring-1 ring-emerald-300/80 dark:bg-emerald-900/60 dark:text-emerald-50 dark:ring-emerald-700/80"
                 >
                   <MineableText
                     text={seg.text}
@@ -80,9 +80,9 @@ export function MatchingHeadingsQuestion({
       </div>
 
       {/* Right: List of Headings */}
-      <div className="flex flex-col justify-between rounded-xl border border-neutral-200 bg-white p-6 sm:p-7 lg:col-span-5">
+      <div className="flex flex-col justify-between rounded-xl border border-neutral-200 bg-white p-6 sm:p-7 lg:col-span-5 dark:border-neutral-800 dark:bg-[#141414]">
         <div>
-          <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
+          <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase dark:text-neutral-500">
             {question.prompt}
           </p>
 
@@ -96,18 +96,19 @@ export function MatchingHeadingsQuestion({
               const isCorrectHeading = heading.id === question.answerId;
 
               let stateStyle =
-                "border-neutral-200 bg-white hover:border-neutral-400 hover:bg-neutral-50/70";
+                "border-neutral-200 bg-white hover:border-neutral-400 hover:bg-neutral-50/70 dark:border-neutral-800 dark:bg-[#141414] dark:hover:border-neutral-600 dark:hover:bg-neutral-900";
               if (!isChecked && isSelected) {
                 stateStyle =
-                  "border-neutral-900 bg-neutral-50 ring-1 ring-neutral-900";
+                  "border-neutral-900 bg-neutral-50 ring-1 ring-neutral-900 dark:border-neutral-200 dark:bg-neutral-900 dark:ring-neutral-200";
               } else if (isChecked && isCorrectHeading) {
                 stateStyle =
-                  "border-emerald-500 bg-emerald-50/70 ring-1 ring-emerald-500";
+                  "border-emerald-500 bg-emerald-50/70 ring-1 ring-emerald-500 dark:border-emerald-600 dark:bg-emerald-950/40 dark:ring-emerald-600";
               } else if (isChecked && isSelected && !isCorrectHeading) {
                 stateStyle =
-                  "border-rose-400 bg-rose-50/70 ring-1 ring-rose-400";
+                  "border-rose-400 bg-rose-50/70 ring-1 ring-rose-400 dark:border-rose-600 dark:bg-rose-950/40 dark:ring-rose-600";
               } else if (isChecked) {
-                stateStyle = "border-neutral-200 bg-neutral-50/40 opacity-65";
+                stateStyle =
+                  "border-neutral-200 bg-neutral-50/40 opacity-65 dark:border-neutral-800 dark:bg-neutral-900/40";
               }
 
               return (
@@ -128,17 +129,17 @@ export function MatchingHeadingsQuestion({
                     className={cn(
                       "mt-0.5 flex h-6 min-w-6 shrink-0 items-center justify-center rounded-md border px-1.5 font-serif text-xs font-semibold",
                       !isChecked && isSelected
-                        ? "border-neutral-900 bg-neutral-900 text-white"
+                        ? "border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950"
                         : isChecked && isCorrectHeading
                         ? "border-emerald-600 bg-emerald-600 text-white"
                         : isChecked && isSelected && !isCorrectHeading
                         ? "border-rose-600 bg-rose-600 text-white"
-                        : "border-neutral-300 bg-neutral-50 text-neutral-700"
+                        : "border-neutral-300 bg-neutral-50 text-neutral-700 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-400"
                     )}
                   >
                     {heading.id}
                   </span>
-                  <span className="flex-1 text-sm leading-snug font-medium text-neutral-800">
+                  <span className="flex-1 text-sm leading-snug font-medium text-neutral-800 dark:text-neutral-200">
                     {heading.text}
                   </span>
                   {isChecked && isCorrectHeading && (

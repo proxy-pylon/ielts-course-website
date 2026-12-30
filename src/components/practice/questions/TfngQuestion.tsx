@@ -54,15 +54,15 @@ export function TfngQuestion({
         <PassagePane question={question} showEvidence={isChecked} />
       </div>
 
-      <div className="flex flex-col justify-between rounded-xl border border-neutral-200 bg-white p-6 sm:p-7 lg:col-span-5">
+      <div className="flex flex-col justify-between rounded-xl border border-neutral-200 bg-white p-6 sm:p-7 lg:col-span-5 dark:border-neutral-800 dark:bg-[#141414]">
         <div>
-          <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
+          <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase dark:text-neutral-500">
             {question.mode === "tfng"
               ? "Does this statement agree with the passage?"
               : "Does this statement agree with the writer's views?"}
           </p>
 
-          <blockquote className="mt-4 border-l-2 border-neutral-900 pl-4 text-base font-medium leading-relaxed text-neutral-950">
+          <blockquote className="mt-4 border-l-2 border-neutral-900 pl-4 text-base font-medium leading-relaxed text-neutral-950 dark:border-neutral-200 dark:text-white">
             {question.prompt}
           </blockquote>
 
@@ -72,18 +72,19 @@ export function TfngQuestion({
               const isCorrectOption = opt.value === question.answer;
 
               let stateStyle =
-                "border-neutral-200 bg-white hover:border-neutral-400 hover:bg-neutral-50/70";
+                "border-neutral-200 bg-white hover:border-neutral-400 hover:bg-neutral-50/70 dark:border-neutral-800 dark:bg-[#141414] dark:hover:border-neutral-600 dark:hover:bg-neutral-900";
               if (!isChecked && isSelected) {
                 stateStyle =
-                  "border-neutral-900 bg-neutral-50 ring-1 ring-neutral-900";
+                  "border-neutral-900 bg-neutral-50 ring-1 ring-neutral-900 dark:border-neutral-200 dark:bg-neutral-900 dark:ring-neutral-200";
               } else if (isChecked && isCorrectOption) {
                 stateStyle =
-                  "border-emerald-500 bg-emerald-50/70 ring-1 ring-emerald-500";
+                  "border-emerald-500 bg-emerald-50/70 ring-1 ring-emerald-500 dark:border-emerald-600 dark:bg-emerald-950/40 dark:ring-emerald-600";
               } else if (isChecked && isSelected && !isCorrectOption) {
                 stateStyle =
-                  "border-rose-400 bg-rose-50/70 ring-1 ring-rose-400";
+                  "border-rose-400 bg-rose-50/70 ring-1 ring-rose-400 dark:border-rose-600 dark:bg-rose-950/40 dark:ring-rose-600";
               } else if (isChecked) {
-                stateStyle = "border-neutral-200 bg-neutral-50/40 opacity-65";
+                stateStyle =
+                  "border-neutral-200 bg-neutral-50/40 opacity-65 dark:border-neutral-800 dark:bg-neutral-900/40";
               }
 
               return (
@@ -101,10 +102,10 @@ export function TfngQuestion({
                   )}
                 >
                   <div>
-                    <span className="block text-sm font-bold tracking-wide text-slate-900">
+                    <span className="block text-sm font-bold tracking-wide text-neutral-950 dark:text-white">
                       {opt.value}
                     </span>
-                    <span className="mt-0.5 block text-xs text-slate-500">
+                    <span className="mt-0.5 block text-xs text-neutral-500 dark:text-neutral-400">
                       {opt.description}
                     </span>
                   </div>

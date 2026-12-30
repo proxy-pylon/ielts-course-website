@@ -92,17 +92,17 @@ export function LoginCard({ initialError }: { initialError?: string }) {
     <div className="mx-auto max-w-md px-4 py-12 sm:px-6">
       <Link
         href="/"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
       >
         <ArrowLeft className="h-4 w-4" />
         <span>Back to skills</span>
       </Link>
 
-      <div className="mt-4 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8">
-        <h1 className="text-xl font-bold text-neutral-950">
+      <div className="mt-4 rounded-xl border border-neutral-200 bg-white p-6 sm:p-8 dark:border-neutral-800 dark:bg-[#141414]">
+        <h1 className="font-serif text-2xl font-semibold text-neutral-950 dark:text-white">
           {mode === "signin" ? "Sign in" : "Create account"}
         </h1>
-        <p className="mt-1 text-sm text-neutral-500">
+        <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
           Sync your solved questions, accuracy, and review queue across devices.
         </p>
 
@@ -121,14 +121,14 @@ export function LoginCard({ initialError }: { initialError?: string }) {
           }}
         />
 
-        <div className="my-5 flex items-center gap-3 text-xs text-slate-400">
-          <div className="h-px flex-1 bg-slate-200" />
+        <div className="my-5 flex items-center gap-3 text-xs text-neutral-400 dark:text-neutral-500">
+          <div className="h-px flex-1 bg-neutral-200 dark:bg-neutral-800" />
           <span>or with email</span>
-          <div className="h-px flex-1 bg-slate-200" />
+          <div className="h-px flex-1 bg-neutral-200 dark:bg-neutral-800" />
         </div>
 
         {/* Mode Tabs */}
-        <div className="grid grid-cols-2 rounded-xl bg-slate-100 p-1 text-xs font-semibold">
+        <div className="grid grid-cols-2 rounded-lg bg-neutral-100 p-1 font-sans text-xs font-medium dark:bg-neutral-900">
           <button
             type="button"
             onClick={() => {
@@ -137,10 +137,10 @@ export function LoginCard({ initialError }: { initialError?: string }) {
               setNotice(null);
             }}
             className={cn(
-              "cursor-pointer rounded-lg py-2 transition-colors",
+              "cursor-pointer rounded-md py-2 transition-colors",
               mode === "signin"
-                ? "bg-white text-slate-900 shadow-2xs"
-                : "text-slate-500 hover:text-slate-800"
+                ? "bg-white text-neutral-950 shadow-2xs dark:bg-neutral-800 dark:text-white"
+                : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
             )}
           >
             Sign in
@@ -153,21 +153,21 @@ export function LoginCard({ initialError }: { initialError?: string }) {
               setNotice(null);
             }}
             className={cn(
-              "cursor-pointer rounded-lg py-2 transition-colors",
+              "cursor-pointer rounded-md py-2 transition-colors",
               mode === "signup"
-                ? "bg-white text-slate-900 shadow-2xs"
-                : "text-slate-500 hover:text-slate-800"
+                ? "bg-white text-neutral-950 shadow-2xs dark:bg-neutral-800 dark:text-white"
+                : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
             )}
           >
             Create account
           </button>
         </div>
 
-        <form onSubmit={handleEmailSubmit} className="mt-4 space-y-3.5">
+        <form onSubmit={handleEmailSubmit} className="mt-4 space-y-3.5 font-sans">
           <div>
             <label
               htmlFor="email"
-              className="block text-xs font-semibold text-slate-700"
+              className="block text-xs font-medium text-neutral-600 dark:text-neutral-400"
             >
               Email
             </label>
@@ -179,14 +179,14 @@ export function LoginCard({ initialError }: { initialError?: string }) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="mt-1 block w-full rounded-xl border border-neutral-300 px-3.5 py-2.5 text-sm text-neutral-950 outline-none transition-colors focus:border-neutral-900 focus:ring-2 focus:ring-neutral-200"
+              className="mt-1 block w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-950 outline-none transition-colors focus:border-neutral-900 focus:ring-2 focus:ring-neutral-200 dark:border-neutral-700 dark:bg-[#0e0e0e] dark:text-white dark:focus:border-neutral-300 dark:focus:ring-neutral-800"
             />
           </div>
 
           <div>
             <label
               htmlFor="password"
-              className="block text-xs font-semibold text-slate-700"
+              className="block text-xs font-medium text-neutral-600 dark:text-neutral-400"
             >
               Password
             </label>
@@ -201,18 +201,18 @@ export function LoginCard({ initialError }: { initialError?: string }) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="At least 6 characters"
-              className="mt-1 block w-full rounded-xl border border-neutral-300 px-3.5 py-2.5 text-sm text-neutral-950 outline-none transition-colors focus:border-neutral-900 focus:ring-2 focus:ring-neutral-200"
+              className="mt-1 block w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-950 outline-none transition-colors focus:border-neutral-900 focus:ring-2 focus:ring-neutral-200 dark:border-neutral-700 dark:bg-[#0e0e0e] dark:text-white dark:focus:border-neutral-300 dark:focus:ring-neutral-800"
             />
           </div>
 
           {error && (
-            <p className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+            <p className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-300">
               {error}
             </p>
           )}
 
           {notice && (
-            <p className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800">
+            <p className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{notice}</span>
             </p>
@@ -221,7 +221,7 @@ export function LoginCard({ initialError }: { initialError?: string }) {
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
           >
             <Mail className="h-4 w-4" />
             <span>
@@ -234,11 +234,11 @@ export function LoginCard({ initialError }: { initialError?: string }) {
           </button>
         </form>
 
-        <p className="mt-4 text-center text-xs text-neutral-500">
+        <p className="mt-4 text-center text-xs text-neutral-500 dark:text-neutral-400">
           By signing in, you agree to our{" "}
           <Link
             href="/privacy"
-            className="font-medium text-neutral-800 underline hover:text-neutral-950"
+            className="font-medium text-neutral-800 underline hover:text-neutral-950 dark:text-neutral-200 dark:hover:text-white"
           >
             Privacy Policy
           </Link>

@@ -3,11 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import {
   CheckCircle2,
-  Headphones,
   Pause,
   Play,
   RotateCcw,
-  Volume2,
   XCircle,
 } from "lucide-react";
 import { checkAnswer, getEvidenceSegments } from "@/lib/engine/grade";
@@ -44,7 +42,6 @@ export function ListeningGapFillQuestion({
   const [speed, setSpeed] = useState<(typeof SPEED_OPTIONS)[number]>(1);
   const [audioError, setAudioError] = useState(false);
 
-  // Reset playback cleanly whenever question changes
   useEffect(() => {
     const audio = audioRef.current;
     if (audio) {
@@ -119,11 +116,11 @@ export function ListeningGapFillQuestion({
     return { ...seg, start };
   });
 
-  const progressPercent = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
+  const progressPercent =
+    duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      {/* Hidden native audio element */}
       <audio
         ref={audioRef}
         src={question.audioUrl}
@@ -139,34 +136,19 @@ export function ListeningGapFillQuestion({
         }}
       />
 
-      {/* Audio Player Card */}
-      <div className="rounded-xl border border-neutral-200 bg-white p-5 sm:p-6">
-        <div className="flex items-center justify-between gap-2 border-b border-neutral-100 pb-3">
-          <div className="flex items-center gap-2 text-xs font-medium tracking-wide text-neutral-400 uppercase">
-            <Headphones className="h-3.5 w-3.5" />
-            <span>Listening Audio</span>
-          </div>
-          <button
-            type="button"
-            onClick={cycleSpeed}
-            className="cursor-pointer rounded-lg border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-xs font-medium text-neutral-700 tabular-nums hover:border-neutral-400 hover:text-neutral-950"
-            title="Change playback speed"
-          >
-            {speed}x
-          </button>
-        </div>
-
-        <div className="mt-4 flex items-center gap-3.5">
+      {/* Compact 1-Row Audio Bar */}
+      <div className="rounded-xl border border-neutral-200 bg-white px-5 py-4 dark:border-neutral-800 dark:bg-[#141414]">
+        <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={() => void togglePlay()}
             aria-label={isPlaying ? "Pause audio" : "Play audio"}
-            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-neutral-900 text-white transition-colors hover:bg-neutral-800"
+            className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-neutral-900 text-white transition-colors hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
           >
             {isPlaying ? (
-              <Pause className="h-5 w-5" />
+              <Pause className="h-4 w-4" />
             ) : (
-              <Play className="ml-0.5 h-5 w-5" />
+              <Play className="ml-0.5 h-4 w-4" />
             )}
           </button>
 
@@ -175,60 +157,71 @@ export function ListeningGapFillQuestion({
             onClick={() => void handleReplay()}
             aria-label="Replay from start"
             title="Replay from start"
-            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-600 transition-colors hover:border-neutral-400 hover:text-neutral-950"
+            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white"
           >
             <RotateCcw className="h-4 w-4" />
           </button>
 
+          <span className="w-9 shrink-0 text-right text-xs font-medium text-neutral-500 tabular-nums dark:text-neutral-400">
+            {formatTime(currentTime)}
+          </span>
+
           <div className="min-w-0 flex-1">
-            <div className="relative flex items-center">
-              <input
-                type="range"
-                min={0}
-                max={duration || 0}
-                step={0.1}
-                value={currentTime}
-                onChange={(e) => handleSeek(parseFloat(e.target.value))}
-                aria-label="Audio progress"
-                className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-neutral-200 accent-neutral-900"
-                style={{
-                  background: `linear-gradient(to right, #171717 ${progressPercent}%, #e5e5e5 ${progressPercent}%)`,
-                }}
-              />
-            </div>
-            <div className="mt-1.5 flex items-center justify-between text-xs font-medium text-neutral-500 tabular-nums">
-              <span>{formatTime(currentTime)}</span>
-              <span>{duration > 0 ? formatTime(duration) : "0:00"}</span>
-            </div>
+            <input
+              type="range"
+              min={0}
+              max={duration || 0}
+              step={0.1}
+              value={currentTime}
+              onChange={(e) => handleSeek(parseFloat(e.target.value))}
+              aria-label="Audio progress"
+              className="h-1.5 w-full cursor-pointer appearance-none rounded-full accent-neutral-900 dark:accent-neutral-100"
+              style={{
+                background: `linear-gradient(to right, var(--slider-fill) ${progressPercent}%, var(--slider-track) ${progressPercent}%)`,
+              }}
+            />
           </div>
+
+          <span className="w-9 shrink-0 text-xs font-medium text-neutral-400 tabular-nums dark:text-neutral-500">
+            {duration > 0 ? formatTime(duration) : "0:00"}
+          </span>
+
+          <button
+            type="button"
+            onClick={cycleSpeed}
+            className="shrink-0 cursor-pointer rounded-md border border-neutral-200 px-2 py-1 text-xs font-medium text-neutral-600 tabular-nums transition-colors hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-white"
+            title="Change playback speed"
+          >
+            {speed}x
+          </button>
         </div>
 
         {audioError && (
-          <p className="mt-3 text-xs font-medium text-rose-600">
+          <p className="mt-2.5 text-xs font-medium text-rose-600 dark:text-rose-400">
             Audio file could not be loaded ({question.audioUrl}).
           </p>
         )}
       </div>
 
       {/* IELTS Form Completion Card */}
-      <div className="rounded-xl border border-neutral-200 bg-white p-6 sm:p-7">
-        <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
+      <div className="rounded-xl border border-neutral-200 bg-white p-6 sm:p-7 dark:border-neutral-800 dark:bg-[#141414]">
+        <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase dark:text-neutral-500">
           {question.prompt}
         </p>
-        <p className="mt-1.5 text-sm leading-snug text-neutral-600">
+        <p className="mt-1.5 text-sm leading-snug text-neutral-600 dark:text-neutral-400">
           Write{" "}
-          <strong className="font-semibold text-neutral-950">
+          <strong className="font-semibold text-neutral-950 dark:text-white">
             {question.wordLimit}
           </strong>{" "}
           for your answer.
         </p>
 
-        <div className="mt-5 border-t border-neutral-100 pt-5">
-          <p className="text-base font-semibold text-neutral-950">
+        <div className="mt-5 border-t border-neutral-100 pt-5 dark:border-neutral-800/80">
+          <p className="text-base font-semibold text-neutral-950 dark:text-white">
             {question.contextTitle}
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-base text-neutral-950">
-            <span className="min-w-32 text-sm font-medium text-neutral-600">
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-base text-neutral-950 dark:text-neutral-100">
+            <span className="min-w-32 text-sm font-medium text-neutral-600 dark:text-neutral-400">
               {question.fieldLabel}
             </span>
             <div className="flex flex-wrap items-center gap-1.5 text-base">
@@ -245,19 +238,19 @@ export function ListeningGapFillQuestion({
                 spellCheck={false}
                 aria-label={question.fieldLabel}
                 className={cn(
-                  "inline-block w-48 rounded-lg border-2 bg-white px-3 py-1.5 font-sans text-sm font-semibold tracking-wide outline-none transition-colors sm:w-56 sm:text-base",
+                  "inline-block w-48 rounded-lg border-2 bg-white px-3 py-1.5 text-sm font-semibold tracking-wide outline-none transition-colors sm:w-56 sm:text-base dark:bg-[#0e0e0e]",
                   !isChecked &&
-                    "border-neutral-300 text-neutral-950 focus:border-neutral-900 focus:ring-2 focus:ring-neutral-200",
+                    "border-neutral-300 text-neutral-950 focus:border-neutral-900 focus:ring-2 focus:ring-neutral-200 dark:border-neutral-700 dark:text-white dark:focus:border-neutral-200 dark:focus:ring-neutral-800",
                   isChecked &&
                     isCorrect &&
-                    "border-emerald-500 bg-emerald-50 text-emerald-900",
+                    "border-emerald-500 bg-emerald-50 text-emerald-900 dark:border-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-200",
                   isChecked &&
                     !isCorrect &&
-                    "border-rose-400 bg-rose-50 text-rose-900 line-through"
+                    "border-rose-400 bg-rose-50 text-rose-900 line-through dark:border-rose-600 dark:bg-rose-950/50 dark:text-rose-200"
                 )}
               />
               {isChecked && !isCorrect && (
-                <span className="inline-block rounded-lg border border-emerald-500 bg-emerald-100 px-2.5 py-1 font-sans text-sm font-semibold tracking-wide text-emerald-900 sm:text-base">
+                <span className="inline-block rounded-lg border border-emerald-500 bg-emerald-100 px-2.5 py-1 text-sm font-semibold tracking-wide text-emerald-900 sm:text-base dark:border-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-200">
                   {question.acceptedAnswers[0]}
                 </span>
               )}
@@ -270,13 +263,15 @@ export function ListeningGapFillQuestion({
           <div className="mt-4 flex items-center gap-2 text-xs font-semibold">
             {isCorrect ? (
               <>
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                <span className="text-emerald-700">Exact spelling match</span>
+                <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                <span className="text-emerald-700 dark:text-emerald-300">
+                  Exact spelling match
+                </span>
               </>
             ) : (
               <>
-                <XCircle className="h-4 w-4 text-rose-600" />
-                <span className="text-rose-700">
+                <XCircle className="h-4 w-4 text-rose-600 dark:text-rose-400" />
+                <span className="text-rose-700 dark:text-rose-300">
                   Correct spelling: {question.acceptedAnswers[0]}
                 </span>
               </>
@@ -287,17 +282,16 @@ export function ListeningGapFillQuestion({
 
       {/* Post-Check Audio Transcript */}
       {isChecked && (
-        <div className="rounded-xl border border-neutral-200 bg-white p-6 sm:p-7">
-          <div className="flex items-center gap-2 border-b border-neutral-100 pb-3 text-xs font-medium tracking-wide text-neutral-400 uppercase">
-            <Volume2 className="h-3.5 w-3.5 text-neutral-400" />
-            <span>Audio Transcript</span>
-          </div>
-          <div className="mt-3 whitespace-pre-line text-[15px] leading-[1.8] text-neutral-800">
+        <div className="rounded-xl border border-neutral-200 bg-white p-6 sm:p-7 dark:border-neutral-800 dark:bg-[#141414]">
+          <p className="border-b border-neutral-100 pb-3 text-xs font-medium tracking-wide text-neutral-400 uppercase dark:border-neutral-800/80 dark:text-neutral-500">
+            Audio Transcript
+          </p>
+          <div className="mt-3 whitespace-pre-line text-[15px] leading-[1.8] text-neutral-800 dark:text-neutral-200">
             {segmentsWithOffsets.map((seg, idx) =>
               seg.highlighted ? (
                 <mark
                   key={idx}
-                  className="rounded-xs bg-emerald-100 px-1 py-0.5 text-slate-900 ring-1 ring-emerald-300/80"
+                  className="rounded-xs bg-emerald-100 px-1 py-0.5 text-neutral-950 ring-1 ring-emerald-300/80 dark:bg-emerald-900/60 dark:text-emerald-50 dark:ring-emerald-700/80"
                 >
                   <MineableText
                     text={seg.text}

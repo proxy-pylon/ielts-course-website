@@ -7,7 +7,6 @@ import {
   ArrowRight,
   Award,
   BookmarkPlus,
-  BookMarked,
   CheckCircle2,
   Flame,
   Lightbulb,
@@ -192,31 +191,31 @@ export function PracticeRunner({
   if (showSummary) {
     return (
       <div className="mx-auto max-w-xl px-4 py-12 sm:px-6">
-        <div className="rounded-xl border border-neutral-200 bg-white p-7 text-center sm:p-9">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-900">
+        <div className="rounded-xl border border-neutral-200 bg-white p-7 text-center sm:p-9 dark:border-neutral-800 dark:bg-[#141414]">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-900 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100">
             <Award className="h-5 w-5" />
           </div>
-          <h1 className="mt-4 font-serif text-2xl font-semibold text-neutral-950">
+          <h1 className="mt-4 font-serif text-2xl font-semibold text-neutral-950 dark:text-white">
             Session Recap
           </h1>
-          <p className="mt-1 text-sm text-neutral-500">{title}</p>
+          <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">{title}</p>
 
-          <div className="mt-6 grid grid-cols-3 gap-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 font-sans tabular-nums">
+          <div className="mt-6 grid grid-cols-3 gap-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 font-sans tabular-nums dark:border-neutral-800 dark:bg-neutral-900/60">
             <div>
-              <p className="text-xs font-medium text-neutral-500">Solved</p>
-              <p className="mt-1 text-2xl font-bold text-neutral-950">
+              <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400">Solved</p>
+              <p className="mt-1 text-2xl font-bold text-neutral-950 dark:text-white">
                 {sessionSolved}
               </p>
             </div>
             <div>
-              <p className="text-xs font-medium text-neutral-500">Correct</p>
-              <p className="mt-1 text-2xl font-bold text-neutral-950">
+              <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400">Correct</p>
+              <p className="mt-1 text-2xl font-bold text-neutral-950 dark:text-white">
                 {sessionCorrect}
               </p>
             </div>
             <div>
-              <p className="text-xs font-medium text-neutral-500">Accuracy</p>
-              <p className="mt-1 text-2xl font-bold text-neutral-950">
+              <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400">Accuracy</p>
+              <p className="mt-1 text-2xl font-bold text-neutral-950 dark:text-white">
                 {sessionSolved > 0 ? `${sessionAccuracy}%` : "—"}
               </p>
             </div>
@@ -227,7 +226,7 @@ export function PracticeRunner({
               <button
                 type="button"
                 onClick={handleContinueEndless}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-neutral-200 bg-white px-4 py-2.5 text-sm font-medium text-neutral-800 hover:border-neutral-400 hover:bg-neutral-50"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-neutral-200 bg-white px-4 py-2.5 text-sm font-medium text-neutral-800 hover:border-neutral-400 hover:bg-neutral-50 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-200 dark:hover:border-neutral-600"
               >
                 <RotateCcw className="h-4 w-4" />
                 <span>Keep Practicing</span>
@@ -235,7 +234,7 @@ export function PracticeRunner({
             )}
             <Link
               href={backHref}
-              className="inline-flex items-center gap-2 rounded-xl bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-neutral-800"
+              className="inline-flex items-center gap-2 rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
             >
               <span>{backLabel}</span>
               <ArrowRight className="h-4 w-4" />
@@ -255,22 +254,22 @@ export function PracticeRunner({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 pb-10 sm:px-6">
-      {/* Compact Top Bar */}
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+      {/* Calm Top Bar */}
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-4">
           <Link
             href={backHref}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium text-neutral-700 hover:border-neutral-400 hover:text-neutral-950"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <ArrowLeft className="h-4 w-4" />
             <span>Back</span>
           </Link>
-          <div>
-            <h1 className="font-serif text-base font-semibold text-neutral-950 sm:text-lg">
+          <div className="border-l border-neutral-200 pl-4 dark:border-neutral-800">
+            <h1 className="font-serif text-base font-semibold text-neutral-950 sm:text-lg dark:text-white">
               {title}
             </h1>
-            <div className="flex flex-wrap items-center gap-2 font-sans text-xs text-neutral-500">
-              <span className="font-medium text-neutral-600">
+            <div className="flex flex-wrap items-center gap-2 font-sans text-xs text-neutral-500 dark:text-neutral-400">
+              <span className="font-medium text-neutral-600 dark:text-neutral-300">
                 {currentQuestion.skillTag}
               </span>
               <span>·</span>
@@ -279,16 +278,16 @@ export function PracticeRunner({
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <button
             type="button"
             aria-pressed={miningEnabled}
             onClick={toggleMining}
             className={cn(
-              "inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors",
+              "inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors",
               miningEnabled
-                ? "border-neutral-900 bg-neutral-900 text-white"
-                : "border-neutral-200 bg-white text-neutral-600 hover:border-neutral-400 hover:text-neutral-950"
+                ? "border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950"
+                : "border-neutral-200 bg-white text-neutral-600 hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-white"
             )}
             title="Toggle click-to-save words in sentences and passages"
           >
@@ -301,18 +300,17 @@ export function PracticeRunner({
               type="button"
               onClick={() => setShowStudyTip((v) => !v)}
               className={cn(
-                "inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors",
+                "cursor-pointer rounded-md px-2 py-1 text-xs font-medium transition-colors",
                 showStudyTip
-                  ? "border-neutral-900 bg-neutral-900 text-white"
-                  : "border-neutral-200 bg-white text-neutral-600 hover:border-neutral-400 hover:text-neutral-950"
+                  ? "bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-950"
+                  : "text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
               )}
             >
-              <BookMarked className="h-3.5 w-3.5" />
-              <span>{showStudyTip ? "Hide tips" : "Tips"}</span>
+              {showStudyTip ? "Hide tips" : "Tips"}
             </button>
           )}
 
-          <div className="flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1 font-sans text-xs font-medium text-neutral-700 tabular-nums">
+          <div className="flex items-center gap-2 font-sans text-xs font-medium text-neutral-500 tabular-nums dark:text-neutral-400">
             {mode === "review" ? (
               <span>
                 {reviewIndex + 1} / {reviewQueue.length}
@@ -322,16 +320,16 @@ export function PracticeRunner({
                 <span>Solved: {sessionSolved}</span>
                 {sessionSolved > 0 && (
                   <>
-                    <span className="text-neutral-300">·</span>
-                    <span className="font-semibold text-neutral-950">
+                    <span className="text-neutral-300 dark:text-neutral-700">·</span>
+                    <span className="font-semibold text-neutral-900 dark:text-neutral-100">
                       {sessionAccuracy}%
                     </span>
                   </>
                 )}
                 {currentStreak >= 2 && (
                   <>
-                    <span className="text-neutral-300">·</span>
-                    <span className="inline-flex items-center gap-0.5 text-neutral-700">
+                    <span className="text-neutral-300 dark:text-neutral-700">·</span>
+                    <span className="inline-flex items-center gap-0.5 text-neutral-700 dark:text-neutral-300">
                       <Flame className="h-3.5 w-3.5" />
                       {currentStreak}
                     </span>
@@ -345,7 +343,7 @@ export function PracticeRunner({
             <button
               type="button"
               onClick={() => setShowSummary(true)}
-              className="cursor-pointer rounded-lg border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-600 hover:border-neutral-400 hover:text-neutral-950"
+              className="cursor-pointer rounded-lg border border-neutral-200 bg-white px-2.5 py-1 text-xs font-medium text-neutral-600 hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-white"
             >
               Finish
             </button>
@@ -355,11 +353,11 @@ export function PracticeRunner({
 
       {/* Collapsible Tips */}
       {studyTip && showStudyTip && (
-        <div className="mb-5 rounded-xl border border-neutral-200 bg-neutral-50 p-4">
-          <ul className="space-y-1.5 text-sm text-neutral-700">
+        <div className="mb-5 rounded-xl border border-neutral-200 bg-neutral-50 p-4 dark:border-neutral-800 dark:bg-[#141414]">
+          <ul className="space-y-1.5 text-sm text-neutral-700 dark:text-neutral-300">
             {studyTip.bullets.map((b, i) => (
               <li key={i} className="flex items-start gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-neutral-400" />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-neutral-400 dark:bg-neutral-600" />
                 <span>{b}</span>
               </li>
             ))}
@@ -437,15 +435,15 @@ export function PracticeRunner({
 
       {/* Revealed Hints */}
       {!isChecked && hintsShown > 0 && (
-        <div className={cn("mt-4 space-y-2", contentWidthClass)}>
+        <div className={cn("mt-4 space-y-2 font-sans", contentWidthClass)}>
           {currentQuestion.hints.slice(0, hintsShown).map((hint, idx) => (
             <div
               key={idx}
-              className="flex items-start gap-2.5 rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-800"
+              className="flex items-start gap-2.5 rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-800 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-200"
             >
-              <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-neutral-500" />
+              <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-neutral-500 dark:text-neutral-400" />
               <div>
-                <span className="font-semibold text-neutral-950">
+                <span className="font-semibold text-neutral-950 dark:text-white">
                   Hint {idx + 1}:
                 </span>{" "}
                 {hint}
@@ -462,30 +460,32 @@ export function PracticeRunner({
             "mt-5 rounded-xl border p-5 font-sans",
             contentWidthClass,
             lastIsCorrect
-              ? "border-emerald-200 bg-emerald-50/70"
-              : "border-rose-200 bg-rose-50/70"
+              ? "border-emerald-200 bg-emerald-50/70 dark:border-emerald-800/70 dark:bg-emerald-950/35"
+              : "border-rose-200 bg-rose-50/70 dark:border-rose-800/70 dark:bg-rose-950/35"
           )}
           role="status"
           aria-live="polite"
         >
           <div className="flex items-start gap-3">
             {lastIsCorrect ? (
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
             ) : (
-              <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
+              <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400" />
             )}
             <div className="space-y-1 text-sm">
               <p
                 className={cn(
                   "font-semibold",
-                  lastIsCorrect ? "text-emerald-950" : "text-rose-950"
+                  lastIsCorrect
+                    ? "text-emerald-950 dark:text-emerald-200"
+                    : "text-rose-950 dark:text-rose-200"
                 )}
               >
                 {lastIsCorrect
                   ? "Correct"
                   : `Answer: ${getCorrectAnswerDisplay(currentQuestion)}`}
               </p>
-              <p className="leading-relaxed text-neutral-800">
+              <p className="leading-relaxed text-neutral-800 dark:text-neutral-200">
                 {currentQuestion.explanation}
               </p>
             </div>
@@ -505,9 +505,9 @@ export function PracticeRunner({
             <button
               type="button"
               onClick={() => setHintsShown((h) => h + 1)}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium text-neutral-500 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white"
             >
-              <Lightbulb className="h-4 w-4 text-neutral-500" />
+              <Lightbulb className="h-3.5 w-3.5" />
               <span>
                 {hintsShown === 0
                   ? `Hint (1/${currentQuestion.hints.length})`
@@ -526,8 +526,8 @@ export function PracticeRunner({
               className={cn(
                 "inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-colors",
                 canCheck
-                  ? "cursor-pointer bg-neutral-900 text-white hover:bg-neutral-800"
-                  : "cursor-not-allowed bg-neutral-200 text-neutral-400"
+                  ? "cursor-pointer bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
+                  : "cursor-not-allowed bg-neutral-200 text-neutral-400 dark:bg-neutral-800 dark:text-neutral-600"
               )}
             >
               <span>Check Answer</span>
@@ -536,7 +536,7 @@ export function PracticeRunner({
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
             >
               <span>
                 {mode === "review" && reviewIndex + 1 >= reviewQueue.length
