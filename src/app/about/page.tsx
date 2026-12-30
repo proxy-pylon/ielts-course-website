@@ -19,12 +19,12 @@ export default function AboutPage() {
         <span>Back to skills</span>
       </Link>
 
-      <article className="mt-5 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-8">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+      <article className="mt-5 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8">
+        <h1 className="text-2xl font-bold tracking-tight text-neutral-950">
           About
         </h1>
 
-        <div className="mt-6 space-y-4 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
+        <div className="mt-6 space-y-4 text-sm leading-relaxed text-neutral-700 sm:text-[15px]">
           <p>Hi!,</p>
 
           <p>
@@ -52,7 +52,7 @@ export default function AboutPage() {
               href="https://t.me/akadilet"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-blue-600 hover:underline"
+              className="font-semibold text-neutral-950 underline decoration-neutral-400 underline-offset-4 hover:decoration-neutral-950"
             >
               t.me/akadilet
             </a>
@@ -62,11 +62,11 @@ export default function AboutPage() {
           <p className="pt-2">
             With love,
             <br />
-            <span className="font-semibold text-slate-900">Adilet</span>
+            <span className="font-semibold text-neutral-950">Adilet</span>
           </p>
         </div>
 
-        <p className="mt-8 border-t border-slate-100 pt-4 text-xs leading-relaxed text-slate-400">
+        <p className="mt-8 border-t border-neutral-100 pt-4 text-xs leading-relaxed text-neutral-400">
           IELTS is a registered trademark of University of Cambridge, the
           British Council, and IDP Education Australia. This website is an
           independent practice tool and is not affiliated with or endorsed by

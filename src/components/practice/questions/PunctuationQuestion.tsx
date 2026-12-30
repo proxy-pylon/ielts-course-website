@@ -32,12 +32,12 @@ export function PunctuationQuestion({
   };
 
   return (
-    <div className="mx-auto max-w-3xl rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-8">
-      <p className="text-sm font-medium text-slate-500">{question.prompt}</p>
+    <div className="mx-auto max-w-3xl rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8">
+      <p className="text-sm font-medium text-neutral-500">{question.prompt}</p>
 
       {/* Interactive live sentence preview */}
-      <div className="mt-4 rounded-xl border border-slate-200/90 bg-slate-50/80 p-5 sm:p-6">
-        <p className="font-serif text-lg leading-[1.95] text-slate-900 sm:text-xl">
+      <div className="mt-4 rounded-xl border border-neutral-200/80 bg-neutral-50 p-5 sm:p-6">
+        <p className="font-serif text-lg leading-[1.95] text-neutral-950 sm:text-xl">
           <span>
             <MineableText
               text={question.beforeSlot}
@@ -50,10 +50,10 @@ export function PunctuationQuestion({
             className={cn(
               "mx-1 inline-flex min-w-8 items-center justify-center rounded-md border px-2 py-0.5 font-mono text-base font-bold transition-all",
               !hasSelection &&
-                "border-dashed border-amber-400 bg-amber-50 text-amber-700",
+                "border-dashed border-neutral-400 bg-white text-neutral-500",
               hasSelection &&
                 !isChecked &&
-                "border-blue-600 bg-blue-100 text-blue-900",
+                "border-neutral-900 bg-neutral-900 text-white",
               isChecked &&
                 isCorrect &&
                 "border-emerald-600 bg-emerald-100 text-emerald-900",
@@ -94,18 +94,18 @@ export function PunctuationQuestion({
           const isCorrectOption = opt.value === question.answer;
 
           let stateStyle =
-            "border-slate-200 bg-white text-slate-800 hover:border-blue-300 hover:bg-blue-50/40";
+            "border-neutral-200 bg-white text-neutral-800 hover:border-neutral-400 hover:bg-neutral-50/70";
           if (!isChecked && isSelected) {
             stateStyle =
-              "border-blue-600 bg-blue-50/70 text-blue-900 ring-1 ring-blue-600";
+              "border-neutral-900 bg-neutral-50 text-neutral-950 ring-1 ring-neutral-900";
           } else if (isChecked && isCorrectOption) {
             stateStyle =
-              "border-emerald-500 bg-emerald-50/80 text-emerald-900 ring-1 ring-emerald-500";
+              "border-emerald-500 bg-emerald-50/70 text-emerald-950 ring-1 ring-emerald-500";
           } else if (isChecked && isSelected && !isCorrectOption) {
             stateStyle =
-              "border-rose-400 bg-rose-50/80 text-rose-900 ring-1 ring-rose-400";
+              "border-rose-400 bg-rose-50/70 text-rose-950 ring-1 ring-rose-400";
           } else if (isChecked) {
-            stateStyle = "border-slate-200 bg-slate-50/40 text-slate-500 opacity-70";
+            stateStyle = "border-neutral-200 bg-neutral-50/40 text-neutral-500 opacity-65";
           }
 
           return (

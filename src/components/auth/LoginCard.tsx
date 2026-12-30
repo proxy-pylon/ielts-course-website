@@ -98,11 +98,11 @@ export function LoginCard({ initialError }: { initialError?: string }) {
         <span>Back to skills</span>
       </Link>
 
-      <div className="mt-4 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-8">
-        <h1 className="text-xl font-bold text-slate-900">
+      <div className="mt-4 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8">
+        <h1 className="text-xl font-bold text-neutral-950">
           {mode === "signin" ? "Sign in" : "Create account"}
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-neutral-500">
           Sync your solved questions, accuracy, and review queue across devices.
         </p>
 
@@ -179,7 +179,7 @@ export function LoginCard({ initialError }: { initialError?: string }) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="mt-1 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+              className="mt-1 block w-full rounded-xl border border-neutral-300 px-3.5 py-2.5 text-sm text-neutral-950 outline-none transition-colors focus:border-neutral-900 focus:ring-2 focus:ring-neutral-200"
             />
           </div>
 
@@ -201,7 +201,7 @@ export function LoginCard({ initialError }: { initialError?: string }) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="At least 6 characters"
-              className="mt-1 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+              className="mt-1 block w-full rounded-xl border border-neutral-300 px-3.5 py-2.5 text-sm text-neutral-950 outline-none transition-colors focus:border-neutral-900 focus:ring-2 focus:ring-neutral-200"
             />
           </div>
 
@@ -221,7 +221,7 @@ export function LoginCard({ initialError }: { initialError?: string }) {
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Mail className="h-4 w-4" />
             <span>
@@ -234,11 +234,11 @@ export function LoginCard({ initialError }: { initialError?: string }) {
           </button>
         </form>
 
-        <p className="mt-4 text-center text-xs text-slate-500">
+        <p className="mt-4 text-center text-xs text-neutral-500">
           By signing in, you agree to our{" "}
           <Link
             href="/privacy"
-            className="font-medium text-slate-700 underline hover:text-blue-700"
+            className="font-medium text-neutral-800 underline hover:text-neutral-950"
           >
             Privacy Policy
           </Link>

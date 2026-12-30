@@ -19,10 +19,10 @@ export function McqQuestion({
   onSelect,
 }: McqQuestionProps) {
   return (
-    <div className="mx-auto max-w-3xl rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-8">
+    <div className="mx-auto max-w-3xl rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8">
       {question.context && (
-        <div className="mb-5 rounded-xl border border-slate-200/80 bg-slate-50/80 p-4 sm:p-5">
-          <p className="font-serif text-base leading-relaxed text-slate-800 sm:text-lg">
+        <div className="mb-5 rounded-xl border border-neutral-200/80 bg-neutral-50 p-4 sm:p-5">
+          <p className="font-serif text-base leading-relaxed text-neutral-800 sm:text-lg">
             <MineableText
               text={question.context}
               sourceTitle={question.skillTag}
@@ -31,7 +31,7 @@ export function McqQuestion({
         </div>
       )}
 
-      <h3 className="text-base font-semibold leading-snug text-slate-900 sm:text-lg">
+      <h3 className="text-base font-semibold leading-snug text-neutral-950 sm:text-lg">
         {question.prompt}
       </h3>
 
@@ -41,16 +41,16 @@ export function McqQuestion({
           const isCorrectChoice = choice.id === question.answerId;
 
           let stateStyle =
-            "border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/40";
+            "border-neutral-200 bg-white hover:border-neutral-400 hover:bg-neutral-50/70";
           if (!isChecked && isSelected) {
-            stateStyle = "border-blue-600 bg-blue-50/70 ring-1 ring-blue-600";
+            stateStyle = "border-neutral-900 bg-neutral-50 ring-1 ring-neutral-900";
           } else if (isChecked && isCorrectChoice) {
             stateStyle =
-              "border-emerald-500 bg-emerald-50/80 ring-1 ring-emerald-500";
+              "border-emerald-500 bg-emerald-50/70 ring-1 ring-emerald-500";
           } else if (isChecked && isSelected && !isCorrectChoice) {
-            stateStyle = "border-rose-400 bg-rose-50/80 ring-1 ring-rose-400";
+            stateStyle = "border-rose-400 bg-rose-50/70 ring-1 ring-rose-400";
           } else if (isChecked) {
-            stateStyle = "border-slate-200 bg-slate-50/40 opacity-70";
+            stateStyle = "border-neutral-200 bg-neutral-50/40 opacity-65";
           }
 
           return (
@@ -69,19 +69,19 @@ export function McqQuestion({
             >
               <span
                 className={cn(
-                  "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-bold",
+                  "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold",
                   !isChecked && isSelected
-                    ? "border-blue-600 bg-blue-600 text-white"
+                    ? "border-neutral-900 bg-neutral-900 text-white"
                     : isChecked && isCorrectChoice
                     ? "border-emerald-600 bg-emerald-600 text-white"
                     : isChecked && isSelected && !isCorrectChoice
                     ? "border-rose-600 bg-rose-600 text-white"
-                    : "border-slate-300 bg-white text-slate-600"
+                    : "border-neutral-300 bg-white text-neutral-600"
                 )}
               >
                 {LETTERS[idx] ?? idx + 1}
               </span>
-              <span className="flex-1 text-sm leading-relaxed text-slate-800 sm:text-base">
+              <span className="flex-1 text-sm leading-relaxed text-neutral-800 sm:text-base">
                 {choice.text}
               </span>
               {isChecked && isCorrectChoice && (

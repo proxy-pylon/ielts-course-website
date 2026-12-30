@@ -7,15 +7,14 @@
 }
 
 :root {
-  --bg-page: #f7f8fa;
+  --bg-page: #fafafa;
   --bg-surface: #ffffff;
-  --text-primary: #18212f;
-  --text-secondary: #4e5d73;
-  --brand-primary: #1865f2;
-  --brand-primary-hover: #1252c9;
-  --brand-soft: #eaf2ff;
-  --mastery-green: #0f766e;
-  --border-subtle: #e2e8f0;
+  --text-primary: #111111;
+  --text-secondary: #525252;
+  --brand-primary: #171717;
+  --brand-primary-hover: #262626;
+  --brand-soft: #f5f5f5;
+  --border-subtle: #e5e5e5;
 }
 
 body {

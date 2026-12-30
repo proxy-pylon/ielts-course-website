@@ -34,17 +34,17 @@ export function ReadingMcqQuestion({
     <div className="grid gap-6 lg:grid-cols-12">
       {/* Left: Reading Passage */}
       <div className="lg:col-span-7">
-        <div className="flex h-full flex-col rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
-          <div className="flex items-center gap-2 border-b border-slate-100 pb-3 text-xs font-semibold tracking-wide text-blue-700 uppercase">
+        <div className="flex h-full flex-col rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
+          <div className="flex items-center gap-2 border-b border-neutral-100 pb-3 text-xs font-semibold tracking-wide text-neutral-500 uppercase">
             <BookOpen className="h-4 w-4" />
             <span>Reading Passage</span>
           </div>
 
-          <h3 className="mt-4 font-serif text-lg font-semibold text-slate-900 sm:text-xl">
+          <h3 className="mt-4 font-serif text-lg font-semibold text-neutral-950 sm:text-xl">
             {question.passageTitle}
           </h3>
 
-          <p className="mt-3 font-serif text-[16px] leading-[1.85] text-slate-800 sm:text-[17px]">
+          <p className="mt-3 font-serif text-[16px] leading-[1.85] text-neutral-800 sm:text-[17px]">
             {segmentsWithOffsets.map((seg, idx) =>
               seg.highlighted ? (
                 <mark
@@ -82,13 +82,13 @@ export function ReadingMcqQuestion({
       </div>
 
       {/* Right: IELTS Multiple Choice */}
-      <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6 lg:col-span-5">
+      <div className="flex flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6 lg:col-span-5">
         <div>
-          <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
+          <p className="text-xs font-semibold tracking-wide text-neutral-500 uppercase">
             Choose the correct letter, A, B, C or D.
           </p>
 
-          <h4 className="mt-3 text-base font-semibold leading-snug text-slate-900">
+          <h4 className="mt-3 text-base font-semibold leading-snug text-neutral-950">
             {question.prompt}
           </h4>
 
@@ -102,18 +102,18 @@ export function ReadingMcqQuestion({
               const isCorrectChoice = choice.id === question.answerId;
 
               let stateStyle =
-                "border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/40";
+                "border-neutral-200 bg-white hover:border-neutral-400 hover:bg-neutral-50/70";
               if (!isChecked && isSelected) {
                 stateStyle =
-                  "border-blue-600 bg-blue-50/70 ring-1 ring-blue-600";
+                  "border-neutral-900 bg-neutral-50 ring-1 ring-neutral-900";
               } else if (isChecked && isCorrectChoice) {
                 stateStyle =
-                  "border-emerald-500 bg-emerald-50/80 ring-1 ring-emerald-500";
+                  "border-emerald-500 bg-emerald-50/70 ring-1 ring-emerald-500";
               } else if (isChecked && isSelected && !isCorrectChoice) {
                 stateStyle =
-                  "border-rose-400 bg-rose-50/80 ring-1 ring-rose-400";
+                  "border-rose-400 bg-rose-50/70 ring-1 ring-rose-400";
               } else if (isChecked) {
-                stateStyle = "border-slate-200 bg-slate-50/40 opacity-70";
+                stateStyle = "border-neutral-200 bg-neutral-50/40 opacity-65";
               }
 
               return (
@@ -132,19 +132,19 @@ export function ReadingMcqQuestion({
                 >
                   <span
                     className={cn(
-                      "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-bold",
+                      "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold",
                       !isChecked && isSelected
-                        ? "border-blue-600 bg-blue-600 text-white"
+                        ? "border-neutral-900 bg-neutral-900 text-white"
                         : isChecked && isCorrectChoice
                         ? "border-emerald-600 bg-emerald-600 text-white"
                         : isChecked && isSelected && !isCorrectChoice
                         ? "border-rose-600 bg-rose-600 text-white"
-                        : "border-slate-300 bg-slate-50 text-slate-700"
+                        : "border-neutral-300 bg-neutral-50 text-neutral-700"
                     )}
                   >
                     {LETTERS[idx] ?? choice.id.toUpperCase()}
                   </span>
-                  <span className="flex-1 text-sm leading-snug font-medium text-slate-800">
+                  <span className="flex-1 text-sm leading-snug font-medium text-neutral-800">
                     {choice.text}
                   </span>
                   {isChecked && isCorrectChoice && (

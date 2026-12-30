@@ -18,24 +18,24 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="flex min-h-screen flex-col bg-[#f7f8fa] font-sans text-slate-900 antialiased">
+      <body className="flex min-h-screen flex-col bg-[#fafafa] font-sans text-neutral-900 antialiased">
         <AppProvider>
           <VocabProvider>
             <TopNav />
             <main className="flex-1">{children}</main>
-            <footer className="border-t border-slate-200/70 bg-white/60 py-5">
-              <div className="mx-auto flex max-w-5xl items-center justify-between px-4 text-xs text-slate-500 sm:px-6">
+            <footer className="border-t border-neutral-200/80 bg-white py-5">
+              <div className="mx-auto flex max-w-5xl items-center justify-between px-4 text-xs text-neutral-500 sm:px-6">
                 <span>IELTS Practice</span>
                 <div className="flex items-center gap-4">
                   <Link
                     href="/about"
-                    className="font-medium text-slate-500 transition-colors hover:text-slate-900 hover:underline"
+                    className="font-medium text-neutral-500 transition-colors hover:text-neutral-950 hover:underline"
                   >
                     About
                   </Link>
                   <Link
                     href="/privacy"
-                    className="font-medium text-slate-500 transition-colors hover:text-slate-900 hover:underline"
+                    className="font-medium text-neutral-500 transition-colors hover:text-neutral-950 hover:underline"
                   >
                     Privacy Policy
                   </Link>

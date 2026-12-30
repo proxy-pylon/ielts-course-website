@@ -81,9 +81,9 @@ export function MineableText({
               }
             }}
             className={cn(
-              "cursor-pointer rounded-xs transition-colors hover:bg-amber-100/80 hover:underline hover:decoration-amber-400 focus:bg-amber-100 focus:outline-none",
+              "cursor-pointer rounded-xs transition-colors hover:bg-neutral-200/80 hover:underline hover:decoration-neutral-500 focus:bg-neutral-200 focus:outline-none",
               isSaved &&
-                "underline decoration-amber-500 decoration-dashed underline-offset-4"
+                "underline decoration-neutral-400 decoration-dashed underline-offset-4"
             )}
           >
             {token.text}

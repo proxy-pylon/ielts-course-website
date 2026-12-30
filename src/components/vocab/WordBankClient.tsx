@@ -155,7 +155,7 @@ export function WordBankClient() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
       {/* Tabs + Add Word */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200">
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -164,10 +164,10 @@ export function WordBankClient() {
               setShowAddForm(false);
             }}
             className={cn(
-              "inline-flex cursor-pointer items-center gap-1.5 border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors",
+              "inline-flex cursor-pointer items-center gap-1.5 border-b-2 px-4 py-2.5 text-sm font-medium transition-colors",
               tab === "flashcards" && !showAddForm
-                ? "border-blue-600 text-blue-700"
-                : "border-transparent text-slate-500 hover:text-slate-900"
+                ? "border-neutral-900 text-neutral-950"
+                : "border-transparent text-neutral-500 hover:text-neutral-950"
             )}
           >
             <Layers className="h-4 w-4" />
@@ -181,10 +181,10 @@ export function WordBankClient() {
               setShowAddForm(false);
             }}
             className={cn(
-              "inline-flex cursor-pointer items-center gap-1.5 border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors",
+              "inline-flex cursor-pointer items-center gap-1.5 border-b-2 px-4 py-2.5 text-sm font-medium transition-colors",
               tab === "list" && !showAddForm
-                ? "border-blue-600 text-blue-700"
-                : "border-transparent text-slate-500 hover:text-slate-900"
+                ? "border-neutral-900 text-neutral-950"
+                : "border-transparent text-neutral-500 hover:text-neutral-950"
             )}
           >
             <List className="h-4 w-4" />
@@ -195,10 +195,10 @@ export function WordBankClient() {
             type="button"
             onClick={openNewForm}
             className={cn(
-              "inline-flex cursor-pointer items-center gap-1.5 border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors",
+              "inline-flex cursor-pointer items-center gap-1.5 border-b-2 px-4 py-2.5 text-sm font-medium transition-colors",
               showAddForm && !editingCard
-                ? "border-blue-600 text-blue-700"
-                : "border-transparent text-slate-500 hover:text-slate-900"
+                ? "border-neutral-900 text-neutral-950"
+                : "border-transparent text-neutral-500 hover:text-neutral-950"
             )}
           >
             <Plus className="h-4 w-4" />
@@ -209,21 +209,21 @@ export function WordBankClient() {
 
       {/* Empty State */}
       {cards.length === 0 && !showAddForm && (
-        <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
+        <div className="mt-6 rounded-2xl border border-dashed border-neutral-300 bg-white p-10 text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-neutral-200 bg-neutral-50 text-neutral-700">
             <Bookmark className="h-6 w-6" />
           </div>
-          <h2 className="mt-4 text-base font-bold text-slate-900">
+          <h2 className="mt-4 text-base font-semibold text-neutral-950">
             Your Word Bank is empty
           </h2>
-          <p className="mx-auto mt-1.5 max-w-md text-sm text-slate-500">
+          <p className="mx-auto mt-1.5 max-w-md text-sm text-neutral-500">
             Turn on <strong>Mine words</strong> while practicing and click any
             unknown word to save a flashcard here.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               href="/practice/reading"
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-blue-700"
+              className="inline-flex items-center gap-2 rounded-xl bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-neutral-800"
             >
               <BookOpen className="h-4 w-4" />
               <span>Practice Reading</span>
@@ -231,7 +231,7 @@ export function WordBankClient() {
             <button
               type="button"
               onClick={openNewForm}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-neutral-200 bg-white px-4 py-2.5 text-sm font-medium text-neutral-700 hover:border-neutral-400 hover:text-neutral-950"
             >
               <Plus className="h-4 w-4" />
               <span>Add Custom Card</span>
@@ -294,17 +294,17 @@ export function WordBankClient() {
                 setFlipped((f) => !f);
               }
             }}
-            className="cursor-pointer overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm transition-colors hover:border-blue-200"
+            className="cursor-pointer overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-colors hover:border-neutral-400"
           >
             {/* Locked Top Half: Context Sentence */}
             <div className="p-6 sm:p-9">
               {currentCard.sourceTitle && (
-                <p className="mb-4 text-xs font-medium text-slate-400">
+                <p className="mb-4 text-xs font-medium text-neutral-400">
                   {currentCard.sourceTitle}
                 </p>
               )}
 
-              <p className="text-center font-serif text-lg leading-[1.85] text-slate-900 sm:text-xl">
+              <p className="text-center font-serif text-lg leading-[1.85] text-neutral-950 sm:text-xl">
                 {highlightWordInSentence(
                   currentCard.sentence,
                   currentCard.word
@@ -312,7 +312,7 @@ export function WordBankClient() {
                   seg.highlighted ? (
                     <mark
                       key={i}
-                      className="rounded-md bg-amber-200/85 px-1.5 py-0.5 font-semibold text-slate-950"
+                      className="rounded-sm bg-neutral-900 px-1.5 py-0.5 font-semibold text-white"
                     >
                       {seg.text}
                     </mark>
@@ -324,28 +324,28 @@ export function WordBankClient() {
             </div>
 
             {/* Fixed-height Bottom Half: Answer Reveal Zone */}
-            <div className="flex min-h-44 flex-col items-center justify-center border-t border-slate-100 bg-slate-50/50 px-6 py-6 text-center sm:px-9">
+            <div className="flex min-h-44 flex-col items-center justify-center border-t border-neutral-100 bg-neutral-50/60 px-6 py-6 text-center sm:px-9">
               {!flipped ? (
-                <p className="text-sm font-medium text-slate-400">
+                <p className="text-sm font-medium text-neutral-400">
                   Click card to show answer
                 </p>
               ) : (
                 <div className="w-full">
                   <div className="inline-flex flex-wrap items-baseline justify-center gap-2">
-                    <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+                    <h2 className="text-xl font-bold text-neutral-950 sm:text-2xl">
                       {currentCard.word}
                     </h2>
                     {currentCard.partOfSpeech && (
-                      <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-medium text-slate-600 italic ring-1 ring-slate-200">
+                      <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-medium text-neutral-600 italic ring-1 ring-neutral-200">
                         {currentCard.partOfSpeech}
                       </span>
                     )}
                   </div>
-                  <p className="mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-slate-800 sm:text-base">
+                  <p className="mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-neutral-700 sm:text-base">
                     {currentCard.meaning}
                   </p>
                   {currentCard.note && (
-                    <p className="mx-auto mt-3 max-w-lg rounded-xl border border-amber-200/80 bg-amber-50/80 px-3.5 py-2 text-xs text-amber-950 sm:text-sm">
+                    <p className="mx-auto mt-3 max-w-lg rounded-xl border border-neutral-200 bg-white px-3.5 py-2 text-xs text-neutral-700 sm:text-sm">
                       {currentCard.note}
                     </p>
                   )}
@@ -381,7 +381,7 @@ export function WordBankClient() {
       {showAddForm && (
         <form
           onSubmit={handleSubmitForm}
-          className="mt-6 space-y-3.5 rounded-2xl border border-blue-200 bg-white p-5 shadow-xs sm:p-6"
+          className="mt-6 space-y-3.5 rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6"
         >
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-slate-900">
@@ -481,7 +481,7 @@ export function WordBankClient() {
             </button>
             <button
               type="submit"
-              className="cursor-pointer rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-blue-700"
+              className="cursor-pointer rounded-xl bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800"
             >
               {editingCard ? "Save Changes" : "Add to Word Bank"}
             </button>
@@ -499,7 +499,7 @@ export function WordBankClient() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search words, sentences, or meanings…"
-              className="w-full rounded-xl border border-slate-200 bg-white py-2 pr-3 pl-9 text-sm outline-none focus:border-blue-600"
+              className="w-full rounded-xl border border-neutral-200 bg-white py-2 pr-3 pl-9 text-sm outline-none focus:border-neutral-900"
             />
           </div>
 

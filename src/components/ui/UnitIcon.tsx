@@ -9,66 +9,29 @@ import {
 import { cn } from "@/lib/utils";
 import type { UnitMetadata } from "@/types";
 
-const ACCENT_STYLES: Record<
-  UnitMetadata["accent"],
-  { bg: string; text: string; ring: string; bar: string }
-> = {
-  sky: {
-    bg: "bg-sky-50",
-    text: "text-sky-700",
-    ring: "ring-sky-100",
-    bar: "bg-sky-600",
-  },
-  blue: {
-    bg: "bg-blue-50",
-    text: "text-blue-700",
-    ring: "ring-blue-100",
-    bar: "bg-blue-600",
-  },
-  emerald: {
-    bg: "bg-emerald-50",
-    text: "text-emerald-700",
-    ring: "ring-emerald-100",
-    bar: "bg-emerald-600",
-  },
-  amber: {
-    bg: "bg-amber-50",
-    text: "text-amber-700",
-    ring: "ring-amber-100",
-    bar: "bg-amber-500",
-  },
-  violet: {
-    bg: "bg-violet-50",
-    text: "text-violet-700",
-    ring: "ring-violet-100",
-    bar: "bg-violet-600",
-  },
-  rose: {
-    bg: "bg-rose-50",
-    text: "text-rose-700",
-    ring: "ring-rose-100",
-    bar: "bg-rose-600",
-  },
+const MONOCHROME_STYLE = {
+  bg: "bg-neutral-100",
+  text: "text-neutral-700",
+  ring: "ring-neutral-200/80",
+  bar: "bg-neutral-900",
 };
 
-export function getUnitAccent(accent: UnitMetadata["accent"]) {
-  return ACCENT_STYLES[accent];
+export function getUnitAccent(_accent: UnitMetadata["accent"]) {
+  return MONOCHROME_STYLE;
 }
 
 export function UnitIcon({
   icon,
-  accent,
   size = "md",
 }: {
   icon: UnitMetadata["icon"];
   accent: UnitMetadata["accent"];
   size?: "sm" | "md" | "lg";
 }) {
-  const styles = ACCENT_STYLES[accent];
   const boxSize =
-    size === "sm" ? "h-8 w-8" : size === "lg" ? "h-12 w-12" : "h-10 w-10";
+    size === "sm" ? "h-8 w-8" : size === "lg" ? "h-12 w-12" : "h-9 w-9";
   const iconSize =
-    size === "sm" ? "h-4 w-4" : size === "lg" ? "h-6 w-6" : "h-5 w-5";
+    size === "sm" ? "h-4 w-4" : size === "lg" ? "h-5 w-5" : "h-4.5 w-4.5";
 
   const IconComponent =
     icon === "headphones"
@@ -86,11 +49,8 @@ export function UnitIcon({
   return (
     <div
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-xl ring-1",
-        boxSize,
-        styles.bg,
-        styles.text,
-        styles.ring
+        "flex shrink-0 items-center justify-center rounded-xl border border-neutral-200/80 bg-neutral-50 text-neutral-700",
+        boxSize
       )}
     >
       <IconComponent className={iconSize} />

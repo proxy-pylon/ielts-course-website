@@ -34,19 +34,19 @@ export function SentenceCompletionQuestion({
     <div className="grid gap-6 lg:grid-cols-12">
       {/* Left: Short Reading Passage */}
       <div className="lg:col-span-7">
-        <div className="flex h-full flex-col rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-blue-700 uppercase">
+        <div className="flex h-full flex-col rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-100 pb-3">
+            <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-neutral-500 uppercase">
               <BookOpen className="h-4 w-4" />
               <span>Reading Passage</span>
             </div>
           </div>
 
-          <h3 className="mt-4 font-serif text-lg font-semibold text-slate-900 sm:text-xl">
+          <h3 className="mt-4 font-serif text-lg font-semibold text-neutral-950 sm:text-xl">
             {question.passageTitle}
           </h3>
 
-          <p className="mt-3 font-serif text-[16px] leading-[1.85] text-slate-800 sm:text-[17px]">
+          <p className="mt-3 font-serif text-[16px] leading-[1.85] text-neutral-800 sm:text-[17px]">
             {segmentsWithOffsets.map((seg, idx) =>
               seg.highlighted ? (
                 <mark
@@ -76,21 +76,21 @@ export function SentenceCompletionQuestion({
       </div>
 
       {/* Right: Fill-in-the-blank sentence */}
-      <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6 lg:col-span-5">
+      <div className="flex flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6 lg:col-span-5">
         <div>
-          <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
+          <p className="text-xs font-semibold tracking-wide text-neutral-500 uppercase">
             Complete the sentence below.
           </p>
-          <p className="mt-1.5 text-sm leading-snug text-slate-700">
+          <p className="mt-1.5 text-sm leading-snug text-neutral-600">
             Choose{" "}
-            <strong className="font-bold text-slate-900">
+            <strong className="font-semibold text-neutral-950">
               {question.wordLimit}
             </strong>{" "}
             from the passage for your answer.
           </p>
 
-          <div className="mt-4 rounded-xl border border-slate-200/90 bg-slate-50/80 p-4 sm:p-5">
-            <p className="font-serif text-base leading-[2.1] text-slate-900 sm:text-lg">
+          <div className="mt-4 rounded-xl border border-neutral-200/80 bg-neutral-50 p-4 sm:p-5">
+            <p className="font-serif text-base leading-[2.1] text-neutral-950 sm:text-lg">
               {question.beforeBlank && <span>{question.beforeBlank} </span>}
               <input
                 type="text"
@@ -104,7 +104,7 @@ export function SentenceCompletionQuestion({
                 className={cn(
                   "mx-1 inline-block w-40 rounded-lg border-2 bg-white px-2.5 py-1 font-sans text-sm font-semibold outline-none transition-colors sm:w-44 sm:text-base",
                   !isChecked &&
-                    "border-blue-300 text-slate-900 focus:border-blue-600 focus:ring-2 focus:ring-blue-100",
+                    "border-neutral-300 text-neutral-950 focus:border-neutral-900 focus:ring-2 focus:ring-neutral-200",
                   isChecked &&
                     isCorrect &&
                     "border-emerald-500 bg-emerald-50 text-emerald-900",

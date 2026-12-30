@@ -32,18 +32,18 @@ export function MatchingHeadingsQuestion({
     <div className="grid gap-6 lg:grid-cols-12">
       {/* Left: Paragraph */}
       <div className="lg:col-span-7">
-        <div className="flex h-full flex-col rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-blue-700 uppercase">
+        <div className="flex h-full flex-col rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-100 pb-3">
+            <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-neutral-500 uppercase">
               <BookOpen className="h-4 w-4" />
               <span>{question.passageTitle}</span>
             </div>
-            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">
+            <span className="rounded-full bg-neutral-100 px-2.5 py-0.5 text-[11px] font-medium text-neutral-600">
               {question.paragraphLabel}
             </span>
           </div>
 
-          <p className="mt-4 font-serif text-[16px] leading-[1.85] text-slate-800 sm:text-[17px]">
+          <p className="mt-4 font-serif text-[16px] leading-[1.85] text-neutral-800 sm:text-[17px]">
             {segmentsWithOffsets.map((seg, idx) =>
               seg.highlighted ? (
                 <mark
@@ -81,9 +81,9 @@ export function MatchingHeadingsQuestion({
       </div>
 
       {/* Right: List of Headings */}
-      <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6 lg:col-span-5">
+      <div className="flex flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6 lg:col-span-5">
         <div>
-          <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
+          <p className="text-xs font-semibold tracking-wide text-neutral-500 uppercase">
             {question.prompt}
           </p>
 
@@ -97,18 +97,18 @@ export function MatchingHeadingsQuestion({
               const isCorrectHeading = heading.id === question.answerId;
 
               let stateStyle =
-                "border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/40";
+                "border-neutral-200 bg-white hover:border-neutral-400 hover:bg-neutral-50/70";
               if (!isChecked && isSelected) {
                 stateStyle =
-                  "border-blue-600 bg-blue-50/70 ring-1 ring-blue-600";
+                  "border-neutral-900 bg-neutral-50 ring-1 ring-neutral-900";
               } else if (isChecked && isCorrectHeading) {
                 stateStyle =
-                  "border-emerald-500 bg-emerald-50/80 ring-1 ring-emerald-500";
+                  "border-emerald-500 bg-emerald-50/70 ring-1 ring-emerald-500";
               } else if (isChecked && isSelected && !isCorrectHeading) {
                 stateStyle =
-                  "border-rose-400 bg-rose-50/80 ring-1 ring-rose-400";
+                  "border-rose-400 bg-rose-50/70 ring-1 ring-rose-400";
               } else if (isChecked) {
-                stateStyle = "border-slate-200 bg-slate-50/40 opacity-70";
+                stateStyle = "border-neutral-200 bg-neutral-50/40 opacity-65";
               }
 
               return (
@@ -127,19 +127,19 @@ export function MatchingHeadingsQuestion({
                 >
                   <span
                     className={cn(
-                      "mt-0.5 flex h-6 min-w-6 shrink-0 items-center justify-center rounded-md border px-1.5 font-serif text-xs font-bold",
+                      "mt-0.5 flex h-6 min-w-6 shrink-0 items-center justify-center rounded-md border px-1.5 font-serif text-xs font-semibold",
                       !isChecked && isSelected
-                        ? "border-blue-600 bg-blue-600 text-white"
+                        ? "border-neutral-900 bg-neutral-900 text-white"
                         : isChecked && isCorrectHeading
                         ? "border-emerald-600 bg-emerald-600 text-white"
                         : isChecked && isSelected && !isCorrectHeading
                         ? "border-rose-600 bg-rose-600 text-white"
-                        : "border-slate-300 bg-slate-50 text-slate-700"
+                        : "border-neutral-300 bg-neutral-50 text-neutral-700"
                     )}
                   >
                     {heading.id}
                   </span>
-                  <span className="flex-1 text-sm leading-snug font-medium text-slate-800">
+                  <span className="flex-1 text-sm leading-snug font-medium text-neutral-800">
                     {heading.text}
                   </span>
                   {isChecked && isCorrectHeading && (

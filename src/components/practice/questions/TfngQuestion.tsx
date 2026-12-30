@@ -54,15 +54,15 @@ export function TfngQuestion({
         <PassagePane question={question} showEvidence={isChecked} />
       </div>
 
-      <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6 lg:col-span-5">
+      <div className="flex flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6 lg:col-span-5">
         <div>
-          <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
+          <p className="text-xs font-semibold tracking-wide text-neutral-500 uppercase">
             {question.mode === "tfng"
               ? "Does this statement agree with the passage?"
               : "Does this statement agree with the writer's views?"}
           </p>
 
-          <blockquote className="mt-3 rounded-xl border-l-4 border-blue-600 bg-slate-50/90 px-4 py-3.5 text-base font-medium leading-relaxed text-slate-900">
+          <blockquote className="mt-3 rounded-xl border-l-3 border-neutral-900 bg-neutral-50 px-4 py-3.5 text-base font-medium leading-relaxed text-neutral-950">
             {question.prompt}
           </blockquote>
 
@@ -72,18 +72,18 @@ export function TfngQuestion({
               const isCorrectOption = opt.value === question.answer;
 
               let stateStyle =
-                "border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/40";
+                "border-neutral-200 bg-white hover:border-neutral-400 hover:bg-neutral-50/70";
               if (!isChecked && isSelected) {
                 stateStyle =
-                  "border-blue-600 bg-blue-50/70 ring-1 ring-blue-600";
+                  "border-neutral-900 bg-neutral-50 ring-1 ring-neutral-900";
               } else if (isChecked && isCorrectOption) {
                 stateStyle =
-                  "border-emerald-500 bg-emerald-50/80 ring-1 ring-emerald-500";
+                  "border-emerald-500 bg-emerald-50/70 ring-1 ring-emerald-500";
               } else if (isChecked && isSelected && !isCorrectOption) {
                 stateStyle =
-                  "border-rose-400 bg-rose-50/80 ring-1 ring-rose-400";
+                  "border-rose-400 bg-rose-50/70 ring-1 ring-rose-400";
               } else if (isChecked) {
-                stateStyle = "border-slate-200 bg-slate-50/40 opacity-70";
+                stateStyle = "border-neutral-200 bg-neutral-50/40 opacity-65";
               }
 
               return (

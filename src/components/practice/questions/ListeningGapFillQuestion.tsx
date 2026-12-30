@@ -140,16 +140,16 @@ export function ListeningGapFillQuestion({
       />
 
       {/* Audio Player Card */}
-      <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
-        <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
-          <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-sky-700 uppercase">
+      <div className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
+        <div className="flex items-center justify-between gap-2 border-b border-neutral-100 pb-3">
+          <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-neutral-500 uppercase">
             <Headphones className="h-4 w-4" />
             <span>Listening Audio</span>
           </div>
           <button
             type="button"
             onClick={cycleSpeed}
-            className="cursor-pointer rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-sky-300 hover:text-sky-700"
+            className="cursor-pointer rounded-lg border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-xs font-medium text-neutral-700 tabular-nums hover:border-neutral-400 hover:text-neutral-950"
             title="Change playback speed"
           >
             {speed}x
@@ -161,7 +161,7 @@ export function ListeningGapFillQuestion({
             type="button"
             onClick={() => void togglePlay()}
             aria-label={isPlaying ? "Pause audio" : "Play audio"}
-            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-sky-600 text-white shadow-xs transition-colors hover:bg-sky-700"
+            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-neutral-900 text-white transition-colors hover:bg-neutral-800"
           >
             {isPlaying ? (
               <Pause className="h-5 w-5" />
@@ -175,7 +175,7 @@ export function ListeningGapFillQuestion({
             onClick={() => void handleReplay()}
             aria-label="Replay from start"
             title="Replay from start"
-            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition-colors hover:border-sky-300 hover:text-sky-700"
+            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-600 transition-colors hover:border-neutral-400 hover:text-neutral-950"
           >
             <RotateCcw className="h-4 w-4" />
           </button>
@@ -190,13 +190,13 @@ export function ListeningGapFillQuestion({
                 value={currentTime}
                 onChange={(e) => handleSeek(parseFloat(e.target.value))}
                 aria-label="Audio progress"
-                className="h-2 w-full cursor-pointer appearance-none rounded-full bg-slate-200 accent-sky-600"
+                className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-neutral-200 accent-neutral-900"
                 style={{
-                  background: `linear-gradient(to right, #0284c7 ${progressPercent}%, #e2e8f0 ${progressPercent}%)`,
+                  background: `linear-gradient(to right, #171717 ${progressPercent}%, #e5e5e5 ${progressPercent}%)`,
                 }}
               />
             </div>
-            <div className="mt-1.5 flex items-center justify-between text-xs font-medium text-slate-500">
+            <div className="mt-1.5 flex items-center justify-between text-xs font-medium text-neutral-500 tabular-nums">
               <span>{formatTime(currentTime)}</span>
               <span>{duration > 0 ? formatTime(duration) : "0:00"}</span>
             </div>
@@ -211,24 +211,24 @@ export function ListeningGapFillQuestion({
       </div>
 
       {/* IELTS Form Completion Card */}
-      <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
-        <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
+      <div className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
+        <p className="text-xs font-semibold tracking-wide text-neutral-500 uppercase">
           {question.prompt}
         </p>
-        <p className="mt-1.5 text-sm leading-snug text-slate-700">
+        <p className="mt-1.5 text-sm leading-snug text-neutral-600">
           Write{" "}
-          <strong className="font-bold text-slate-900">
+          <strong className="font-semibold text-neutral-950">
             {question.wordLimit}
           </strong>{" "}
           for your answer.
         </p>
 
-        <div className="mt-4 overflow-hidden rounded-xl border border-slate-200/90 bg-slate-50/70">
-          <div className="border-b border-slate-200/80 bg-white px-4 py-2.5 text-sm font-bold text-slate-900">
+        <div className="mt-4 overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50/70">
+          <div className="border-b border-neutral-200/80 bg-white px-4 py-2.5 text-sm font-semibold text-neutral-950">
             {question.contextTitle}
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-5 text-base text-slate-900 sm:px-5">
-            <span className="min-w-32 text-sm font-semibold text-slate-600">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-5 text-base text-neutral-950 sm:px-5">
+            <span className="min-w-32 text-sm font-medium text-neutral-600">
               {question.fieldLabel}
             </span>
             <div className="flex flex-wrap items-center gap-1.5 font-serif text-base sm:text-lg">
@@ -247,7 +247,7 @@ export function ListeningGapFillQuestion({
                 className={cn(
                   "inline-block w-48 rounded-lg border-2 bg-white px-3 py-1.5 font-sans text-sm font-semibold tracking-wide outline-none transition-colors sm:w-56 sm:text-base",
                   !isChecked &&
-                    "border-sky-300 text-slate-900 focus:border-sky-600 focus:ring-2 focus:ring-sky-100",
+                    "border-neutral-300 text-neutral-950 focus:border-neutral-900 focus:ring-2 focus:ring-neutral-200",
                   isChecked &&
                     isCorrect &&
                     "border-emerald-500 bg-emerald-50 text-emerald-900",
@@ -287,12 +287,12 @@ export function ListeningGapFillQuestion({
 
       {/* Post-Check Audio Transcript */}
       {isChecked && (
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
-          <div className="flex items-center gap-2 border-b border-slate-100 pb-3 text-xs font-semibold tracking-wide text-slate-500 uppercase">
-            <Volume2 className="h-4 w-4 text-sky-600" />
+        <div className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
+          <div className="flex items-center gap-2 border-b border-neutral-100 pb-3 text-xs font-semibold tracking-wide text-neutral-500 uppercase">
+            <Volume2 className="h-4 w-4 text-neutral-500" />
             <span>Audio Transcript</span>
           </div>
-          <div className="mt-3 whitespace-pre-line font-serif text-[15px] leading-[1.85] text-slate-800 sm:text-[16px]">
+          <div className="mt-3 whitespace-pre-line font-serif text-[15px] leading-[1.85] text-neutral-800 sm:text-[16px]">
             {segmentsWithOffsets.map((seg, idx) =>
               seg.highlighted ? (
                 <mark
