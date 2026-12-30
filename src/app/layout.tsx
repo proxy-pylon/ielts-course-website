@@ -26,12 +26,20 @@ export default function RootLayout({
             <footer className="border-t border-slate-200/70 bg-white/60 py-5">
               <div className="mx-auto flex max-w-5xl items-center justify-between px-4 text-xs text-slate-500 sm:px-6">
                 <span>IELTS Practice</span>
-                <Link
-                  href="/privacy"
-                  className="font-medium text-slate-500 transition-colors hover:text-slate-900 hover:underline"
-                >
-                  Privacy Policy
-                </Link>
+                <div className="flex items-center gap-4">
+                  <Link
+                    href="/about"
+                    className="font-medium text-slate-500 transition-colors hover:text-slate-900 hover:underline"
+                  >
+                    About
+                  </Link>
+                  <Link
+                    href="/privacy"
+                    className="font-medium text-slate-500 transition-colors hover:text-slate-900 hover:underline"
+                  >
+                    Privacy Policy
+                  </Link>
+                </div>
               </div>
             </footer>
           </VocabProvider>

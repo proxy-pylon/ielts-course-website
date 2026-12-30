@@ -1,0 +1,78 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "About — IELTS Practice",
+  description:
+    "About IELTS Practice, created by Adilet Akimshe for IELTS students.",
+};
+
+export default function AboutPage() {
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+      <Link
+        href="/"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
+      >
+        <ArrowLeft className="h-4 w-4" />
+        <span>Back to skills</span>
+      </Link>
+
+      <article className="mt-5 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-8">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          About
+        </h1>
+
+        <div className="mt-6 space-y-4 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
+          <p>Hi!,</p>
+
+          <p>
+            My name is Adilet Akimshe, and I want to thank you for using my
+            website. I hope it&apos;s useful for you and I wish you get the
+            score for which you are working so hard!
+          </p>
+
+          <p>
+            This platform is just a mini-tool that I use with my IELTS students
+            to practice some simple concepts. Reviewing grammar and vocab on the
+            lessons wastes valuable time, so I thought &ldquo;maybe I can
+            redirect them to some platform for the simple drills and focus on
+            harder concepts on my lessons&rdquo;. And voila, here&apos;s how
+            this site was born!
+          </p>
+
+          <p>
+            I use AI systems to generate questions, but I always review them
+            first before publishing. Nonetheless if you spot a mistake or have a
+            suggestion for improvement, please let me know. In any case, I would
+            be very happy to chat with you about anything! Feel free to contact
+            me at{" "}
+            <a
+              href="https://t.me/akadilet"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-blue-600 hover:underline"
+            >
+              t.me/akadilet
+            </a>
+            .
+          </p>
+
+          <p className="pt-2">
+            With love,
+            <br />
+            <span className="font-semibold text-slate-900">Adilet</span>
+          </p>
+        </div>
+
+        <p className="mt-8 border-t border-slate-100 pt-4 text-xs leading-relaxed text-slate-400">
+          IELTS is a registered trademark of University of Cambridge, the
+          British Council, and IDP Education Australia. This website is an
+          independent practice tool and is not affiliated with or endorsed by
+          those organisations.
+        </p>
+      </article>
+    </div>
+  );
+}
