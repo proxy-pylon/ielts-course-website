@@ -32,9 +32,6 @@ export function SentenceCompletionQuestion({
               <BookOpen className="h-4 w-4" />
               <span>Reading Passage</span>
             </div>
-            <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-800 ring-1 ring-amber-200/80">
-              {question.wordLimit}
-            </span>
           </div>
 
           <h3 className="mt-4 font-serif text-lg font-semibold text-slate-900 sm:text-xl">
@@ -62,10 +59,14 @@ export function SentenceCompletionQuestion({
       <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6 lg:col-span-5">
         <div>
           <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
-            {question.prompt}
+            Complete the sentence below.
           </p>
-          <p className="mt-1 text-xs font-medium text-amber-700">
-            Write {question.wordLimit} from the passage.
+          <p className="mt-1.5 text-sm leading-snug text-slate-700">
+            Choose{" "}
+            <strong className="font-bold text-slate-900">
+              {question.wordLimit}
+            </strong>{" "}
+            from the passage for your answer.
           </p>
 
           <div className="mt-4 rounded-xl border border-slate-200/90 bg-slate-50/80 p-4 sm:p-5">

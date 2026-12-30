@@ -128,7 +128,9 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
   const [puncAnswer, setPuncAnswer] = useState(";");
 
   // Sentence completion fields
-  const [scWordLimit, setScWordLimit] = useState("ONE WORD ONLY");
+  const [scWordLimit, setScWordLimit] = useState(
+    "NO MORE THAN ONE WORD AND/OR A NUMBER"
+  );
   const [scAcceptedText, setScAcceptedText] = useState("");
 
   // Matching headings fields
@@ -317,7 +319,8 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
         type: "sentence-completion",
         passageTitle: passageTitle.trim(),
         passage: passage.trim(),
-        wordLimit: scWordLimit.trim() || "ONE WORD ONLY",
+        wordLimit:
+          scWordLimit.trim() || "NO MORE THAN ONE WORD AND/OR A NUMBER",
         beforeBlank: beforeBlank.trim(),
         afterBlank: afterBlank.trim(),
         acceptedAnswers,
@@ -986,7 +989,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
                 <input
                   type="text"
                   required
-                  placeholder="Word limit (e.g. ONE WORD ONLY)"
+                  placeholder="Word limit (e.g. NO MORE THAN ONE WORD AND/OR A NUMBER)"
                   value={scWordLimit}
                   onChange={(e) => setScWordLimit(e.target.value)}
                   className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"

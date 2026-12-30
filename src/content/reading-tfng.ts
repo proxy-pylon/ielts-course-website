@@ -343,7 +343,7 @@ export const readingTfngLessons: Lesson[] = [
         passageTitle: "How Bees Regulate Hive Temperature",
         passage:
           "Honeybee colonies keep their brood nest close to 35 degrees Celsius even during scorching summer afternoons. When temperatures climb too high, worker bees collect droplets of water from nearby ponds and spread them across the wax combs. Other workers then beat their wings rapidly near the entrance to speed up evaporation, cooling the interior air.",
-        wordLimit: "ONE WORD ONLY",
+        wordLimit: "NO MORE THAN ONE WORD AND/OR A NUMBER",
         beforeBlank: "To cool an overheated hive, worker bees carry",
         afterBlank: "back to the nest and spread it across the combs.",
         acceptedAnswers: ["water"],
@@ -365,7 +365,7 @@ export const readingTfngLessons: Lesson[] = [
         passageTitle: "Ancient Silk Road Relay Stations",
         passage:
           "Along arid stretches of Central Asia, medieval merchants relied on fortified roadside inns called caravanserais spaced roughly one day's camel march apart. Inside the high stone walls, travellers found fresh fodder for their animals, guarded storerooms for textiles and spices, and wells that supplied drinking water year-round.",
-        wordLimit: "ONE WORD ONLY",
+        wordLimit: "NO MORE THAN ONE WORD AND/OR A NUMBER",
         beforeBlank:
           "Caravanserais were built approximately a single day's journey apart by",
         afterBlank: "across dry regions of Central Asia.",
@@ -387,7 +387,7 @@ export const readingTfngLessons: Lesson[] = [
         passageTitle: "Biodegradable Packaging from Seaweed",
         passage:
           "Conventional food wrappers derived from petroleum can persist in landfills for centuries, whereas films pressed from red algae break down naturally in household compost within six weeks. Because seaweed grows rapidly in coastal waters without fertilisers or freshwater irrigation, packaging engineers view it as a promising renewable feedstock.",
-        wordLimit: "NO MORE THAN TWO WORDS",
+        wordLimit: "NO MORE THAN TWO WORDS AND/OR A NUMBER",
         beforeBlank: "Unlike petroleum wrappers, film made from",
         afterBlank: "decomposes in home compost in six weeks.",
         acceptedAnswers: ["red algae", "seaweed"],
@@ -408,7 +408,7 @@ export const readingTfngLessons: Lesson[] = [
         passageTitle: "Why Violin Wood Matters",
         passage:
           "Luthiers have prized high-altitude Alpine spruce for violin soundboards since the seventeenth century. Short mountain summers force the trees to grow slowly, producing narrow, uniform annual rings. This dense yet lightweight grain structure allows vibrations from the strings to travel evenly across the instrument's top plate.",
-        wordLimit: "ONE WORD ONLY",
+        wordLimit: "NO MORE THAN ONE WORD AND/OR A NUMBER",
         beforeBlank:
           "Brief summer growing seasons in the Alps cause spruce trees to develop tight",
         afterBlank: "that conduct sound evenly.",
@@ -430,7 +430,7 @@ export const readingTfngLessons: Lesson[] = [
         passageTitle: "Permeable Pavements in Flood-Prone Cities",
         passage:
           "Impermeable asphalt streets funnel heavy rain straight into storm sewers, often overwhelming urban drains during cloudbursts. By replacing conventional surfaces with porous concrete laid over crushed gravel beds, planners enable rainwater to filter slowly into underlying soil, reducing peak street flooding and replenishing local groundwater.",
-        wordLimit: "NO MORE THAN TWO WORDS",
+        wordLimit: "NO MORE THAN TWO WORDS AND/OR A NUMBER",
         beforeBlank:
           "Porous concrete is installed on top of layers of",
         afterBlank: "so that rainwater can drain gradually into the ground.",
@@ -452,7 +452,7 @@ export const readingTfngLessons: Lesson[] = [
         passageTitle: "Reading Ancient Papyrus Scrolls Without Opening Them",
         passage:
           "Hundreds of papyrus scrolls buried by the eruption of Mount Vesuvius were carbonised into fragile charcoal cylinders that crumble if unrolled by hand. Recently, computer scientists combined high-energy X-ray scans with machine-learning models trained to detect subtle ink textures, enabling scholars to read entire columns of Greek philosophy without physically unwrapping a single scroll.",
-        wordLimit: "ONE WORD ONLY",
+        wordLimit: "NO MORE THAN ONE WORD AND/OR A NUMBER",
         beforeBlank:
           "Volcanic heat turned the buried scrolls into brittle cylinders of",
         afterBlank: "that break apart when handled.",
