@@ -474,4 +474,420 @@ export const linkingWordsLessons: Lesson[] = [
       },
     ],
   },
+  {
+    slug: "hedging-and-nuance",
+    unitSlug: "writing",
+    title: "Overgeneralisation & Hedging",
+    studyTip: {
+      title: "Avoiding extreme claims in IELTS Writing Task 2",
+      bullets: [
+        "Replace absolutes ('always', 'never', 'everyone', 'nobody', 'all', 'completely') with accurate qualifiers ('many', 'frequently', 'in many cases', 'a significant proportion of').",
+        "Use modal hedging ('may', 'can', 'tends to', 'is likely to') instead of claiming guaranteed outcomes ('will definitely solve', 'proves beyond doubt').",
+        "Avoid single-cause exaggerations ('the only reason') and extreme dismissals ('totally useless')—acknowledge scope, conditions, or exceptions.",
+      ],
+    },
+    questions: [
+      {
+        id: "hedge-01",
+        type: "mcq",
+        difficulty: "foundation",
+        skillTag: "Avoiding Sweeping Absolutes",
+        prompt:
+          "Which sentence avoids overgeneralisation about reading habits?",
+        choices: [
+          {
+            id: "a",
+            text: "Nowadays, nobody reads printed books anymore because everyone prefers short videos.",
+          },
+          {
+            id: "b",
+            text: "Although short-form video platforms compete heavily for leisure time, many readers still value printed books for deep focus.",
+          },
+          {
+            id: "c",
+            text: "Young people never open a single book once they own a smartphone.",
+          },
+          {
+            id: "d",
+            text: "Printed books are completely dead across every country in the world.",
+          },
+        ],
+        answerId: "b",
+        hints: [
+          "Spot extreme absolutes like 'nobody', 'everyone', 'never', and 'completely dead across every country'.",
+        ],
+        explanation:
+          "Option B states a realistic, nuanced trend ('compete heavily', 'many readers still value') without sweeping claims like 'nobody' or 'never'.",
+      },
+      {
+        id: "hedge-02",
+        type: "cloze",
+        difficulty: "foundation",
+        skillTag: "Modal Hedging",
+        prompt:
+          "Choose the cautious academic verb phrase instead of an extreme guarantee.",
+        beforeBlank:
+          "Expanding free public childcare",
+        afterBlank:
+          "boost workforce participation among parents of young children.",
+        options: [
+          "is likely to",
+          "will 100% guarantee to",
+          "always forces every family to",
+          "undoubtedly proves to",
+        ],
+        answer: "is likely to",
+        hints: [
+          "Pick the natural, evidence-based modal hedge.",
+        ],
+        explanation:
+          "'Is likely to' expresses a strong yet realistic expectation without claiming absolute certainty.",
+      },
+      {
+        id: "hedge-03",
+        type: "mcq",
+        difficulty: "foundation",
+        skillTag: "Balanced Policy Position",
+        prompt:
+          "Which statement takes a measured, Band 8 position on taxing sugary drinks?",
+        choices: [
+          {
+            id: "a",
+            text: "Taxing sugary drinks will immediately cure obesity across the entire population.",
+          },
+          {
+            id: "b",
+            text: "Sugar taxes are totally pointless and never change a single person's shopping habits.",
+          },
+          {
+            id: "c",
+            text: "While a sugar tax alone cannot eliminate obesity, it can discourage excessive consumption when paired with nutrition education.",
+          },
+          {
+            id: "d",
+            text: "Every health problem in modern society is caused solely by soft drinks.",
+          },
+        ],
+        answerId: "c",
+        hints: [
+          "Eliminate miracle-cure claims ('immediately cure'), total dismissals ('totally pointless'), and single-cause claims ('caused solely by').",
+        ],
+        explanation:
+          "Option C acknowledges limitations ('alone cannot eliminate') and specifies realistic conditions ('when paired with nutrition education').",
+      },
+      {
+        id: "hedge-04",
+        type: "cloze",
+        difficulty: "foundation",
+        skillTag: "Quantifier Hedging",
+        prompt:
+          "Replace the extreme word 'all' with a precise academic quantifier.",
+        beforeBlank:
+          "Although online courses widen access to higher education,",
+        afterBlank:
+          "students struggle to stay motivated without regular face-to-face contact.",
+        options: [
+          "a considerable proportion of",
+          "all",
+          "every single one of",
+          "100 percent of",
+        ],
+        answer: "a considerable proportion of",
+        hints: [
+          "Some students thrive online while others struggle—avoid claiming it applies to everyone.",
+        ],
+        explanation:
+          "'A considerable proportion of' expresses a substantial group accurately without claiming universal truth.",
+      },
+      {
+        id: "hedge-05",
+        type: "mcq",
+        difficulty: "foundation",
+        skillTag: "Avoiding Stereotypes",
+        prompt:
+          "Which sentence discusses older workers and technology without stereotyping?",
+        choices: [
+          {
+            id: "a",
+            text: "Older employees can never adapt to digital tools and always slow down modern offices.",
+          },
+          {
+            id: "b",
+            text: "Every worker over fifty refuses to learn new workplace software.",
+          },
+          {
+            id: "c",
+            text: "Some older employees may require targeted training when unfamiliar digital systems are introduced, though many adapt readily.",
+          },
+          {
+            id: "d",
+            text: "Technology is completely impossible for anyone past middle age to understand.",
+          },
+        ],
+        answerId: "c",
+        hints: [
+          "Look for hedged quantifiers ('Some', 'may require', 'many') rather than 'never', 'always', or 'Every'.",
+        ],
+        explanation:
+          "Option C avoids age stereotypes by qualifying both the challenge ('Some ... may require targeted training') and the reality ('many adapt readily').",
+      },
+      {
+        id: "hedge-06",
+        type: "cloze",
+        difficulty: "band-7",
+        skillTag: "Avoiding Single-Cause Claims",
+        prompt:
+          "Select the verb phrase that avoids claiming one factor is the ONLY cause.",
+        beforeBlank:
+          "Long daily commutes",
+        afterBlank:
+          "higher stress levels and reduced family time among suburban workers.",
+        options: [
+          "can contribute to",
+          "are the sole reason for all",
+          "always guarantee",
+          "completely cause every instance of",
+        ],
+        answer: "can contribute to",
+        hints: [
+          "Stress has multiple causes—pick the phrasing that reflects one contributing factor.",
+        ],
+        explanation:
+          "'Can contribute to' accurately frames commuting as one important factor rather than the sole cause.",
+      },
+      {
+        id: "hedge-07",
+        type: "mcq",
+        difficulty: "band-7",
+        skillTag: "Extreme Dismissal vs. Nuance",
+        prompt:
+          "Which Task 2 sentence critiques remote work in a balanced, academic way?",
+        choices: [
+          {
+            id: "a",
+            text: "Working from home is a complete disaster that destroys teamwork in every company.",
+          },
+          {
+            id: "b",
+            text: "Remote workers are lazy and never finish their tasks unless a manager watches them.",
+          },
+          {
+            id: "c",
+            text: "While remote arrangements offer valuable flexibility, fully distributed teams may find spontaneous mentorship harder to sustain.",
+          },
+          {
+            id: "d",
+            text: "Offices are completely obsolete and should be demolished immediately.",
+          },
+        ],
+        answerId: "c",
+        hints: [
+          "Reject emotional attacks ('lazy', 'complete disaster') and extreme proposals ('demolished immediately').",
+        ],
+        explanation:
+          "Option C balances a clear benefit ('valuable flexibility') against a specific, hedged drawback ('may find spontaneous mentorship harder to sustain').",
+      },
+      {
+        id: "hedge-08",
+        type: "cloze",
+        difficulty: "band-7",
+        skillTag: "Frequency Hedging",
+        prompt:
+          "Choose the accurate adverb to replace the extreme word 'always'.",
+        beforeBlank:
+          "Subsidising domestic rail fares",
+        afterBlank:
+          "encourages leisure travellers to choose trains over short-haul flights.",
+        options: ["frequently", "invariably", "universally", "forever"],
+        answer: "frequently",
+        hints: [
+          "'Invariably' and 'universally' mean 'without a single exception'—too extreme for human behaviour.",
+        ],
+        explanation:
+          "'Frequently' (like 'often' or 'commonly') describes a common real-world pattern without claiming zero exceptions.",
+      },
+      {
+        id: "hedge-09",
+        type: "mcq",
+        difficulty: "band-7",
+        skillTag: "Qualifying a Recommendation",
+        prompt:
+          "Which sentence expresses a well-reasoned, non-extreme stance on banning private cars in city centres?",
+        choices: [
+          {
+            id: "a",
+            text: "All private vehicles must be banned from every street worldwide tomorrow.",
+          },
+          {
+            id: "b",
+            text: "Restricting private cars in dense historic districts can cut emissions, provided reliable public transit and delivery access remain available.",
+          },
+          {
+            id: "c",
+            text: "Car restrictions always bankrupt every shop owner within a single week.",
+          },
+          {
+            id: "d",
+            text: "Nobody actually needs a car for any reason in modern life.",
+          },
+        ],
+        answerId: "b",
+        hints: [
+          "Look for scope ('dense historic districts') and practical conditions ('provided reliable public transit...').",
+        ],
+        explanation:
+          "Option B narrows the scope to dense historic districts and adds sensible conditions rather than making an all-or-nothing demand.",
+      },
+      {
+        id: "hedge-10",
+        type: "cloze",
+        difficulty: "band-7",
+        skillTag: "Partial Qualification",
+        prompt:
+          "Choose the hedging adverb that avoids claiming a single policy fixes everything.",
+        beforeBlank:
+          "Expanding evening bus schedules could",
+        afterBlank:
+          "alleviate transport barriers for hospitality and healthcare shift workers.",
+        options: ["partially", "miraculously", "permanently and totally", "instantly"],
+        answer: "partially",
+        hints: [
+          "Better evening buses help, even if they don't remove every barrier.",
+        ],
+        explanation:
+          "'Partially' signals realistic academic restraint—showing the measure helps without pretending it solves every transport issue.",
+      },
+      {
+        id: "hedge-11",
+        type: "mcq",
+        difficulty: "band-8-plus",
+        skillTag: "Balanced Cause & Effect",
+        prompt:
+          "Which sentence avoids exaggerating the impact of artificial intelligence on employment?",
+        choices: [
+          {
+            id: "a",
+            text: "Artificial intelligence will wipe out every human job within five years, leaving society completely unemployed.",
+          },
+          {
+            id: "b",
+            text: "Automation has zero effect on labour markets and will never change any profession.",
+          },
+          {
+            id: "c",
+            text: "Rather than eliminating all employment, automation is more likely to reshape routine tasks while increasing demand for oversight and retraining.",
+          },
+          {
+            id: "d",
+            text: "Computers are always smarter than human workers in every possible situation.",
+          },
+        ],
+        answerId: "c",
+        hints: [
+          "Avoid both apocalyptic extremes ('wipe out every job') and total denial ('zero effect').",
+        ],
+        explanation:
+          "Option C rejects both extremes and presents a nuanced, well-hedged projection ('is more likely to reshape routine tasks').",
+      },
+      {
+        id: "hedge-12",
+        type: "cloze",
+        difficulty: "band-8-plus",
+        skillTag: "Tendency Verb",
+        prompt:
+          "Select the formal academic verb showing a general pattern rather than an absolute rule.",
+        beforeBlank:
+          "Compact, walkable neighbourhoods",
+        afterBlank:
+          "foster higher levels of daily physical activity than car-dependent suburbs.",
+        options: ["tend to", "are guaranteed to", "never fail to", "must always"],
+        answer: "tend to",
+        hints: [
+          "Which concise verb phrase means 'usually / generally have a tendency to'?",
+        ],
+        explanation:
+          "'Tend to' is one of the cleanest, most idiomatic Band 8+ hedging structures in IELTS Writing.",
+      },
+      {
+        id: "hedge-13",
+        type: "mcq",
+        difficulty: "band-8-plus",
+        skillTag: "Nuanced Counterargument",
+        prompt:
+          "Which sentence concedes an opposing view fairly instead of attacking an extreme strawman?",
+        choices: [
+          {
+            id: "a",
+            text: "People who favour university tuition fees simply hate poor students and want to ruin their futures.",
+          },
+          {
+            id: "b",
+            text: "Proponents of modest tuition fees reasonably point out that extra revenue can fund laboratories, yet income-contingent loans remain vital to protect access.",
+          },
+          {
+            id: "c",
+            text: "Anyone who disagrees with free university obviously has never read an economics textbook.",
+          },
+          {
+            id: "d",
+            text: "Tuition fees are completely evil and bring zero benefits to any university.",
+          },
+        ],
+        answerId: "b",
+        hints: [
+          "High-band IELTS essays treat opposing viewpoints respectfully before offering a measured rebuttal.",
+        ],
+        explanation:
+          "Option B fairly summarises the strongest argument for fees ('fund laboratories') before qualifying its own stance ('yet income-contingent loans remain vital').",
+      },
+      {
+        id: "hedge-14",
+        type: "cloze",
+        difficulty: "band-8-plus",
+        skillTag: "Scope Limiter",
+        prompt:
+          "Choose the phrase that narrows a broad claim to the specific group most affected.",
+        beforeBlank:
+          "Free museum admission can broaden cultural participation,",
+        afterBlank:
+          "among low-income families and visiting school groups.",
+        options: [
+          "particularly",
+          "exclusively and universally",
+          "without exception anywhere",
+          "only once ever",
+        ],
+        answer: "particularly",
+        hints: [
+          "Look for the concise academic adverb that highlights the group benefiting most without excluding everyone else.",
+        ],
+        explanation:
+          "'Particularly' (or 'especially') sharpens a claim's precision without overgeneralising.",
+      },
+      {
+        id: "hedge-15",
+        type: "cloze",
+        difficulty: "band-8-plus",
+        skillTag: "Degree Qualifier",
+        prompt:
+          "Pick the formal qualifier showing partial rather than total agreement.",
+        beforeBlank:
+          "While international tourism boosts local employment,",
+        afterBlank:
+          "its economic benefits can be offset by rising seasonal rents in historic towns.",
+        options: [
+          "to some extent",
+          "in every single case without fail",
+          "completely and irreversibly",
+          "with 100% certainty",
+        ],
+        answer: "to some extent",
+        hints: [
+          "Tourism doesn't always erase every economic benefit—pick the measured degree qualifier.",
+        ],
+        explanation:
+          "'To some extent' (like 'in part' or 'to a certain degree') keeps an academic argument balanced and defensible.",
+      },
+    ],
+  },
 ];
