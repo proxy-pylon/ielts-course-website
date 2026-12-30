@@ -6,6 +6,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Award,
+  BookmarkPlus,
   BookMarked,
   CheckCircle2,
   Flame,
@@ -14,6 +15,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useProgress } from "@/hooks/use-progress";
+import { useVocab } from "@/components/providers/VocabProvider";
 import {
   checkAnswer,
   getCorrectAnswerDisplay,
@@ -57,6 +59,7 @@ export function PracticeRunner({
   mode,
 }: PracticeRunnerProps) {
   const { progress, isLoaded, recordAttempt } = useProgress();
+  const { miningEnabled, toggleMining, closeMinePopover } = useVocab();
 
   const [currentItem, setCurrentItem] = useState<PracticeItem | null>(
     items[0] ?? null
@@ -131,6 +134,7 @@ export function PracticeRunner({
   const handleNext = useCallback(() => {
     if (!isChecked) return;
 
+    closeMinePopover();
     setSelectedAnswer(null);
     setIsChecked(false);
     setLastIsCorrect(null);
@@ -158,6 +162,7 @@ export function PracticeRunner({
     items,
     progress.attempts,
     recentIds,
+    closeMinePopover,
   ]);
 
   const handleContinueEndless = () => {
@@ -265,6 +270,22 @@ export function PracticeRunner({
         </div>
 
         <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            aria-pressed={miningEnabled}
+            onClick={toggleMining}
+            className={cn(
+              "inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors",
+              miningEnabled
+                ? "border-amber-300 bg-amber-50 text-amber-800"
+                : "border-slate-200 bg-white text-slate-600 hover:border-amber-300 hover:text-amber-800"
+            )}
+            title="Toggle click-to-save words in sentences and passages"
+          >
+            <BookmarkPlus className="h-3.5 w-3.5" />
+            <span>{miningEnabled ? "Mine words: ON" : "Mine words"}</span>
+          </button>
+
           {studyTip && (
             <button
               type="button"

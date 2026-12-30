@@ -11,7 +11,7 @@ import {
   type FormEvent,
   type ReactNode,
 } from "react";
-import { BookmarkPlus, CheckCircle2, Loader2, X } from "lucide-react";
+import { BookmarkPlus, CheckCircle2, Loader2, Pencil, X } from "lucide-react";
 import { useProgress } from "@/hooks/use-progress";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import {
@@ -24,22 +24,33 @@ import {
 } from "@/lib/storage/vocab-storage";
 import {
   cleanWord,
-  highlightWordInSentence,
   lookupEnglishDefinition,
 } from "@/lib/vocab/mining";
 import type { VocabCard } from "@/lib/schemas/vocab";
+
+export interface AnchorRect {
+  top: number;
+  bottom: number;
+  left: number;
+  width: number;
+}
 
 export interface MineRequest {
   word: string;
   sentence: string;
   sourceTitle?: string;
+  anchorRect?: AnchorRect;
 }
 
 interface VocabContextValue {
   cards: VocabCard[];
   isLoaded: boolean;
   savedWordsLower: Set<string>;
-  openMineModal: (req: MineRequest) => void;
+  miningEnabled: boolean;
+  setMiningEnabled: (enabled: boolean) => void;
+  toggleMining: () => void;
+  openMinePopover: (req: MineRequest) => void;
+  closeMinePopover: () => void;
   addOrUpdateCard: (
     input: Omit<VocabCard, "id" | "createdAt"> & {
       id?: string;
@@ -66,9 +77,11 @@ export function VocabProvider({ children }: { children: ReactNode }) {
 
   const [cards, setCards] = useState<VocabCard[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [miningEnabled, setMiningEnabled] = useState(false);
 
-  // Modal state for mining a clicked word
+  // Compact popover state
   const [activeRequest, setActiveRequest] = useState<MineRequest | null>(null);
+  const [existingCardId, setExistingCardId] = useState<string | null>(null);
   const [draftWord, setDraftWord] = useState("");
   const [draftSentence, setDraftSentence] = useState("");
   const [draftMeaning, setDraftMeaning] = useState("");
@@ -76,8 +89,10 @@ export function VocabProvider({ children }: { children: ReactNode }) {
   const [draftNote, setDraftNote] = useState("");
   const [lookingUp, setLookingUp] = useState(false);
   const [lookupMissing, setLookupMissing] = useState(false);
+  const [editExpanded, setEditExpanded] = useState(false);
   const [savedToast, setSavedToast] = useState<string | null>(null);
 
+  const popoverRef = useRef<HTMLDivElement | null>(null);
   const userRef = useRef(user);
   userRef.current = user;
   const cardsRef = useRef(cards);
@@ -107,7 +122,6 @@ export function VocabProvider({ children }: { children: ReactNode }) {
       })
       .catch(() => {
         if (cancelled) return;
-        // Fallback to local if vocab_cards table isn't created yet
         setCards(guestCards);
         setIsLoaded(true);
       });
@@ -155,7 +169,6 @@ export function VocabProvider({ children }: { children: ReactNode }) {
       const currentUser = userRef.current;
       if (currentUser && supabase) {
         void upsertRemoteVocabCard(supabase, currentUser.id, card).catch(() => {
-          // Persist locally as fallback if table hasn't been created yet
           saveLocalVocabCards(nextCards);
         });
       } else {
@@ -185,7 +198,18 @@ export function VocabProvider({ children }: { children: ReactNode }) {
     [supabase]
   );
 
-  // Auto-lookup definition whenever a word is clicked
+  const closeMinePopover = useCallback(() => {
+    setActiveRequest(null);
+  }, []);
+
+  const toggleMining = useCallback(() => {
+    setMiningEnabled((prev) => {
+      if (prev) setActiveRequest(null);
+      return !prev;
+    });
+  }, []);
+
+  // Auto-lookup definition when a word is clicked
   useEffect(() => {
     if (!activeRequest) return;
 
@@ -196,12 +220,13 @@ export function VocabProvider({ children }: { children: ReactNode }) {
     setDraftPos("");
     setDraftNote("");
     setLookupMissing(false);
+    setEditExpanded(false);
 
-    // If word is already saved, prefill existing meaning/note for quick review or edit
     const existing = cardsRef.current.find(
       (c) => c.word.toLowerCase() === cleaned.toLowerCase()
     );
     if (existing) {
+      setExistingCardId(existing.id);
       setDraftMeaning(existing.meaning);
       setDraftPos(existing.partOfSpeech ?? "");
       setDraftNote(existing.note ?? "");
@@ -209,6 +234,7 @@ export function VocabProvider({ children }: { children: ReactNode }) {
       return;
     }
 
+    setExistingCardId(null);
     const controller = new AbortController();
     setLookingUp(true);
     void lookupEnglishDefinition(cleaned, controller.signal).then((result) => {
@@ -219,6 +245,7 @@ export function VocabProvider({ children }: { children: ReactNode }) {
         setDraftPos(result.partOfSpeech ?? "");
       } else {
         setLookupMissing(true);
+        setEditExpanded(true);
       }
     });
 
@@ -227,41 +254,68 @@ export function VocabProvider({ children }: { children: ReactNode }) {
     };
   }, [activeRequest]);
 
-  // Escape closes modal
+  // Dismiss popover on Escape, scroll, or outside click
   useEffect(() => {
     if (!activeRequest) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setActiveRequest(null);
     };
+    const onPointerDown = (e: MouseEvent) => {
+      if (
+        popoverRef.current &&
+        !popoverRef.current.contains(e.target as Node)
+      ) {
+        setActiveRequest(null);
+      }
+    };
+    const onScroll = () => setActiveRequest(null);
+
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [activeRequest]);
 
-  const openMineModal = useCallback((req: MineRequest) => {
+  const openMinePopover = useCallback((req: MineRequest) => {
     setActiveRequest(req);
   }, []);
 
-  const handleSaveModal = (e: FormEvent) => {
-    e.preventDefault();
+  const commitSave = () => {
     if (!draftWord.trim() || !draftMeaning.trim() || !draftSentence.trim()) {
+      setEditExpanded(true);
       return;
     }
+    const existing = existingCardId
+      ? cardsRef.current.find((c) => c.id === existingCardId)
+      : undefined;
+
     addOrUpdateCard({
+      id: existing?.id,
+      createdAt: existing?.createdAt,
       word: draftWord,
       sentence: draftSentence,
       meaning: draftMeaning,
       partOfSpeech: draftPos,
       note: draftNote,
-      sourceTitle: activeRequest?.sourceTitle,
+      sourceTitle: activeRequest?.sourceTitle ?? existing?.sourceTitle,
     });
     const savedLabel = draftWord.trim();
     setActiveRequest(null);
-    setSavedToast(`Saved "${savedLabel}" to Word Bank`);
+    setSavedToast(`Saved "${savedLabel}"`);
     setTimeout(() => {
       setSavedToast((prev) =>
-        prev === `Saved "${savedLabel}" to Word Bank` ? null : prev
+        prev === `Saved "${savedLabel}"` ? null : prev
       );
-    }, 2600);
+    }, 2200);
+  };
+
+  const handleFormSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    commitSave();
   };
 
   const savedWordsLower = useMemo(
@@ -269,166 +323,169 @@ export function VocabProvider({ children }: { children: ReactNode }) {
     [cards]
   );
 
+  // Compute compact anchored popover position
+  const popoverStyle = useMemo(() => {
+    if (!activeRequest?.anchorRect || typeof window === "undefined") {
+      return {
+        top: "50%",
+        left: "50%",
+        transform: "translate(-50%, -50%)",
+      };
+    }
+    const rect = activeRequest.anchorRect;
+    const width = 320;
+    const left = Math.min(
+      Math.max(rect.left + rect.width / 2 - width / 2, 12),
+      window.innerWidth - width - 12
+    );
+    const showAbove = rect.bottom > window.innerHeight - (editExpanded ? 310 : 210);
+    if (showAbove) {
+      return {
+        top: `${Math.max(12, rect.top - 8)}px`,
+        left: `${left}px`,
+        transform: "translateY(-100%)",
+      };
+    }
+    return {
+      top: `${rect.bottom + 8}px`,
+      left: `${left}px`,
+    };
+  }, [activeRequest, editExpanded]);
+
   return (
     <VocabContext.Provider
       value={{
         cards,
         isLoaded,
         savedWordsLower,
-        openMineModal,
+        miningEnabled,
+        setMiningEnabled,
+        toggleMining,
+        openMinePopover,
+        closeMinePopover,
         addOrUpdateCard,
         deleteCard,
       }}
     >
       {children}
 
-      {/* Sentence Mining Save Modal */}
+      {/* Compact Floating Popover */}
       {activeRequest && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-[2px]"
-          onClick={() => setActiveRequest(null)}
+          ref={popoverRef}
+          role="dialog"
+          aria-label={`Save ${draftWord} to Word Bank`}
+          style={popoverStyle}
+          className="fixed z-50 w-80 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xl ring-1 ring-slate-900/5"
         >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Add word to Word Bank"
-            className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-5 shadow-xl sm:p-6"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-700 ring-1 ring-amber-200/80">
-                  <BookmarkPlus className="h-4 w-4" />
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex flex-wrap items-baseline gap-1.5">
+              <span className="text-sm font-bold text-slate-900">
+                {draftWord}
+              </span>
+              {draftPos && (
+                <span className="text-[11px] text-slate-400 italic">
+                  {draftPos}
                 </span>
-                <div>
-                  <h2 className="text-base font-bold text-slate-900">
-                    Add to Word Bank
-                  </h2>
-                  {activeRequest.sourceTitle && (
-                    <p className="text-xs text-slate-500">
-                      From: {activeRequest.sourceTitle}
-                    </p>
-                  )}
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveRequest(null)}
-                className="cursor-pointer rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
-                aria-label="Close"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              )}
+              {existingCardId && (
+                <span className="rounded-full bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">
+                  Saved
+                </span>
+              )}
             </div>
+            <button
+              type="button"
+              onClick={() => setActiveRequest(null)}
+              className="cursor-pointer rounded-md p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              aria-label="Close"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
 
-            {/* Front-of-card sentence preview */}
-            <div className="mt-4 rounded-xl border border-slate-200/80 bg-slate-50/80 p-3.5">
-              <p className="mb-1 text-[11px] font-semibold tracking-wide text-slate-400 uppercase">
-                Card Front (Context Sentence)
-              </p>
-              <p className="font-serif text-sm leading-relaxed text-slate-800 sm:text-base">
-                {highlightWordInSentence(draftSentence, draftWord).map(
-                  (seg, idx) =>
-                    seg.highlighted ? (
-                      <mark
-                        key={idx}
-                        className="rounded-xs bg-amber-200/80 px-1 py-0.5 font-semibold text-slate-900"
-                      >
-                        {seg.text}
-                      </mark>
-                    ) : (
-                      <span key={idx}>{seg.text}</span>
-                    )
-                )}
-              </p>
-            </div>
+          {!editExpanded ? (
+            <div className="mt-2">
+              {lookingUp ? (
+                <div className="flex items-center gap-1.5 py-1 text-xs text-slate-500">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-600" />
+                  <span>Looking up definition…</span>
+                </div>
+              ) : (
+                <p className="line-clamp-3 text-xs leading-relaxed text-slate-700">
+                  {draftMeaning || "No definition found."}
+                </p>
+              )}
 
-            <form onSubmit={handleSaveModal} className="mt-4 space-y-3">
-              <div className="grid gap-3 sm:grid-cols-3">
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-slate-700">
-                    Word
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={draftWord}
-                    onChange={(e) => setDraftWord(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 outline-none focus:border-blue-600"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700">
-                    Part of speech
-                  </label>
-                  <input
-                    type="text"
-                    value={draftPos}
-                    onChange={(e) => setDraftPos(e.target.value)}
-                    placeholder="noun / verb"
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-800 outline-none focus:border-blue-600"
-                  />
-                </div>
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => setEditExpanded(true)}
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+                >
+                  <Pencil className="h-3 w-3" />
+                  <span>Edit / Note</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={lookingUp || !draftMeaning.trim()}
+                  onClick={commitSave}
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white shadow-2xs hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <BookmarkPlus className="h-3.5 w-3.5" />
+                  <span>{existingCardId ? "Update" : "Save"}</span>
+                </button>
               </div>
-
+            </div>
+          ) : (
+            <form onSubmit={handleFormSubmit} className="mt-2.5 space-y-2.5">
               <div>
-                <div className="flex items-center justify-between">
-                  <label className="block text-xs font-semibold text-slate-700">
-                    Meaning (Card Back)
-                  </label>
-                  {lookingUp && (
-                    <span className="inline-flex items-center gap-1 text-xs text-blue-600">
-                      <Loader2 className="h-3 w-3 animate-spin" />
-                      Looking up definition…
-                    </span>
-                  )}
-                  {lookupMissing && !lookingUp && (
-                    <span className="text-xs text-slate-400">
-                      Type your own meaning or translation
-                    </span>
-                  )}
-                </div>
+                <label className="block text-[11px] font-semibold text-slate-600">
+                  {lookupMissing ? "Meaning (not found — type yours)" : "Meaning"}
+                </label>
                 <textarea
                   required
                   rows={2}
+                  autoFocus
                   value={draftMeaning}
                   onChange={(e) => setDraftMeaning(e.target.value)}
                   placeholder="Definition or translation…"
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-600"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900 outline-none focus:border-blue-600"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
-                  Personal note / translation (optional)
+                <label className="block text-[11px] font-semibold text-slate-600">
+                  Note (optional)
                 </label>
                 <input
                   type="text"
                   value={draftNote}
                   onChange={(e) => setDraftNote(e.target.value)}
-                  placeholder="e.g. synonym, translation, memory cue"
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-800 outline-none focus:border-blue-600"
+                  placeholder="Translation or memory cue"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-800 outline-none focus:border-blue-600"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2">
+              <div className="flex items-center justify-end gap-1.5 pt-0.5">
                 <button
                   type="button"
                   onClick={() => setActiveRequest(null)}
-                  className="cursor-pointer rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                  className="cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-100"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-blue-700"
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
                 >
-                  <BookmarkPlus className="h-4 w-4" />
-                  <span>Save Card</span>
+                  <BookmarkPlus className="h-3.5 w-3.5" />
+                  <span>{existingCardId ? "Update" : "Save"}</span>
                 </button>
               </div>
             </form>
-          </div>
+          )}
         </div>
       )}
 
@@ -436,7 +493,7 @@ export function VocabProvider({ children }: { children: ReactNode }) {
       {savedToast && (
         <div
           role="status"
-          className="fixed right-4 bottom-20 z-50 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg"
+          className="fixed right-4 bottom-20 z-50 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white shadow-lg"
         >
           <CheckCircle2 className="h-4 w-4" />
           <span>{savedToast}</span>

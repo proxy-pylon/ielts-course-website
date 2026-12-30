@@ -72,10 +72,6 @@ export function SentenceCompletionQuestion({
               )
             )}
           </p>
-
-          <p className="mt-3 text-[11px] text-slate-400">
-            Click any word to save it to your Word Bank.
-          </p>
         </div>
       </div>
 

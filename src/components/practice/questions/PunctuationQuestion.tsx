@@ -79,7 +79,7 @@ export function PunctuationQuestion({
           </span>
         </p>
         <p className="mt-3 text-xs text-slate-500">
-          Select an option below to preview punctuation, or click any word to save it to your Word Bank.
+          Select an option below to preview how the punctuation affects the sentence rhythm.
         </p>
       </div>
 

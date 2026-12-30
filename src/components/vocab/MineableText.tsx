@@ -24,8 +24,17 @@ export function MineableText({
   baseOffset = 0,
   sourceTitle,
 }: MineableTextProps) {
-  const { openMineModal, savedWordsLower } = useVocab();
-  const tokens = useMemo(() => tokenizeText(text), [text]);
+  const { miningEnabled, openMinePopover, savedWordsLower } = useVocab();
+  const tokens = useMemo(
+    () => (miningEnabled ? tokenizeText(text) : []),
+    [miningEnabled, text]
+  );
+
+  // Calm normal text by default when Mine Words mode is OFF
+  if (!miningEnabled) {
+    return <>{text}</>;
+  }
+
   const sentenceSource = fullText ?? text;
 
   return (
@@ -37,44 +46,44 @@ export function MineableText({
         const cleaned = cleanWord(token.text);
         const isSaved = savedWordsLower.has(cleaned.toLowerCase());
 
+        const trigger = (el: HTMLElement) => {
+          const rect = el.getBoundingClientRect();
+          const sentence = extractSentenceAtOffset(
+            sentenceSource,
+            baseOffset + token.startIndex
+          );
+          openMinePopover({
+            word: cleaned,
+            sentence: sentence || sentenceSource,
+            sourceTitle,
+            anchorRect: {
+              top: rect.top,
+              bottom: rect.bottom,
+              left: rect.left,
+              width: rect.width,
+            },
+          });
+        };
+
         return (
           <span
             key={idx}
             role="button"
             tabIndex={0}
-            title={
-              isSaved
-                ? `"${cleaned}" is in your Word Bank (click to view/edit)`
-                : `Click to add "${cleaned}" to your Word Bank`
-            }
-            onClick={() => {
-              const sentence = extractSentenceAtOffset(
-                sentenceSource,
-                baseOffset + token.startIndex
-              );
-              openMineModal({
-                word: cleaned,
-                sentence: sentence || sentenceSource,
-                sourceTitle,
-              });
+            onClick={(e) => {
+              e.stopPropagation();
+              trigger(e.currentTarget);
             }}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
-                const sentence = extractSentenceAtOffset(
-                  sentenceSource,
-                  baseOffset + token.startIndex
-                );
-                openMineModal({
-                  word: cleaned,
-                  sentence: sentence || sentenceSource,
-                  sourceTitle,
-                });
+                trigger(e.currentTarget);
               }
             }}
             className={cn(
-              "cursor-pointer rounded-xs transition-colors hover:bg-amber-200/70 hover:text-slate-950 focus:bg-amber-200/80 focus:outline-none",
-              isSaved && "underline decoration-amber-500 decoration-dashed underline-offset-4"
+              "cursor-pointer rounded-xs transition-colors hover:bg-amber-100/80 hover:underline hover:decoration-amber-400 focus:bg-amber-100 focus:outline-none",
+              isSaved &&
+                "underline decoration-amber-500 decoration-dashed underline-offset-4"
             )}
           >
             {token.text}

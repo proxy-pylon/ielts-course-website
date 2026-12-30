@@ -70,10 +70,6 @@ export function MatchingHeadingsQuestion({
             )}
           </p>
 
-          <p className="mt-3 text-[11px] text-slate-400">
-            Click any word to save it to your Word Bank.
-          </p>
-
           {isChecked && question.evidenceQuote && (
             <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-xs leading-relaxed text-emerald-900">
               <span className="font-semibold">Main idea highlighted:</span>{" "}

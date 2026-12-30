@@ -103,9 +103,6 @@ export function ClozeQuestion({
             </span>
           )}
         </p>
-        <p className="mt-2.5 text-[11px] text-slate-400">
-          Click any word in the sentence to save it to your Word Bank.
-        </p>
       </div>
 
       {/* Option chips */}
