@@ -11,7 +11,6 @@ import {
   List,
   Pencil,
   Plus,
-  RotateCw,
   Search,
   Shuffle,
   Trash2,
@@ -162,31 +161,23 @@ export function WordBankClient() {
             Word Bank
           </h1>
           <p className="mt-1 text-xs text-slate-500">
-            {cards.length} {cards.length === 1 ? "saved card" : "saved cards"} ·
-            Click any word in a Reading, Writing, Grammar, or Vocabulary
-            sentence to mine it.
+            {cards.length} {cards.length === 1 ? "saved card" : "saved cards"}
           </p>
         </div>
-
-        <button
-          type="button"
-          onClick={openNewForm}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 sm:text-sm"
-        >
-          <Plus className="h-4 w-4" />
-          <span>Add Word</span>
-        </button>
       </header>
 
-      {/* Tabs */}
-      {cards.length > 0 && (
-        <div className="mt-5 flex items-center gap-2 border-b border-slate-200">
+      {/* Tabs + Add Word */}
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200">
+        <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => setTab("flashcards")}
+            onClick={() => {
+              setTab("flashcards");
+              setShowAddForm(false);
+            }}
             className={cn(
               "inline-flex cursor-pointer items-center gap-1.5 border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors",
-              tab === "flashcards"
+              tab === "flashcards" && !showAddForm
                 ? "border-blue-600 text-blue-700"
                 : "border-transparent text-slate-500 hover:text-slate-900"
             )}
@@ -197,10 +188,13 @@ export function WordBankClient() {
 
           <button
             type="button"
-            onClick={() => setTab("list")}
+            onClick={() => {
+              setTab("list");
+              setShowAddForm(false);
+            }}
             className={cn(
               "inline-flex cursor-pointer items-center gap-1.5 border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors",
-              tab === "list"
+              tab === "list" && !showAddForm
                 ? "border-blue-600 text-blue-700"
                 : "border-transparent text-slate-500 hover:text-slate-900"
             )}
@@ -208,8 +202,22 @@ export function WordBankClient() {
             <List className="h-4 w-4" />
             <span>My Words</span>
           </button>
+
+          <button
+            type="button"
+            onClick={openNewForm}
+            className={cn(
+              "inline-flex cursor-pointer items-center gap-1.5 border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors",
+              showAddForm && !editingCard
+                ? "border-blue-600 text-blue-700"
+                : "border-transparent text-slate-500 hover:text-slate-900"
+            )}
+          >
+            <Plus className="h-4 w-4" />
+            <span>Add Word</span>
+          </button>
         </div>
-      )}
+      </div>
 
       {/* Empty State */}
       {cards.length === 0 && !showAddForm && (
@@ -245,7 +253,7 @@ export function WordBankClient() {
       )}
 
       {/* FLASHCARDS TAB */}
-      {tab === "flashcards" && currentCard && (
+      {tab === "flashcards" && !showAddForm && currentCard && (
         <section className="mt-6">
           <div className="mb-3 flex items-center justify-between text-xs font-semibold text-slate-500">
             <span>
@@ -367,15 +375,6 @@ export function WordBankClient() {
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Prev</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setFlipped((f) => !f)}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-blue-700"
-            >
-              <RotateCw className="h-4 w-4" />
-              <span>{flipped ? "Hide Answer" : "Show Answer"}</span>
             </button>
 
             <button
@@ -503,7 +502,7 @@ export function WordBankClient() {
       )}
 
       {/* LIST TAB */}
-      {tab === "list" && cards.length > 0 && (
+      {tab === "list" && !showAddForm && cards.length > 0 && (
         <section className="mt-6 space-y-4">
           <div className="relative">
             <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400" />
