@@ -26,6 +26,7 @@ import {
   cleanWord,
   lookupEnglishDefinition,
 } from "@/lib/vocab/mining";
+import { applyVocabRating, type VocabRating } from "@/lib/vocab/scheduler";
 import type { VocabCard } from "@/lib/schemas/vocab";
 
 export interface AnchorRect {
@@ -52,11 +53,14 @@ interface VocabContextValue {
   openMinePopover: (req: MineRequest) => void;
   closeMinePopover: () => void;
   addOrUpdateCard: (
-    input: Omit<VocabCard, "id" | "createdAt"> & {
+    input: Omit<VocabCard, "id" | "createdAt" | "strength" | "reviewCount"> & {
       id?: string;
       createdAt?: string;
+      strength?: number;
+      reviewCount?: number;
     }
   ) => VocabCard;
+  rateCard: (id: string, rating: VocabRating) => VocabCard | null;
   deleteCard: (id: string) => void;
 }
 
@@ -141,11 +145,16 @@ export function VocabProvider({ children }: { children: ReactNode }) {
 
   const addOrUpdateCard = useCallback(
     (
-      input: Omit<VocabCard, "id" | "createdAt"> & {
+      input: Omit<VocabCard, "id" | "createdAt" | "strength" | "reviewCount"> & {
         id?: string;
         createdAt?: string;
+        strength?: number;
+        reviewCount?: number;
       }
     ): VocabCard => {
+      const existing = input.id
+        ? cardsRef.current.find((c) => c.id === input.id)
+        : undefined;
       const card: VocabCard = {
         id: input.id ?? makeCardId(),
         word: cleanWord(input.word) || input.word.trim(),
@@ -154,7 +163,10 @@ export function VocabProvider({ children }: { children: ReactNode }) {
         partOfSpeech: input.partOfSpeech?.trim() || undefined,
         note: input.note?.trim() || undefined,
         sourceTitle: input.sourceTitle?.trim() || undefined,
-        createdAt: input.createdAt ?? new Date().toISOString(),
+        createdAt: input.createdAt ?? existing?.createdAt ?? new Date().toISOString(),
+        strength: input.strength ?? existing?.strength ?? 0,
+        reviewCount: input.reviewCount ?? existing?.reviewCount ?? 0,
+        lastReviewedAt: input.lastReviewedAt ?? existing?.lastReviewedAt,
       };
 
       const existingIdx = cardsRef.current.findIndex((c) => c.id === card.id);
@@ -176,6 +188,34 @@ export function VocabProvider({ children }: { children: ReactNode }) {
       }
 
       return card;
+    },
+    [supabase]
+  );
+
+  const rateCard = useCallback(
+    (id: string, rating: VocabRating): VocabCard | null => {
+      const existing = cardsRef.current.find((c) => c.id === id);
+      if (!existing) return null;
+
+      const updated = applyVocabRating(existing, rating);
+      const nextCards = cardsRef.current.map((c) =>
+        c.id === id ? updated : c
+      );
+      cardsRef.current = nextCards;
+      setCards(nextCards);
+
+      const currentUser = userRef.current;
+      if (currentUser && supabase) {
+        void upsertRemoteVocabCard(supabase, currentUser.id, updated).catch(
+          () => {
+            saveLocalVocabCards(nextCards);
+          }
+        );
+      } else {
+        saveLocalVocabCards(nextCards);
+      }
+
+      return updated;
     },
     [supabase]
   );
@@ -364,6 +404,7 @@ export function VocabProvider({ children }: { children: ReactNode }) {
         openMinePopover,
         closeMinePopover,
         addOrUpdateCard,
+        rateCard,
         deleteCard,
       }}
     >

@@ -1,34 +1,38 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft,
-  ArrowRight,
   Bookmark,
   BookOpen,
   Pencil,
   Plus,
   Search,
-  Shuffle,
   Trash2,
   X,
 } from "lucide-react";
 import { useVocab } from "@/components/providers/VocabProvider";
 import { highlightWordInSentence } from "@/lib/vocab/mining";
+import {
+  getStrengthLabel,
+  pickNextVocabCard,
+  sortWeakestFirst,
+  type VocabRating,
+} from "@/lib/vocab/scheduler";
 import { cn } from "@/lib/utils";
 import type { VocabCard } from "@/lib/schemas/vocab";
 
 export function WordBankClient() {
-  const { cards, isLoaded, addOrUpdateCard, deleteCard } = useVocab();
+  const { cards, isLoaded, addOrUpdateCard, rateCard, deleteCard } = useVocab();
   const [tab, setTab] = useState<"flashcards" | "list">("flashcards");
 
-  // Flashcard deck state
-  const [deckIds, setDeckIds] = useState<string[]>([]);
-  const [currentIdx, setCurrentIdx] = useState(0);
+  // Endless adaptive flashcard state (no daily limit)
+  const [activeCardId, setActiveCardId] = useState<string | null>(null);
+  const [recentIds, setRecentIds] = useState<string[]>([]);
+  const [sessionReviewed, setSessionReviewed] = useState(0);
   const [flipped, setFlipped] = useState(false);
 
-  // List tab state
+  // List & Add/Edit state
   const [search, setSearch] = useState("");
   const [showAddForm, setShowAddForm] = useState(false);
   const [editingCard, setEditingCard] = useState<VocabCard | null>(null);
@@ -38,58 +42,68 @@ export function WordBankClient() {
   const [meaningInput, setMeaningInput] = useState("");
   const [noteInput, setNoteInput] = useState("");
 
-  // Keep deck IDs synced when cards are added/deleted
+  // Ensure activeCardId always points to an existing card, starting with the weakest
   useEffect(() => {
-    const validIdSet = new Set(cards.map((c) => c.id));
-    setDeckIds((prev) => {
-      const kept = prev.filter((id) => validIdSet.has(id));
-      const keptSet = new Set(kept);
-      const added = cards
-        .map((c) => c.id)
-        .filter((id) => !keptSet.has(id));
-      return [...added, ...kept];
-    });
-  }, [cards]);
-
-  const cardById = useMemo(
-    () => new Map(cards.map((c) => [c.id, c])),
-    [cards]
-  );
-
-  const deckCards = useMemo(
-    () =>
-      deckIds
-        .map((id) => cardById.get(id))
-        .filter((c): c is VocabCard => Boolean(c)),
-    [deckIds, cardById]
-  );
-
-  const safeIdx =
-    deckCards.length === 0 ? 0 : Math.min(currentIdx, deckCards.length - 1);
-  const currentCard = deckCards[safeIdx] ?? null;
-
-  const handleShuffle = () => {
-    const copy = [...deckIds];
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
+    if (cards.length === 0) {
+      setActiveCardId(null);
+      return;
     }
-    setDeckIds(copy);
-    setCurrentIdx(0);
-    setFlipped(false);
-  };
+    if (!activeCardId || !cards.some((c) => c.id === activeCardId)) {
+      const first = pickNextVocabCard(cards, []);
+      if (first) {
+        setActiveCardId(first.id);
+        setRecentIds([first.id]);
+        setFlipped(false);
+      }
+    }
+  }, [cards, activeCardId]);
 
-  const handlePrev = () => {
-    if (deckCards.length === 0) return;
-    setFlipped(false);
-    setCurrentIdx((i) => (i - 1 + deckCards.length) % deckCards.length);
-  };
+  const currentCard = useMemo(
+    () => (activeCardId ? cards.find((c) => c.id === activeCardId) ?? null : null),
+    [cards, activeCardId]
+  );
 
-  const handleNext = () => {
-    if (deckCards.length === 0) return;
-    setFlipped(false);
-    setCurrentIdx((i) => (i + 1) % deckCards.length);
-  };
+  const handleRate = useCallback(
+    (rating: VocabRating) => {
+      if (!currentCard) return;
+      const updated = rateCard(currentCard.id, rating);
+      const nextCards = updated
+        ? cards.map((c) => (c.id === updated.id ? updated : c))
+        : cards;
+      const nextRecent = [...recentIds.slice(-15), currentCard.id];
+      const next = pickNextVocabCard(nextCards, nextRecent);
+
+      setSessionReviewed((n) => n + 1);
+      setFlipped(false);
+      if (next) {
+        setActiveCardId(next.id);
+        setRecentIds([...nextRecent.slice(-15), next.id]);
+      }
+    },
+    [currentCard, rateCard, cards, recentIds]
+  );
+
+  // Subtle keyboard support when reviewing flashcards (1=Bad, 2=Okay, 3=Good)
+  useEffect(() => {
+    if (tab !== "flashcards" || showAddForm || !currentCard) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (!flipped) return;
+      if (e.key === "1") {
+        e.preventDefault();
+        handleRate("bad");
+      } else if (e.key === "2") {
+        e.preventDefault();
+        handleRate("okay");
+      } else if (e.key === "3") {
+        e.preventDefault();
+        handleRate("good");
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [tab, showAddForm, currentCard, flipped, handleRate]);
 
   const openEditor = (card: VocabCard) => {
     setEditingCard(card);
@@ -133,9 +147,10 @@ export function WordBankClient() {
   };
 
   const filteredList = useMemo(() => {
-    if (!search.trim()) return cards;
+    const ordered = sortWeakestFirst(cards);
+    if (!search.trim()) return ordered;
     const q = search.toLowerCase();
-    return cards.filter((c) =>
+    return ordered.filter((c) =>
       `${c.word} ${c.meaning} ${c.sentence} ${c.note ?? ""}`
         .toLowerCase()
         .includes(q)
@@ -144,7 +159,7 @@ export function WordBankClient() {
 
   if (!isLoaded) {
     return (
-      <div className="mx-auto max-w-4xl px-4 py-14 text-center text-sm text-slate-500">
+      <div className="mx-auto max-w-4xl px-4 py-14 text-center text-sm text-neutral-500 dark:text-neutral-400">
         Loading your Word Bank…
       </div>
     );
@@ -214,7 +229,7 @@ export function WordBankClient() {
           <h2 className="mt-4 text-base font-semibold text-neutral-950 dark:text-white">
             Your Word Bank is empty
           </h2>
-          <p className="mx-auto mt-1.5 max-w-md text-sm text-neutral-500 dark:text-neutral-400">
+          <p className="mx-auto mt-1.5 max-w-md font-sans text-sm text-neutral-500 dark:text-neutral-400">
             Turn on <strong>Mine words</strong> while practicing and click any
             unknown word to save a flashcard here.
           </p>
@@ -238,22 +253,16 @@ export function WordBankClient() {
         </div>
       )}
 
-      {/* FLASHCARDS TAB */}
+      {/* FLASHCARDS TAB (Endless, weakest-first) */}
       {tab === "flashcards" && !showAddForm && currentCard && (
         <section className="mt-6">
           <div className="mb-3 flex items-center justify-between font-sans text-xs font-medium text-neutral-500 dark:text-neutral-400">
-            <span>
-              Card {safeIdx + 1} of {deckCards.length}
+            <span className="tabular-nums">
+              {sessionReviewed > 0
+                ? `Reviewed: ${sessionReviewed} · Weakest first`
+                : "Weakest first"}
             </span>
             <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handleShuffle}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-700 hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-white"
-              >
-                <Shuffle className="h-3.5 w-3.5" />
-                <span>Shuffle</span>
-              </button>
               <button
                 type="button"
                 onClick={() => openEditor(currentCard)}
@@ -267,7 +276,9 @@ export function WordBankClient() {
                 type="button"
                 onClick={() => {
                   if (
-                    window.confirm(`Delete "${currentCard.word}" from Word Bank?`)
+                    window.confirm(
+                      `Delete "${currentCard.word}" from Word Bank?`
+                    )
                   ) {
                     setFlipped(false);
                     deleteCard(currentCard.id);
@@ -352,25 +363,33 @@ export function WordBankClient() {
             </div>
           </div>
 
-          {/* Deck Controls */}
-          <div className="mt-5 flex items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={handlePrev}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-700 hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-white"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              <span>Prev</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleNext}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-700 hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-white"
-            >
-              <span>Next</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
+          {/* Rating Controls: Bad / Okay / Good */}
+          <div className="mt-5 flex min-h-11 items-center justify-center">
+            {flipped && (
+              <div className="grid w-full max-w-md grid-cols-3 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => handleRate("bad")}
+                  className="cursor-pointer rounded-lg border border-neutral-200 bg-white py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:border-rose-400 hover:bg-rose-50/70 hover:text-rose-800 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-200 dark:hover:border-rose-700 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
+                >
+                  Bad
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleRate("okay")}
+                  className="cursor-pointer rounded-lg border border-neutral-200 bg-white py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:border-neutral-500 hover:bg-neutral-100 hover:text-neutral-950 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-200 dark:hover:border-neutral-500 dark:hover:bg-neutral-800 dark:hover:text-white"
+                >
+                  Okay
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleRate("good")}
+                  className="cursor-pointer rounded-lg border border-neutral-200 bg-white py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:border-emerald-500 hover:bg-emerald-50/70 hover:text-emerald-800 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-200 dark:hover:border-emerald-700 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300"
+                >
+                  Good
+                </button>
+              </div>
+            )}
           </div>
         </section>
       )}
@@ -487,7 +506,7 @@ export function WordBankClient() {
         </form>
       )}
 
-      {/* LIST TAB */}
+      {/* LIST TAB (sorted weakest first) */}
       {tab === "list" && !showAddForm && cards.length > 0 && (
         <section className="mt-6 space-y-4 font-sans">
           <div className="relative">
@@ -502,71 +521,77 @@ export function WordBankClient() {
           </div>
 
           <div className="divide-y divide-neutral-100 overflow-hidden rounded-xl border border-neutral-200 bg-white dark:divide-neutral-800/80 dark:border-neutral-800 dark:bg-[#141414]">
-            {filteredList.map((card) => (
-              <div
-                key={card.id}
-                className="flex items-start justify-between gap-4 px-5 py-4"
-              >
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-baseline gap-2">
-                    <span className="text-base font-semibold text-neutral-950 dark:text-white">
-                      {card.word}
-                    </span>
-                    {card.partOfSpeech && (
-                      <span className="text-xs text-neutral-400 italic dark:text-neutral-500">
-                        {card.partOfSpeech}
+            {filteredList.map((card) => {
+              const strengthLabel = getStrengthLabel(card);
+              return (
+                <div
+                  key={card.id}
+                  className="flex items-start justify-between gap-4 px-5 py-4"
+                >
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-baseline gap-2">
+                      <span className="text-base font-semibold text-neutral-950 dark:text-white">
+                        {card.word}
                       </span>
+                      {card.partOfSpeech && (
+                        <span className="text-xs text-neutral-400 italic dark:text-neutral-500">
+                          {card.partOfSpeech}
+                        </span>
+                      )}
+                      <span className="text-[11px] font-medium text-neutral-400 dark:text-neutral-500">
+                        · {strengthLabel}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-sm text-neutral-700 dark:text-neutral-300">
+                      {card.meaning}
+                    </p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
+                      {highlightWordInSentence(card.sentence, card.word).map(
+                        (seg, i) =>
+                          seg.highlighted ? (
+                            <strong
+                              key={i}
+                              className="font-semibold text-neutral-900 dark:text-neutral-100"
+                            >
+                              {seg.text}
+                            </strong>
+                          ) : (
+                            <span key={i}>{seg.text}</span>
+                          )
+                      )}
+                    </p>
+                    {card.note && (
+                      <p className="mt-1.5 text-xs text-neutral-500 italic dark:text-neutral-400">
+                        Note: {card.note}
+                      </p>
                     )}
                   </div>
-                  <p className="mt-1 text-sm text-neutral-700 dark:text-neutral-300">
-                    {card.meaning}
-                  </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
-                    {highlightWordInSentence(card.sentence, card.word).map(
-                      (seg, i) =>
-                        seg.highlighted ? (
-                          <strong
-                            key={i}
-                            className="font-semibold text-neutral-900 dark:text-neutral-100"
-                          >
-                            {seg.text}
-                          </strong>
-                        ) : (
-                          <span key={i}>{seg.text}</span>
-                        )
-                    )}
-                  </p>
-                  {card.note && (
-                    <p className="mt-1.5 text-xs text-neutral-500 italic dark:text-neutral-400">
-                      Note: {card.note}
-                    </p>
-                  )}
-                </div>
 
-                <div className="flex shrink-0 items-center gap-1">
-                  <button
-                    type="button"
-                    onClick={() => openEditor(card)}
-                    className="cursor-pointer rounded-lg p-2 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-800 dark:hover:bg-neutral-800 dark:hover:text-neutral-200"
-                    title="Edit"
-                  >
-                    <Pencil className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (window.confirm(`Delete "${card.word}"?`)) {
-                        deleteCard(card.id);
-                      }
-                    }}
-                    className="cursor-pointer rounded-lg p-2 text-neutral-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40 dark:hover:text-rose-400"
-                    title="Delete"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
+                  <div className="flex shrink-0 items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => openEditor(card)}
+                      className="cursor-pointer rounded-lg p-2 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-800 dark:hover:bg-neutral-800 dark:hover:text-neutral-200"
+                      title="Edit"
+                    >
+                      <Pencil className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (window.confirm(`Delete "${card.word}"?`)) {
+                          deleteCard(card.id);
+                        }
+                      }}
+                      className="cursor-pointer rounded-lg p-2 text-neutral-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40 dark:hover:text-rose-400"
+                      title="Delete"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       )}

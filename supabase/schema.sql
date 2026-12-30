@@ -143,9 +143,20 @@ create table if not exists public.vocab_cards (
   part_of_speech text,
   note text,
   source_title text,
+  strength integer not null default 0,
+  review_count integer not null default 0,
+  last_reviewed_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+-- Safe migration if vocab_cards already exists
+alter table public.vocab_cards
+  add column if not exists strength integer not null default 0;
+alter table public.vocab_cards
+  add column if not exists review_count integer not null default 0;
+alter table public.vocab_cards
+  add column if not exists last_reviewed_at timestamptz;
 
 create index if not exists vocab_cards_user_created_idx
   on public.vocab_cards (user_id, created_at desc);

@@ -28,6 +28,10 @@ import {
   highlightWordInSentence,
   tokenizeText,
 } from "@/lib/vocab/mining";
+import {
+  applyVocabRating,
+  pickNextVocabCard,
+} from "@/lib/vocab/scheduler";
 import { getAllLessons } from "@/lib/content-loader";
 import type { QuestionAttempt, UserProgressState } from "@/types";
 
@@ -368,5 +372,45 @@ describe("endless selector & progress stats", () => {
       { text: "precarious", highlighted: true },
       { text: " today.", highlighted: false },
     ]);
+  });
+
+  it("orders Word Bank flashcards weakest-first with Bad/Okay/Good ratings and no daily limit", () => {
+    const baseCard = (id: string, strength: number, lastReviewedAt?: string) => ({
+      id,
+      word: id,
+      sentence: `Example sentence with ${id}.`,
+      meaning: `Meaning of ${id}`,
+      createdAt: "2026-12-30T10:00:00Z",
+      strength,
+      reviewCount: strength,
+      lastReviewedAt,
+    });
+
+    const strong = baseCard("strong", 5, "2026-12-30T10:00:00Z");
+    const okay = baseCard("okay", 2, "2026-12-30T10:00:00Z");
+    const weak = baseCard("weak", 0);
+
+    // First card in a session is always the weakest
+    expect(pickNextVocabCard([strong, okay, weak], [])?.id).toBe("weak");
+
+    // Ratings adjust strength cleanly
+    const afterBad = applyVocabRating(strong, "bad", "2026-12-30T12:00:00Z");
+    expect(afterBad.strength).toBe(0);
+    expect(afterBad.reviewCount).toBe(6);
+
+    const afterOkay = applyVocabRating(weak, "okay", "2026-12-30T12:00:00Z");
+    expect(afterOkay.strength).toBe(1);
+
+    const afterGood = applyVocabRating(weak, "good", "2026-12-30T12:00:00Z");
+    expect(afterGood.strength).toBe(3);
+
+    // Never repeats immediately when multiple cards exist, and keeps serving endlessly
+    const next = pickNextVocabCard(
+      [afterBad, okay, afterGood],
+      [afterBad.id],
+      () => 0.1
+    );
+    expect(next).not.toBeNull();
+    expect(next?.id).not.toBe(afterBad.id);
   });
 });
