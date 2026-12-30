@@ -1,4 +1,3 @@
-import { BookOpen } from "lucide-react";
 import { getEvidenceSegments } from "@/lib/engine/grade";
 import { MineableText } from "@/components/vocab/MineableText";
 import { cn } from "@/lib/utils";
@@ -25,19 +24,7 @@ export function PassagePane({ question, showEvidence }: PassagePaneProps) {
 
   return (
     <div className="flex h-full flex-col rounded-xl border border-neutral-200 bg-white p-6 sm:p-7">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-100 pb-3">
-        <div className="flex items-center gap-2 text-xs font-medium tracking-wide text-neutral-400 uppercase">
-          <BookOpen className="h-3.5 w-3.5" />
-          <span>Reading Passage</span>
-        </div>
-        <span className="text-[11px] font-medium tracking-wide text-neutral-400">
-          {question.mode === "tfng"
-            ? "TRUE / FALSE / NOT GIVEN"
-            : "YES / NO / NOT GIVEN"}
-        </span>
-      </div>
-
-      <h3 className="mt-5 text-lg font-semibold text-neutral-950 sm:text-xl">
+      <h3 className="text-lg font-semibold text-neutral-950 sm:text-xl">
         {question.passageTitle}
       </h3>
 

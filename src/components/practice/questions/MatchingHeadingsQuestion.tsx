@@ -1,4 +1,4 @@
-import { BookOpen, CheckCircle2, XCircle } from "lucide-react";
+import { CheckCircle2, XCircle } from "lucide-react";
 import { getEvidenceSegments } from "@/lib/engine/grade";
 import { MineableText } from "@/components/vocab/MineableText";
 import { cn } from "@/lib/utils";
@@ -33,17 +33,16 @@ export function MatchingHeadingsQuestion({
       {/* Left: Paragraph */}
       <div className="lg:col-span-7">
         <div className="flex h-full flex-col rounded-xl border border-neutral-200 bg-white p-6 sm:p-7">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-100 pb-3">
-            <div className="flex items-center gap-2 text-xs font-medium tracking-wide text-neutral-400 uppercase">
-              <BookOpen className="h-3.5 w-3.5" />
-              <span>{question.passageTitle}</span>
-            </div>
-            <span className="text-[11px] font-medium text-neutral-400">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="text-lg font-semibold text-neutral-950 sm:text-xl">
+              {question.passageTitle}
+            </h3>
+            <span className="text-xs font-medium text-neutral-400">
               {question.paragraphLabel}
             </span>
           </div>
 
-          <p className="mt-5 text-[15.5px] leading-[1.8] text-neutral-800 sm:text-[16px]">
+          <p className="mt-3.5 text-[15.5px] leading-[1.8] text-neutral-800 sm:text-[16px]">
             {segmentsWithOffsets.map((seg, idx) =>
               seg.highlighted ? (
                 <mark
