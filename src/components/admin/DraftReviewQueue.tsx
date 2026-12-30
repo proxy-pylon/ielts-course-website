@@ -1,14 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  CheckCircle2,
-  Lightbulb,
-  Pencil,
-  SkipForward,
-  Sparkles,
-  Trash2,
-} from "lucide-react";
+import { CheckCircle2, SkipForward } from "lucide-react";
 import { TfngQuestion } from "@/components/practice/questions/TfngQuestion";
 import { McqQuestion } from "@/components/practice/questions/McqQuestion";
 import { ClozeQuestion } from "@/components/practice/questions/ClozeQuestion";
@@ -43,25 +36,23 @@ export function DraftReviewQueue({
 
   if (drafts.length === 0) {
     return (
-      <div className="mt-5 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
-          <CheckCircle2 className="h-6 w-6" />
+      <div className="mt-6 rounded-xl border border-dashed border-neutral-300 bg-white p-10 text-center dark:border-neutral-800 dark:bg-[#141414]">
+        <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
+          <CheckCircle2 className="h-5 w-5" />
         </div>
-        <h2 className="mt-4 text-base font-bold text-slate-900">
+        <h2 className="mt-4 font-serif text-lg font-semibold text-neutral-950 dark:text-white">
           Review queue is clear
         </h2>
-        <p className="mx-auto mt-1.5 max-w-md text-sm text-slate-500">
+        <p className="mx-auto mt-1.5 max-w-md font-sans text-sm text-neutral-500 dark:text-neutral-400">
           Import AI-generated JSON batches as <strong>Draft</strong> in Bulk
-          JSON Import to inspect them here one by one before publishing to
-          students.
+          JSON to inspect them here one by one before publishing.
         </p>
         <button
           type="button"
           onClick={onGoToBulkImport}
-          className="mt-5 inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-blue-700"
+          className="mt-5 cursor-pointer rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
         >
-          <Sparkles className="h-4 w-4" />
-          <span>Import Draft Batch</span>
+          Import Draft Batch
         </button>
       </div>
     );
@@ -85,38 +76,40 @@ export function DraftReviewQueue({
       : q.answerId;
 
   return (
-    <section className="mt-5 space-y-4">
+    <section className="mt-6 space-y-5">
       {/* Queue Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 px-5 py-3.5">
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="rounded-full bg-amber-200/80 px-2.5 py-0.5 font-bold text-amber-900">
-            Draft {safeIdx + 1} of {drafts.length}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 pb-3.5 font-sans dark:border-neutral-800">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+          <span className="font-semibold text-neutral-950 tabular-nums dark:text-white">
+            Draft {safeIdx + 1} / {drafts.length}
           </span>
-          <span className="font-mono font-semibold text-slate-700">{q.id}</span>
-          <span className="text-slate-400">·</span>
-          <span className="font-semibold text-slate-800">
+          <span>·</span>
+          <span className="font-mono text-neutral-700 dark:text-neutral-300">
+            {q.id}
+          </span>
+          <span>·</span>
+          <span>
             {current.unitSlug} / {current.lessonSlug}
           </span>
-          <span className="text-slate-400">·</span>
-          <span className="text-slate-600">{q.skillTag}</span>
-          <span className="rounded-full bg-white px-2 py-0.5 font-medium text-slate-600 ring-1 ring-slate-200">
-            {q.difficulty}
-          </span>
+          <span>·</span>
+          <span>{q.skillTag}</span>
+          <span>·</span>
+          <span>{q.difficulty}</span>
         </div>
 
         <button
           type="button"
           disabled={drafts.length <= 1}
           onClick={() => setIndex((i) => (i + 1) % drafts.length)}
-          className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-50 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-neutral-500 transition-colors hover:text-neutral-950 disabled:cursor-not-allowed disabled:opacity-40 dark:text-neutral-400 dark:hover:text-white"
         >
           <span>Skip</span>
           <SkipForward className="h-3.5 w-3.5" />
         </button>
       </div>
 
-      {/* Live Student-View Preview (with answer & evidence revealed) */}
-      <div>
+      {/* Live Student-View Preview */}
+      <div className="font-sans">
         {q.type === "tfng" && (
           <TfngQuestion
             question={q}
@@ -183,29 +176,28 @@ export function DraftReviewQueue({
         )}
       </div>
 
-      {/* Quality Check Card: Answer, Hints, Explanation */}
-      <div className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:grid-cols-2">
+      {/* Answer, Hints, Explanation */}
+      <div className="grid gap-5 rounded-xl border border-neutral-200 bg-white p-5 font-sans sm:grid-cols-2 dark:border-neutral-800 dark:bg-[#141414]">
         <div>
-          <p className="text-xs font-bold tracking-wide text-emerald-700 uppercase">
-            Correct Answer &amp; Explanation
+          <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase dark:text-neutral-500">
+            Answer &amp; Explanation
           </p>
-          <p className="mt-1.5 text-sm font-bold text-slate-900">
+          <p className="mt-1.5 text-sm font-semibold text-neutral-950 dark:text-white">
             {getCorrectAnswerDisplay(q)}
           </p>
-          <p className="mt-1 text-sm leading-relaxed text-slate-700">
+          <p className="mt-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
             {q.explanation}
           </p>
         </div>
 
         <div>
-          <p className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-amber-700 uppercase">
-            <Lightbulb className="h-3.5 w-3.5" />
-            <span>Hints ({q.hints.length})</span>
+          <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase dark:text-neutral-500">
+            Hints ({q.hints.length})
           </p>
-          <ul className="mt-1.5 space-y-1 text-sm text-slate-700">
+          <ul className="mt-1.5 space-y-1 text-sm text-neutral-600 dark:text-neutral-300">
             {q.hints.map((h, i) => (
               <li key={i}>
-                <span className="font-semibold text-slate-500">{i + 1}.</span>{" "}
+                <span className="font-medium text-neutral-400">{i + 1}.</span>{" "}
                 {h}
               </li>
             ))}
@@ -213,37 +205,34 @@ export function DraftReviewQueue({
         </div>
       </div>
 
-      {/* Editorial Decision Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+      {/* Editorial Decision Row */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <button
           type="button"
           disabled={busy}
           onClick={() => void onReject(current)}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-semibold text-rose-700 hover:bg-rose-100 disabled:opacity-60"
+          className="cursor-pointer rounded-lg px-3 py-2 text-xs font-medium text-neutral-500 transition-colors hover:text-rose-600 disabled:opacity-50 dark:text-neutral-400 dark:hover:text-rose-400"
         >
-          <Trash2 className="h-4 w-4" />
-          <span>Reject &amp; Delete</span>
+          Reject &amp; Delete
         </button>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             disabled={busy}
             onClick={() => onEdit(current)}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-60"
+            className="cursor-pointer rounded-lg border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-800 transition-colors hover:border-neutral-400 hover:text-neutral-950 disabled:opacity-50 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-200 dark:hover:border-neutral-600 dark:hover:text-white"
           >
-            <Pencil className="h-4 w-4" />
-            <span>Edit</span>
+            Edit
           </button>
 
           <button
             type="button"
             disabled={busy}
             onClick={() => void onApprove(current)}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-emerald-700 disabled:opacity-60"
+            className="cursor-pointer rounded-lg bg-neutral-900 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-neutral-800 disabled:opacity-50 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
           >
-            <CheckCircle2 className="h-4 w-4" />
-            <span>Approve &amp; Publish</span>
+            Approve &amp; Publish
           </button>
         </div>
       </div>

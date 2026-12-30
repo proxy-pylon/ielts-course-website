@@ -1,14 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import {
-  AlertTriangle,
-  Bookmark,
-  Flame,
-  Pencil,
-  RefreshCw,
-  Users,
-} from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { cn } from "@/lib/utils";
 
@@ -99,40 +92,36 @@ export function StudentsAnalyticsTab({
   );
 
   return (
-    <section className="mt-5 space-y-6">
+    <section className="mt-6 space-y-6 font-sans">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="grid flex-1 grid-cols-3 gap-3">
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-            <p className="text-xs font-medium text-slate-500">
-              Registered Users
-            </p>
-            <p className="mt-1 flex items-center gap-1.5 text-2xl font-bold text-slate-900">
-              <Users className="h-5 w-5 text-blue-600" />
-              <span>{students.length}</span>
-            </p>
-          </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-            <p className="text-xs font-medium text-slate-500">Total Solved</p>
-            <p className="mt-1 text-2xl font-bold text-slate-900">
+        <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-neutral-500 tabular-nums dark:text-neutral-400">
+          <span>
+            <strong className="font-semibold text-neutral-950 dark:text-white">
+              {students.length}
+            </strong>{" "}
+            users
+          </span>
+          <span className="text-neutral-300 dark:text-neutral-700">·</span>
+          <span>
+            <strong className="font-semibold text-neutral-950 dark:text-white">
               {totalSolvedAll}
-            </p>
-          </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-            <p className="text-xs font-medium text-slate-500">
-              Mined Vocab Cards
-            </p>
-            <p className="mt-1 flex items-center gap-1.5 text-2xl font-bold text-slate-900">
-              <Bookmark className="h-5 w-5 text-amber-500" />
-              <span>{totalVocabAll}</span>
-            </p>
-          </div>
-        </div>
+            </strong>{" "}
+            solved
+          </span>
+          <span className="text-neutral-300 dark:text-neutral-700">·</span>
+          <span>
+            <strong className="font-semibold text-neutral-950 dark:text-white">
+              {totalVocabAll}
+            </strong>{" "}
+            saved words
+          </span>
+        </p>
 
         <button
           type="button"
           disabled={loading}
           onClick={() => void loadAnalytics()}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium text-neutral-600 transition-colors hover:border-neutral-400 hover:text-neutral-950 disabled:opacity-50 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-white"
         >
           <RefreshCw className={cn("h-3.5 w-3.5", loading && "animate-spin")} />
           <span>Refresh</span>
@@ -140,78 +129,68 @@ export function StudentsAnalyticsTab({
       </div>
 
       {error && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-medium text-amber-900">
+        <div className="rounded-lg border border-neutral-300 bg-neutral-100 px-4 py-3 text-xs text-neutral-800 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200">
           {error}
         </div>
       )}
 
       {/* Students Table */}
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
-        <div className="border-b border-slate-100 px-5 py-3.5">
-          <h2 className="text-sm font-bold text-slate-900">
+      <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-[#141414]">
+        <div className="border-b border-neutral-100 px-5 py-3.5 dark:border-neutral-800/80">
+          <h2 className="font-serif text-base font-semibold text-neutral-950 dark:text-white">
             Student Progress
           </h2>
         </div>
 
         {students.length === 0 && !loading ? (
-          <p className="p-6 text-center text-sm text-slate-500">
+          <p className="p-6 text-center text-sm text-neutral-500 dark:text-neutral-400">
             No registered students yet.
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-100 bg-slate-50/70 text-xs font-semibold text-slate-500">
+              <thead className="border-b border-neutral-100 text-xs font-medium text-neutral-400 dark:border-neutral-800/80 dark:text-neutral-500">
                 <tr>
-                  <th className="px-5 py-3">Email</th>
-                  <th className="px-3 py-3">Sign-in</th>
-                  <th className="px-3 py-3 text-right">Solved</th>
-                  <th className="px-3 py-3 text-right">Accuracy</th>
-                  <th className="px-3 py-3 text-right">Streak</th>
-                  <th className="px-3 py-3 text-right">Words</th>
-                  <th className="px-5 py-3 text-right">Last Active</th>
+                  <th className="px-5 py-3 font-medium">Email</th>
+                  <th className="px-3 py-3 font-medium">Sign-in</th>
+                  <th className="px-3 py-3 text-right font-medium">Solved</th>
+                  <th className="px-3 py-3 text-right font-medium">Accuracy</th>
+                  <th className="px-3 py-3 text-right font-medium">Streak</th>
+                  <th className="px-3 py-3 text-right font-medium">Words</th>
+                  <th className="px-5 py-3 text-right font-medium">Last Active</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/80">
                 {students.map((s) => (
-                  <tr key={s.user_id} className="hover:bg-slate-50/60">
-                    <td className="px-5 py-3 font-medium text-slate-900">
+                  <tr
+                    key={s.user_id}
+                    className="transition-colors hover:bg-neutral-50/80 dark:hover:bg-neutral-900/60"
+                  >
+                    <td className="px-5 py-3 font-medium text-neutral-900 dark:text-neutral-100">
                       {s.email}
                     </td>
-                    <td className="px-3 py-3">
-                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 capitalize">
-                        {s.provider}
-                      </span>
+                    <td className="px-3 py-3 text-xs text-neutral-500 capitalize dark:text-neutral-400">
+                      {s.provider}
                     </td>
-                    <td className="px-3 py-3 text-right font-semibold tabular-nums text-slate-800">
+                    <td className="px-3 py-3 text-right font-medium text-neutral-800 tabular-nums dark:text-neutral-200">
                       {s.total_solved}
                     </td>
-                    <td className="px-3 py-3 text-right font-semibold tabular-nums">
+                    <td className="px-3 py-3 text-right font-medium text-neutral-800 tabular-nums dark:text-neutral-200">
                       {s.accuracy_pct !== null ? (
-                        <span
-                          className={cn(
-                            Number(s.accuracy_pct) >= 80
-                              ? "text-emerald-700"
-                              : Number(s.accuracy_pct) >= 50
-                              ? "text-amber-700"
-                              : "text-rose-700"
-                          )}
-                        >
-                          {s.accuracy_pct}%
-                        </span>
+                        <span>{s.accuracy_pct}%</span>
                       ) : (
-                        <span className="text-slate-400">—</span>
+                        <span className="text-neutral-400 dark:text-neutral-600">
+                          —
+                        </span>
                       )}
                     </td>
-                    <td className="px-3 py-3 text-right tabular-nums text-slate-700">
-                      <span className="inline-flex items-center gap-0.5">
-                        <Flame className="h-3.5 w-3.5 text-amber-500" />
-                        {s.streak_days}d
-                      </span>
+                    <td className="px-3 py-3 text-right text-neutral-600 tabular-nums dark:text-neutral-400">
+                      {s.streak_days}d
                     </td>
-                    <td className="px-3 py-3 text-right tabular-nums text-slate-700">
+                    <td className="px-3 py-3 text-right text-neutral-600 tabular-nums dark:text-neutral-400">
                       {s.vocab_cards_count}
                     </td>
-                    <td className="px-5 py-3 text-right text-xs text-slate-500">
+                    <td className="px-5 py-3 text-right text-xs text-neutral-500 dark:text-neutral-400">
                       {formatDate(s.last_practiced)}
                     </td>
                   </tr>
@@ -222,57 +201,52 @@ export function StudentsAnalyticsTab({
         )}
       </div>
 
-      {/* Hardest / Most-Missed Questions (quality signal!) */}
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
-        <div className="flex items-center gap-2 border-b border-slate-100 px-5 py-3.5">
-          <AlertTriangle className="h-4 w-4 text-amber-500" />
-          <h2 className="text-sm font-bold text-slate-900">
-            Hardest Questions (Lowest Accuracy · 2+ Attempts)
+      {/* Hardest Questions */}
+      <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-[#141414]">
+        <div className="border-b border-neutral-100 px-5 py-3.5 dark:border-neutral-800/80">
+          <h2 className="font-serif text-base font-semibold text-neutral-950 dark:text-white">
+            Lowest Accuracy Questions
           </h2>
+          <p className="mt-0.5 text-xs text-neutral-400 dark:text-neutral-500">
+            Questions with 2+ student attempts
+          </p>
         </div>
 
         {hardest.length === 0 ? (
-          <p className="p-6 text-center text-sm text-slate-500">
-            Questions with 2 or more student attempts will appear here so you
-            can spot confusing prompts or weak distractors.
+          <p className="p-6 text-center text-sm text-neutral-500 dark:text-neutral-400">
+            Questions with 2 or more student attempts will appear here.
           </p>
         ) : (
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-neutral-100 dark:divide-neutral-800/80">
             {hardest.map((row) => (
               <div
                 key={row.question_id}
-                className="flex items-center justify-between gap-3 px-5 py-3"
+                className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 transition-colors hover:bg-neutral-50/80 dark:hover:bg-neutral-900/60"
               >
-                <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="font-mono font-semibold text-slate-800">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+                  <span className="font-mono font-semibold text-neutral-900 dark:text-neutral-100">
                     {row.question_id}
                   </span>
-                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-slate-600">
+                  <span>·</span>
+                  <span>
                     {row.unit_slug} / {row.lesson_slug}
                   </span>
-                  <span className="text-slate-400">
+                  <span>·</span>
+                  <span className="tabular-nums">
                     {row.attempts_count} attempts
                   </span>
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <span
-                    className={cn(
-                      "text-xs font-bold tabular-nums",
-                      Number(row.accuracy_pct) < 50
-                        ? "text-rose-700"
-                        : "text-amber-700"
-                    )}
-                  >
-                    {row.accuracy_pct}% accuracy
+                <div className="flex items-center gap-4">
+                  <span className="text-xs font-semibold text-neutral-800 tabular-nums dark:text-neutral-200">
+                    {row.accuracy_pct}%
                   </span>
                   <button
                     type="button"
                     onClick={() => onEditQuestionById(row.question_id)}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    className="cursor-pointer text-xs font-medium text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
                   >
-                    <Pencil className="h-3 w-3" />
-                    <span>Inspect / Edit</span>
+                    Edit
                   </button>
                 </div>
               </div>

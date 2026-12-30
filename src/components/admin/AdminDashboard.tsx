@@ -4,17 +4,12 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 import Link from "next/link";
 import {
   CheckCircle2,
-  ClipboardCheck,
-  Database,
   FileUp,
   Pencil,
-  Plus,
   RefreshCw,
   Search,
   ShieldAlert,
   Trash2,
-  Upload,
-  Users,
 } from "lucide-react";
 import { useProgress } from "@/hooks/use-progress";
 import { isAdminEmail } from "@/lib/auth/admin";
@@ -603,7 +598,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
 
   if (authLoading) {
     return (
-      <div className="mx-auto max-w-4xl px-4 py-14 text-center text-sm text-slate-500">
+      <div className="mx-auto max-w-4xl px-4 py-14 text-center text-sm text-neutral-500 dark:text-neutral-400">
         Checking admin access…
       </div>
     );
@@ -612,26 +607,26 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
   if (!user || !isAdmin) {
     return (
       <div className="mx-auto max-w-md px-4 py-14">
-        <div className="rounded-2xl border border-slate-200 bg-white p-7 text-center shadow-xs">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
-            <ShieldAlert className="h-6 w-6" />
+        <div className="rounded-xl border border-neutral-200 bg-white p-7 text-center dark:border-neutral-800 dark:bg-[#141414]">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
+            <ShieldAlert className="h-5 w-5" />
           </div>
-          <h1 className="mt-4 text-lg font-bold text-slate-900">
+          <h1 className="mt-4 font-serif text-lg font-semibold text-neutral-950 dark:text-white">
             Admin access required
           </h1>
-          <p className="mt-1.5 text-sm text-slate-500">
+          <p className="mt-1.5 font-sans text-sm text-neutral-500 dark:text-neutral-400">
             Sign in with the administrator account to manage the question bank.
           </p>
-          <div className="mt-5 flex justify-center gap-3">
+          <div className="mt-5 flex justify-center gap-2.5">
             <Link
               href="/login"
-              className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+              className="rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
             >
               Sign in
             </Link>
             <Link
               href="/"
-              className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-700 hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-300 dark:hover:border-neutral-600"
             >
               Home
             </Link>
@@ -642,24 +637,43 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      {/* Header */}
-      <header className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between sm:p-6">
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      {/* Editorial Header */}
+      <header className="flex flex-col gap-4 border-b border-neutral-200 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-neutral-800">
         <div>
-          <h1 className="text-xl font-bold text-slate-900">Admin Dashboard</h1>
-          <p className="mt-1 text-xs text-slate-500">
-            Published: <strong>{publishedCount}</strong> · Drafts in review:{" "}
-            <strong>{draftItems.length}</strong> · Built-in fallback:{" "}
-            <strong>{builtInItems.length}</strong>
+          <h1 className="font-serif text-3xl font-semibold tracking-tight text-neutral-950 dark:text-white">
+            Admin
+          </h1>
+          <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-neutral-500 tabular-nums sm:text-sm dark:text-neutral-400">
+            <span>
+              <strong className="font-semibold text-neutral-900 dark:text-neutral-100">
+                {publishedCount}
+              </strong>{" "}
+              published
+            </span>
+            <span className="text-neutral-300 dark:text-neutral-700">·</span>
+            <span>
+              <strong className="font-semibold text-neutral-900 dark:text-neutral-100">
+                {draftItems.length}
+              </strong>{" "}
+              drafts
+            </span>
+            <span className="text-neutral-300 dark:text-neutral-700">·</span>
+            <span>
+              <strong className="font-semibold text-neutral-900 dark:text-neutral-100">
+                {builtInItems.length}
+              </strong>{" "}
+              built-in
+            </span>
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             disabled={busy || loadingDb}
             onClick={() => void fetchDbQuestions()}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 py-2 text-xs font-medium text-neutral-700 transition-colors hover:border-neutral-400 hover:text-neutral-950 disabled:opacity-50 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-white"
           >
             <RefreshCw
               className={cn("h-3.5 w-3.5", loadingDb && "animate-spin")}
@@ -671,61 +685,37 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
             type="button"
             disabled={busy}
             onClick={() => void handleSeedBuiltIn()}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 disabled:opacity-60"
+            className="cursor-pointer rounded-lg bg-neutral-900 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-neutral-800 disabled:opacity-50 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
           >
-            <Database className="h-3.5 w-3.5" />
-            <span>Sync {builtInItems.length} Built-in Questions</span>
+            Sync {builtInItems.length} Built-in
           </button>
         </div>
       </header>
 
       {/* Alerts */}
       {statusMessage && (
-        <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
-          <CheckCircle2 className="h-4 w-4 shrink-0" />
+        <div className="mt-4 flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-4 py-3 font-sans text-sm text-neutral-800 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-200">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
           <span>{statusMessage}</span>
         </div>
       )}
       {errorMessage && (
-        <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800">
+        <div className="mt-4 rounded-lg border border-rose-200 bg-rose-50/70 px-4 py-3 font-sans text-sm text-rose-800 dark:border-rose-800/70 dark:bg-rose-950/40 dark:text-rose-200">
           {errorMessage}
         </div>
       )}
 
-      {/* Tabs */}
-      <div className="mt-6 flex items-center gap-1 overflow-x-auto border-b border-slate-200">
+      {/* Clean Typographic Tabs */}
+      <div className="mt-6 flex flex-wrap items-center gap-1 border-b border-neutral-200 dark:border-neutral-800">
         {(
           [
-            {
-              id: "review",
-              label: "Review Queue",
-              badge: draftItems.length,
-              badgeTone: "amber",
-              icon: ClipboardCheck,
-            },
-            {
-              id: "manage",
-              label: `Manage (${dbItems.length})`,
-              icon: Database,
-            },
-            {
-              id: "students",
-              label: "Students",
-              icon: Users,
-            },
-            {
-              id: "add",
-              label: "Add Question",
-              icon: Plus,
-            },
-            {
-              id: "bulk",
-              label: "Bulk JSON Import",
-              icon: Upload,
-            },
+            { id: "review", label: "Review Queue", badge: draftItems.length },
+            { id: "manage", label: "Manage", badge: dbItems.length },
+            { id: "students", label: "Students" },
+            { id: "add", label: "Add Question" },
+            { id: "bulk", label: "Bulk JSON" },
           ] as const
         ).map((t) => {
-          const Icon = t.icon;
           const badgeCount = "badge" in t ? t.badge : 0;
           return (
             <button
@@ -737,16 +727,15 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
                 setStatusMessage(null);
               }}
               className={cn(
-                "inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors",
+                "inline-flex cursor-pointer items-center gap-1.5 border-b-2 px-3.5 py-2.5 text-sm font-medium transition-colors",
                 tab === t.id
-                  ? "border-blue-600 text-blue-700"
-                  : "border-transparent text-slate-500 hover:text-slate-900"
+                  ? "border-neutral-900 text-neutral-950 dark:border-neutral-100 dark:text-white"
+                  : "border-transparent text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
               )}
             >
-              <Icon className="h-4 w-4" />
               <span>{t.label}</span>
               {badgeCount > 0 && (
-                <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-800">
+                <span className="font-sans text-xs text-neutral-400 tabular-nums dark:text-neutral-500">
                   {badgeCount}
                 </span>
               )}
@@ -769,16 +758,16 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
 
       {/* TAB 2: MANAGE QUESTIONS */}
       {tab === "manage" && (
-        <section className="mt-5 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
+        <section className="mt-6 space-y-4 font-sans">
+          <div className="flex flex-wrap items-center gap-2.5">
             <div className="relative min-w-52 flex-1">
-              <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400" />
+              <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-neutral-400" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by ID, skill tag, or prompt…"
-                className="w-full rounded-xl border border-slate-200 bg-white py-2 pr-3 pl-9 text-sm outline-none focus:border-blue-600"
+                className="w-full rounded-lg border border-neutral-200 bg-white py-2 pr-3 pl-9 text-sm text-neutral-950 outline-none focus:border-neutral-900 dark:border-neutral-800 dark:bg-[#141414] dark:text-white dark:focus:border-neutral-400"
               />
             </div>
 
@@ -787,7 +776,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
               onChange={(e) =>
                 setFilterStatus(e.target.value as "all" | QuestionStatus)
               }
-              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-blue-600"
+              className="rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-700 outline-none focus:border-neutral-900 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-200 dark:focus:border-neutral-400"
             >
               <option value="all">All Statuses</option>
               <option value="published">Published</option>
@@ -799,7 +788,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
               onChange={(e) =>
                 setFilterUnit(e.target.value as "all" | UnitSlug)
               }
-              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-blue-600"
+              className="rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-700 outline-none focus:border-neutral-900 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-200 dark:focus:border-neutral-400"
             >
               <option value="all">All Categories</option>
               {units.map((u) => (
@@ -811,55 +800,53 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
           </div>
 
           {dbItems.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
-              <p className="text-sm font-medium text-slate-700">
+            <div className="rounded-xl border border-dashed border-neutral-300 bg-white p-8 text-center dark:border-neutral-800 dark:bg-[#141414]">
+              <p className="text-sm font-medium text-neutral-700 dark:text-neutral-200">
                 No questions in Supabase yet.
               </p>
-              <p className="mt-1 text-xs text-slate-500">
-                Click <strong>Sync {builtInItems.length} Built-in Questions</strong> above to populate your live table in one click.
+              <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                Click <strong>Sync {builtInItems.length} Built-in</strong> above
+                to populate your live table in one click.
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+            <div className="divide-y divide-neutral-100 overflow-hidden rounded-xl border border-neutral-200 bg-white dark:divide-neutral-800/80 dark:border-neutral-800 dark:bg-[#141414]">
               {filteredDbItems.map((item) => (
                 <div
                   key={item.question.id}
-                  className="flex items-start justify-between gap-4 px-5 py-3.5"
+                  className="flex items-start justify-between gap-4 px-5 py-3.5 transition-colors hover:bg-neutral-50/80 dark:hover:bg-neutral-900/60"
                 >
                   <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="font-mono font-semibold text-slate-500">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-neutral-400 dark:text-neutral-500">
+                      <span className="font-mono font-medium text-neutral-700 dark:text-neutral-300">
                         {item.question.id}
                       </span>
-                      <span
-                        className={cn(
-                          "rounded-full px-2 py-0.5 font-semibold",
-                          item.status === "published"
-                            ? "bg-emerald-50 text-emerald-700"
-                            : "bg-amber-100 text-amber-800"
-                        )}
-                      >
-                        {item.status}
+                      {item.status === "draft" && (
+                        <>
+                          <span>·</span>
+                          <span className="font-semibold text-neutral-900 dark:text-neutral-100">
+                            Draft
+                          </span>
+                        </>
+                      )}
+                      <span>·</span>
+                      <span>
+                        {item.unitSlug} / {item.lessonSlug}
                       </span>
-                      <span className="rounded-full bg-slate-100 px-2 py-0.5 font-semibold text-slate-700">
-                        {item.unitSlug}
-                      </span>
-                      <span className="text-slate-400">{item.lessonSlug}</span>
-                      <span className="rounded-full bg-blue-50 px-2 py-0.5 font-semibold text-blue-700 uppercase">
-                        {item.question.type}
-                      </span>
+                      <span>·</span>
+                      <span>{item.question.type}</span>
                     </div>
-                    <p className="mt-1 text-sm text-slate-800">
+                    <p className="mt-1 text-sm text-neutral-800 dark:text-neutral-200">
                       {item.question.prompt}
                     </p>
                   </div>
 
-                  <div className="flex shrink-0 items-center gap-1">
+                  <div className="flex shrink-0 items-center gap-1.5">
                     <button
                       type="button"
                       disabled={busy}
                       onClick={() => void handleToggleStatus(item)}
-                      className="cursor-pointer rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                      className="cursor-pointer rounded-md px-2 py-1 text-xs font-medium text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
                       title={
                         item.status === "published"
                           ? "Move back to draft"
@@ -872,19 +859,19 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
                       type="button"
                       disabled={busy}
                       onClick={() => setEditingItem(item)}
-                      className="cursor-pointer rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-800"
+                      className="cursor-pointer rounded-lg p-1.5 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-900 dark:hover:bg-neutral-800 dark:hover:text-white"
                       title="Edit question"
                     >
-                      <Pencil className="h-4 w-4" />
+                      <Pencil className="h-3.5 w-3.5" />
                     </button>
                     <button
                       type="button"
                       disabled={busy}
                       onClick={() => void handleDeleteQuestion(item.question.id)}
-                      className="cursor-pointer rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                      className="cursor-pointer rounded-lg p-1.5 text-neutral-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40 dark:hover:text-rose-400"
                       title="Delete question"
                     >
-                      <Trash2 className="h-4 w-4" />
+                      <Trash2 className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 </div>
@@ -904,7 +891,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
               setEditingItem(found);
             } else {
               setErrorMessage(
-                `Question "${questionId}" is not in Supabase yet—click "Sync Built-in Questions" first to edit it.`
+                `Question "${questionId}" is not in Supabase yet—click "Sync Built-in" first to edit it.`
               );
             }
           }}
@@ -915,7 +902,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
       {tab === "add" && (
         <form
           onSubmit={handleCreateSingle}
-          className="mt-5 space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+          className="mt-6 space-y-4 rounded-xl border border-neutral-200 bg-white p-6 font-sans dark:border-neutral-800 dark:bg-[#141414] [&_input]:rounded-lg [&_input]:border-neutral-300 [&_input]:bg-white [&_input]:text-neutral-950 dark:[&_input]:border-neutral-700 dark:[&_input]:bg-[#0e0e0e] dark:[&_input]:text-white [&_label]:text-neutral-600 dark:[&_label]:text-neutral-400 [&_select]:rounded-lg [&_select]:border-neutral-300 [&_select]:bg-white [&_select]:text-neutral-950 dark:[&_select]:border-neutral-700 dark:[&_select]:bg-[#0e0e0e] dark:[&_select]:text-white [&_textarea]:rounded-lg [&_textarea]:border-neutral-300 [&_textarea]:bg-white [&_textarea]:text-neutral-950 dark:[&_textarea]:border-neutral-700 dark:[&_textarea]:bg-[#0e0e0e] dark:[&_textarea]:text-white"
         >
           <div className="grid gap-4 sm:grid-cols-5">
             <div>
@@ -1041,7 +1028,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
           </div>
 
           {formType === "listening-gapfill" && (
-            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <div className="space-y-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 dark:border-neutral-800 dark:bg-neutral-900/50">
               <div className="grid gap-3 sm:grid-cols-2">
                 <input
                   type="text"
@@ -1119,7 +1106,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
           )}
 
           {formType === "tfng" && (
-            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <div className="space-y-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 dark:border-neutral-800 dark:bg-neutral-900/50">
               <div className="grid gap-3 sm:grid-cols-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700">
@@ -1193,7 +1180,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
           )}
 
           {formType === "reading-mcq" && (
-            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <div className="space-y-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 dark:border-neutral-800 dark:bg-neutral-900/50">
               <input
                 type="text"
                 required
@@ -1265,7 +1252,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
           )}
 
           {formType === "mcq" && (
-            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <div className="space-y-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 dark:border-neutral-800 dark:bg-neutral-900/50">
               <textarea
                 rows={2}
                 placeholder="Context Sentence (optional)"
@@ -1320,7 +1307,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
           )}
 
           {formType === "cloze" && (
-            <div className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:grid-cols-2">
+            <div className="grid gap-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 dark:border-neutral-800 dark:bg-neutral-900/50 sm:grid-cols-2">
               <input
                 type="text"
                 placeholder="Text before blank (optional)"
@@ -1356,7 +1343,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
           )}
 
           {formType === "punctuation" && (
-            <div className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:grid-cols-3">
+            <div className="grid gap-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 dark:border-neutral-800 dark:bg-neutral-900/50 sm:grid-cols-3">
               <input
                 type="text"
                 required
@@ -1387,7 +1374,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
           )}
 
           {formType === "sentence-completion" && (
-            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <div className="space-y-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 dark:border-neutral-800 dark:bg-neutral-900/50">
               <div className="grid gap-3 sm:grid-cols-2">
                 <input
                   type="text"
@@ -1451,7 +1438,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
           )}
 
           {formType === "matching-headings" && (
-            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <div className="space-y-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 dark:border-neutral-800 dark:bg-neutral-900/50">
               <div className="grid gap-3 sm:grid-cols-2">
                 <input
                   type="text"
@@ -1570,27 +1557,26 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
           <button
             type="submit"
             disabled={busy}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-blue-700 disabled:opacity-60"
+            className="cursor-pointer rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800 disabled:opacity-50 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
           >
-            <Plus className="h-4 w-4" />
-            <span>Save Question</span>
+            Save Question
           </button>
         </form>
       )}
 
       {/* TAB 5: BULK JSON IMPORT (AI BATCH STAGING) */}
       {tab === "bulk" && (
-        <section className="mt-5 space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <section className="mt-6 space-y-4 rounded-xl border border-neutral-200 bg-white p-6 font-sans dark:border-neutral-800 dark:bg-[#141414]">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-medium text-neutral-600 dark:text-neutral-400">
                   Default Category
                 </label>
                 <select
                   value={bulkUnit}
                   onChange={(e) => setBulkUnit(e.target.value as UnitSlug)}
-                  className="mt-1 rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1 rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-950 dark:border-neutral-700 dark:bg-[#0e0e0e] dark:text-white"
                 >
                   {units.map((u) => (
                     <option key={u.slug} value={u.slug}>
@@ -1601,13 +1587,13 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-medium text-neutral-600 dark:text-neutral-400">
                   Default Sub-skill
                 </label>
                 <select
                   value={bulkLesson}
                   onChange={(e) => setBulkLesson(e.target.value)}
-                  className="mt-1 rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1 rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-950 dark:border-neutral-700 dark:bg-[#0e0e0e] dark:text-white"
                 >
                   {bulkUnitLessons.map((l) => (
                     <option key={l.slug} value={l.slug}>
@@ -1618,18 +1604,18 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
-                  Import Destination
+                <label className="block text-xs font-medium text-neutral-600 dark:text-neutral-400">
+                  Destination
                 </label>
                 <select
                   value={bulkStatus}
                   onChange={(e) =>
                     setBulkStatus(e.target.value as QuestionStatus)
                   }
-                  className="mt-1 rounded-xl border border-amber-300 bg-amber-50/70 px-3 py-2 text-sm font-semibold text-amber-900"
+                  className="mt-1 rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm font-medium text-neutral-950 dark:border-neutral-700 dark:bg-[#0e0e0e] dark:text-white"
                 >
-                  <option value="draft">Draft → Review Queue (Recommended for AI)</option>
-                  <option value="published">Publish Live Immediately</option>
+                  <option value="draft">Draft → Review Queue</option>
+                  <option value="published">Publish Immediately</option>
                 </select>
               </div>
             </div>
@@ -1638,12 +1624,12 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
               <button
                 type="button"
                 onClick={() => setBulkJson(EXAMPLE_BULK_JSON)}
-                className="cursor-pointer rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                className="cursor-pointer rounded-lg border border-neutral-200 bg-white px-3 py-2 text-xs font-medium text-neutral-700 hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-white"
               >
                 Load Example
               </button>
 
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 py-2 text-xs font-medium text-neutral-700 hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-white">
                 <FileUp className="h-3.5 w-3.5" />
                 <span>Upload .json</span>
                 <input
@@ -1665,27 +1651,27 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
             value={bulkJson}
             onChange={(e) => setBulkJson(e.target.value)}
             placeholder="Paste an AI-generated JSON array of questions here..."
-            className="w-full rounded-xl border border-slate-300 p-3 font-mono text-xs leading-relaxed text-slate-800 outline-none focus:border-blue-600"
+            className="w-full rounded-lg border border-neutral-300 bg-white p-3 font-mono text-xs leading-relaxed text-neutral-900 outline-none focus:border-neutral-900 dark:border-neutral-700 dark:bg-[#0e0e0e] dark:text-neutral-100 dark:focus:border-neutral-400"
           />
 
           {bulkValidation && (
             <div className="space-y-2 text-xs">
-              <p className="font-semibold text-slate-700">
-                Validation preview:{" "}
-                <span className="text-emerald-700">
+              <p className="font-medium text-neutral-600 dark:text-neutral-400">
+                Validation:{" "}
+                <span className="font-semibold text-neutral-950 dark:text-white">
                   {bulkValidation.valid.length} valid
                 </span>
                 {bulkValidation.errors.length > 0 && (
                   <>
                     {" · "}
-                    <span className="text-rose-700">
+                    <span className="font-semibold text-rose-600 dark:text-rose-400">
                       {bulkValidation.errors.length} invalid
                     </span>
                   </>
                 )}
               </p>
               {bulkValidation.errors.length > 0 && (
-                <ul className="max-h-36 space-y-1 overflow-y-auto rounded-xl border border-rose-200 bg-rose-50 p-3 text-rose-800">
+                <ul className="max-h-36 space-y-1 overflow-y-auto rounded-lg border border-rose-200 bg-rose-50/70 p-3 text-rose-800 dark:border-rose-800/70 dark:bg-rose-950/40 dark:text-rose-200">
                   {bulkValidation.errors.map((err, i) => (
                     <li key={i}>
                       <strong>Item #{err.index + 1}:</strong> {err.message}
@@ -1702,14 +1688,11 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
               busy || !bulkValidation || bulkValidation.valid.length === 0
             }
             onClick={() => void handleBulkImport()}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="cursor-pointer rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
           >
-            <Upload className="h-4 w-4" />
-            <span>
-              {bulkStatus === "draft"
-                ? `Send ${bulkValidation?.valid.length ?? 0} to Review Queue`
-                : `Import & Publish ${bulkValidation?.valid.length ?? 0}`}
-            </span>
+            {bulkStatus === "draft"
+              ? `Send ${bulkValidation?.valid.length ?? 0} to Review Queue`
+              : `Import & Publish ${bulkValidation?.valid.length ?? 0}`}
           </button>
         </section>
       )}

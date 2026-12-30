@@ -316,39 +316,39 @@ export function QuestionEditorModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[2px]"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
-        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white font-sans shadow-2xl dark:border-neutral-800 dark:bg-[#141414]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+        <div className="flex items-center justify-between border-b border-neutral-100 px-5 py-4 dark:border-neutral-800/80">
           <div>
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="font-serif text-lg font-semibold text-neutral-950 dark:text-white">
               Edit Question{" "}
-              <span className="font-mono text-sm font-normal text-slate-500">
-                ({item.question.id})
+              <span className="font-mono text-xs font-normal text-neutral-400">
+                {item.question.id}
               </span>
             </h2>
-            <p className="text-xs text-slate-500 uppercase">
+            <p className="text-[11px] font-medium text-neutral-400 uppercase dark:text-neutral-500">
               {item.question.type}
             </p>
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="inline-flex rounded-lg bg-slate-100 p-0.5 text-xs font-semibold">
+            <div className="inline-flex rounded-lg bg-neutral-100 p-0.5 text-xs font-medium dark:bg-neutral-900">
               <button
                 type="button"
                 onClick={() => setEditorMode("form")}
                 className={cn(
                   "inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1",
                   editorMode === "form"
-                    ? "bg-white text-slate-900 shadow-2xs"
-                    : "text-slate-500"
+                    ? "bg-white text-neutral-950 shadow-2xs dark:bg-neutral-800 dark:text-white"
+                    : "text-neutral-500 dark:text-neutral-400"
                 )}
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -364,8 +364,8 @@ export function QuestionEditorModal({
                 className={cn(
                   "inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1",
                   editorMode === "json"
-                    ? "bg-white text-slate-900 shadow-2xs"
-                    : "text-slate-500"
+                    ? "bg-white text-neutral-950 shadow-2xs dark:bg-neutral-800 dark:text-white"
+                    : "text-neutral-500 dark:text-neutral-400"
                 )}
               >
                 <Code2 className="h-3.5 w-3.5" />
@@ -376,7 +376,7 @@ export function QuestionEditorModal({
             <button
               type="button"
               onClick={onClose}
-              className="cursor-pointer rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              className="cursor-pointer rounded-lg p-1.5 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-800 dark:hover:bg-neutral-800 dark:hover:text-neutral-200"
               aria-label="Close"
             >
               <X className="h-4 w-4" />
@@ -387,7 +387,7 @@ export function QuestionEditorModal({
         {/* Body */}
         <form
           onSubmit={(e) => void handleSave(e)}
-          className="flex-1 space-y-4 overflow-y-auto p-5"
+          className="flex-1 space-y-4 overflow-y-auto p-5 [&_input]:border-neutral-300 [&_input]:bg-white [&_input]:text-neutral-950 dark:[&_input]:border-neutral-700 dark:[&_input]:bg-[#0e0e0e] dark:[&_input]:text-white [&_label]:text-neutral-600 dark:[&_label]:text-neutral-400 [&_select]:border-neutral-300 [&_select]:bg-white [&_select]:text-neutral-950 dark:[&_select]:border-neutral-700 dark:[&_select]:bg-[#0e0e0e] dark:[&_select]:text-white [&_textarea]:border-neutral-300 [&_textarea]:bg-white [&_textarea]:text-neutral-950 dark:[&_textarea]:border-neutral-700 dark:[&_textarea]:bg-[#0e0e0e] dark:[&_textarea]:text-white"
         >
           {/* Placement & Status */}
           <div className="grid gap-3 sm:grid-cols-4">
@@ -500,7 +500,7 @@ export function QuestionEditorModal({
                 item.question.type === "sentence-completion" ||
                 item.question.type === "matching-headings" ||
                 item.question.type === "reading-mcq") && (
-                <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                <div className="space-y-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 dark:border-neutral-800 dark:bg-neutral-900/50">
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
                       <label className="block text-xs font-semibold text-slate-700">
@@ -696,7 +696,7 @@ export function QuestionEditorModal({
               )}
 
               {item.question.type === "listening-gapfill" && (
-                <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                <div className="space-y-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 dark:border-neutral-800 dark:bg-neutral-900/50">
                   <div className="grid gap-3 sm:grid-cols-2">
                     <input
                       type="text"
@@ -774,7 +774,7 @@ export function QuestionEditorModal({
               )}
 
               {item.question.type === "mcq" && (
-                <div className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                <div className="space-y-2.5 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 dark:border-neutral-800 dark:bg-neutral-900/50">
                   <textarea
                     rows={2}
                     placeholder="Context sentence (optional)"
@@ -819,7 +819,7 @@ export function QuestionEditorModal({
               )}
 
               {item.question.type === "cloze" && (
-                <div className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:grid-cols-2">
+                <div className="grid gap-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 dark:border-neutral-800 dark:bg-neutral-900/50 sm:grid-cols-2">
                   <input
                     type="text"
                     placeholder="Before blank"
@@ -854,7 +854,7 @@ export function QuestionEditorModal({
               )}
 
               {item.question.type === "punctuation" && (
-                <div className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:grid-cols-3">
+                <div className="grid gap-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 dark:border-neutral-800 dark:bg-neutral-900/50 sm:grid-cols-3">
                   <input
                     type="text"
                     required
@@ -918,11 +918,11 @@ export function QuestionEditorModal({
             </p>
           )}
 
-          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 pt-3">
+          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-neutral-100 pt-3 dark:border-neutral-800/80">
             <button
               type="button"
               onClick={onClose}
-              className="cursor-pointer rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              className="cursor-pointer rounded-lg border border-neutral-200 px-4 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-50 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-900"
             >
               Cancel
             </button>
@@ -932,7 +932,7 @@ export function QuestionEditorModal({
                 type="button"
                 disabled={busy}
                 onClick={(e) => void handleSave(e, "published")}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-emerald-700 disabled:opacity-60"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-neutral-900 bg-white px-4 py-2 text-sm font-medium text-neutral-950 hover:bg-neutral-100 disabled:opacity-50 dark:border-neutral-200 dark:bg-[#141414] dark:text-white dark:hover:bg-neutral-800"
               >
                 <Check className="h-4 w-4" />
                 <span>Save &amp; Publish</span>
@@ -942,7 +942,7 @@ export function QuestionEditorModal({
             <button
               type="submit"
               disabled={busy}
-              className="cursor-pointer rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-blue-700 disabled:opacity-60"
+              className="cursor-pointer rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800 disabled:opacity-50 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
             >
               Save Changes
             </button>
