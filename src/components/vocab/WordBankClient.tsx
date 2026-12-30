@@ -153,21 +153,9 @@ export function WordBankClient() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-      {/* Header */}
-      <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-            Word Bank
-          </h1>
-          <p className="mt-1 text-xs text-slate-500">
-            {cards.length} {cards.length === 1 ? "saved card" : "saved cards"}
-          </p>
-        </div>
-      </header>
-
+    <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
       {/* Tabs + Add Word */}
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200">
         <div className="flex items-center gap-2">
           <button
             type="button"
