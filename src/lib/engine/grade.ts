@@ -1,5 +1,13 @@
 import type { Question } from "@/types";
 
+export function normalizeTextAnswer(input: string): string {
+  return input
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .replace(/[.,;:!?]+$/, "");
+}
+
 export function checkAnswer(question: Question, userAnswer: string): boolean {
   switch (question.type) {
     case "tfng":
@@ -10,6 +18,15 @@ export function checkAnswer(question: Question, userAnswer: string): boolean {
       return userAnswer.trim() === question.answer.trim();
     case "punctuation":
       return userAnswer === question.answer;
+    case "sentence-completion": {
+      const normalized = normalizeTextAnswer(userAnswer);
+      if (!normalized) return false;
+      return question.acceptedAnswers.some(
+        (accepted) => normalizeTextAnswer(accepted) === normalized
+      );
+    }
+    case "matching-headings":
+      return userAnswer === question.answerId;
   }
 }
 
@@ -26,6 +43,12 @@ export function getCorrectAnswerDisplay(question: Question): string {
     case "punctuation": {
       const opt = question.options.find((o) => o.value === question.answer);
       return opt ? opt.label : question.answer;
+    }
+    case "sentence-completion":
+      return question.acceptedAnswers[0];
+    case "matching-headings": {
+      const heading = question.headings.find((h) => h.id === question.answerId);
+      return heading ? `${heading.id}. ${heading.text}` : question.answerId;
     }
   }
 }

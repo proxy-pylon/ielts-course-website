@@ -322,4 +322,322 @@ export const readingTfngLessons: Lesson[] = [
       },
     ],
   },
+  {
+    slug: "sentence-completion",
+    unitSlug: "reading",
+    title: "Sentence Completion",
+    studyTip: {
+      title: "Sentence Completion strategy",
+      bullets: [
+        "Always obey the word limit ('ONE WORD ONLY' or 'NO MORE THAN TWO WORDS') and copy exact spelling from the passage.",
+        "Predict the grammar needed in the blank (noun, singular/plural, verb, adjective) before scanning the text.",
+        "Expect the sentence around the blank to paraphrase the passage rather than repeat identical words.",
+      ],
+    },
+    questions: [
+      {
+        id: "sc-01",
+        type: "sentence-completion",
+        difficulty: "foundation",
+        skillTag: "Word-Limit Scanning",
+        passageTitle: "How Bees Regulate Hive Temperature",
+        passage:
+          "Honeybee colonies keep their brood nest close to 35 degrees Celsius even during scorching summer afternoons. When temperatures climb too high, worker bees collect droplets of water from nearby ponds and spread them across the wax combs. Other workers then beat their wings rapidly near the entrance to speed up evaporation, cooling the interior air.",
+        wordLimit: "ONE WORD ONLY",
+        beforeBlank: "To cool an overheated hive, worker bees carry",
+        afterBlank: "back to the nest and spread it across the combs.",
+        acceptedAnswers: ["water"],
+        evidenceQuote:
+          "worker bees collect droplets of water from nearby ponds and spread them across the wax combs.",
+        prompt: "Complete the sentence using the passage.",
+        hints: [
+          "Scan for what worker bees gather and spread over the wax combs.",
+          "Remember the limit is ONE WORD ONLY.",
+        ],
+        explanation:
+          "The passage states that worker bees collect droplets of 'water' and spread them across the wax combs.",
+      },
+      {
+        id: "sc-02",
+        type: "sentence-completion",
+        difficulty: "foundation",
+        skillTag: "Paraphrase + Noun Fit",
+        passageTitle: "Ancient Silk Road Relay Stations",
+        passage:
+          "Along arid stretches of Central Asia, medieval merchants relied on fortified roadside inns called caravanserais spaced roughly one day's camel march apart. Inside the high stone walls, travellers found fresh fodder for their animals, guarded storerooms for textiles and spices, and wells that supplied drinking water year-round.",
+        wordLimit: "ONE WORD ONLY",
+        beforeBlank:
+          "Caravanserais were built approximately a single day's journey apart by",
+        afterBlank: "across dry regions of Central Asia.",
+        acceptedAnswers: ["camel"],
+        evidenceQuote:
+          "spaced roughly one day's camel march apart.",
+        prompt: "Complete the sentence using the passage.",
+        hints: [
+          "Look at the phrase 'roughly one day's ... march apart' in the first sentence.",
+        ],
+        explanation:
+          "'One day's journey by camel' paraphrases 'one day's camel march apart'.",
+      },
+      {
+        id: "sc-03",
+        type: "sentence-completion",
+        difficulty: "band-7",
+        skillTag: "Two-Word Noun Phrase",
+        passageTitle: "Biodegradable Packaging from Seaweed",
+        passage:
+          "Conventional food wrappers derived from petroleum can persist in landfills for centuries, whereas films pressed from red algae break down naturally in household compost within six weeks. Because seaweed grows rapidly in coastal waters without fertilisers or freshwater irrigation, packaging engineers view it as a promising renewable feedstock.",
+        wordLimit: "NO MORE THAN TWO WORDS",
+        beforeBlank: "Unlike petroleum wrappers, film made from",
+        afterBlank: "decomposes in home compost in six weeks.",
+        acceptedAnswers: ["red algae", "seaweed"],
+        evidenceQuote:
+          "films pressed from red algae break down naturally in household compost within six weeks.",
+        prompt: "Complete the sentence using the passage.",
+        hints: [
+          "Find the material mentioned right before 'break down naturally in household compost'.",
+        ],
+        explanation:
+          "The passage directly states that films pressed from 'red algae' break down in household compost within six weeks.",
+      },
+      {
+        id: "sc-04",
+        type: "sentence-completion",
+        difficulty: "band-7",
+        skillTag: "Scientific Process Detail",
+        passageTitle: "Why Violin Wood Matters",
+        passage:
+          "Luthiers have prized high-altitude Alpine spruce for violin soundboards since the seventeenth century. Short mountain summers force the trees to grow slowly, producing narrow, uniform annual rings. This dense yet lightweight grain structure allows vibrations from the strings to travel evenly across the instrument's top plate.",
+        wordLimit: "ONE WORD ONLY",
+        beforeBlank:
+          "Brief summer growing seasons in the Alps cause spruce trees to develop tight",
+        afterBlank: "that conduct sound evenly.",
+        acceptedAnswers: ["rings"],
+        evidenceQuote:
+          "Short mountain summers force the trees to grow slowly, producing narrow, uniform annual rings.",
+        prompt: "Complete the sentence using the passage.",
+        hints: [
+          "'Brief summer growing seasons' paraphrases 'Short mountain summers', and 'tight' paraphrases 'narrow'.",
+        ],
+        explanation:
+          "Short mountain summers produce narrow, uniform annual 'rings' in Alpine spruce.",
+      },
+      {
+        id: "sc-05",
+        type: "sentence-completion",
+        difficulty: "band-8-plus",
+        skillTag: "Cause & Material",
+        passageTitle: "Permeable Pavements in Flood-Prone Cities",
+        passage:
+          "Impermeable asphalt streets funnel heavy rain straight into storm sewers, often overwhelming urban drains during cloudbursts. By replacing conventional surfaces with porous concrete laid over crushed gravel beds, planners enable rainwater to filter slowly into underlying soil, reducing peak street flooding and replenishing local groundwater.",
+        wordLimit: "NO MORE THAN TWO WORDS",
+        beforeBlank:
+          "Porous concrete is installed on top of layers of",
+        afterBlank: "so that rainwater can drain gradually into the ground.",
+        acceptedAnswers: ["crushed gravel", "gravel", "gravel beds"],
+        evidenceQuote:
+          "porous concrete laid over crushed gravel beds, planners enable rainwater to filter slowly into underlying soil",
+        prompt: "Complete the sentence using the passage.",
+        hints: [
+          "'Installed on top of' paraphrases 'laid over'. Check the words immediately after 'laid over'.",
+        ],
+        explanation:
+          "The text states that porous concrete is 'laid over crushed gravel beds'—so 'crushed gravel' fits both the grammar ('layers of ___') and the two-word limit.",
+      },
+      {
+        id: "sc-06",
+        type: "sentence-completion",
+        difficulty: "band-8-plus",
+        skillTag: "Historical Evidence",
+        passageTitle: "Reading Ancient Papyrus Scrolls Without Opening Them",
+        passage:
+          "Hundreds of papyrus scrolls buried by the eruption of Mount Vesuvius were carbonised into fragile charcoal cylinders that crumble if unrolled by hand. Recently, computer scientists combined high-energy X-ray scans with machine-learning models trained to detect subtle ink textures, enabling scholars to read entire columns of Greek philosophy without physically unwrapping a single scroll.",
+        wordLimit: "ONE WORD ONLY",
+        beforeBlank:
+          "Volcanic heat turned the buried scrolls into brittle cylinders of",
+        afterBlank: "that break apart when handled.",
+        acceptedAnswers: ["charcoal"],
+        evidenceQuote:
+          "buried by the eruption of Mount Vesuvius were carbonised into fragile charcoal cylinders that crumble if unrolled by hand.",
+        prompt: "Complete the sentence using the passage.",
+        hints: [
+          "'Brittle' paraphrases 'fragile', and 'break apart' paraphrases 'crumble'.",
+        ],
+        explanation:
+          "The passage says the buried scrolls were carbonised into fragile 'charcoal' cylinders.",
+      },
+    ],
+  },
+  {
+    slug: "matching-headings",
+    unitSlug: "reading",
+    title: "Matching Headings",
+    studyTip: {
+      title: "Matching Headings strategy",
+      bullets: [
+        "Read the whole paragraph for its central purpose—don't pick a heading just because it repeats one isolated word from a minor example.",
+        "Pay special attention to the opening topic sentence AND any turning point ('However', 'Yet', 'In contrast') that shifts the paragraph's main focus.",
+        "Eliminate headings that are too narrow (only one detail) or too broad (ideas not in the paragraph).",
+      ],
+    },
+    questions: [
+      {
+        id: "mh-01",
+        type: "matching-headings",
+        difficulty: "foundation",
+        skillTag: "Main Idea vs. Detail",
+        passageTitle: "The Rise of Night Trains in Europe",
+        paragraphLabel: "Paragraph A",
+        paragraph:
+          "For nearly two decades after budget airlines expanded across Europe in the late 1990s, overnight sleeper trains steadily vanished from national timetables. High track-access charges, ageing carriages, and the cost of staffing trains across multiple borders led several state rail operators to cancel long-running routes altogether.",
+        evidenceQuote:
+          "overnight sleeper trains steadily vanished from national timetables.",
+        prompt: "Choose the most suitable heading for Paragraph A.",
+        headings: [
+          { id: "i", text: "Why overnight rail services went into decline" },
+          { id: "ii", text: "Plans to build faster sleeper carriages" },
+          { id: "iii", text: "Environmental advantages of rail over aviation" },
+          { id: "iv", text: "How passengers book cross-border tickets" },
+          { id: "v", text: "A comparison of airline and train ticket prices" },
+        ],
+        answerId: "i",
+        hints: [
+          "Focus on the overall point: why did sleeper trains disappear from timetables?",
+          "Budget airlines, track fees, ageing carriages, and staffing costs are all reasons for that decline.",
+        ],
+        explanation:
+          "Heading i captures the entire paragraph: it explains the economic and operational factors behind the decline of European sleeper trains.",
+      },
+      {
+        id: "mh-02",
+        type: "matching-headings",
+        difficulty: "foundation",
+        skillTag: "Turning-Point Focus",
+        passageTitle: "Rethinking Urban Playgrounds",
+        paragraphLabel: "Paragraph B",
+        paragraph:
+          "Standardised playgrounds with bright plastic slides and rubber safety mats were designed in the late twentieth century primarily to reduce lawsuits over minor scrapes. Yet developmental psychologists now argue that overly predictable play spaces deprive children of chances to assess risk, negotiate rules with peers, and build physical confidence.",
+        evidenceQuote:
+          "Yet developmental psychologists now argue that overly predictable play spaces deprive children of chances to assess risk, negotiate rules with peers, and build physical confidence.",
+        prompt: "Choose the most suitable heading for Paragraph B.",
+        headings: [
+          { id: "i", text: "Materials used to manufacture modern slides" },
+          { id: "ii", text: "Unexpected drawbacks of risk-free playground design" },
+          { id: "iii", text: "How parents supervise children in public parks" },
+          { id: "iv", text: "Rising municipal budgets for park construction" },
+          { id: "v", text: "Safety regulations introduced in primary schools" },
+        ],
+        answerId: "ii",
+        hints: [
+          "Notice the pivot word 'Yet' in the second sentence—what is the writer's main critique?",
+        ],
+        explanation:
+          "Heading ii summarizes the paragraph's core point: playgrounds engineered to remove all risk can unintentionally hinder children's development.",
+      },
+      {
+        id: "mh-03",
+        type: "matching-headings",
+        difficulty: "band-7",
+        skillTag: "Avoiding Example Traps",
+        passageTitle: "Biomimicry in Architecture",
+        paragraphLabel: "Paragraph C",
+        paragraph:
+          "Rather than relying on energy-hungry air conditioners, architects in hot climates increasingly study how desert organisms stay cool. In Harare, Zimbabwe, an office complex modelled on the self-ventilating mounds of African termites draws cool night air into hollow concrete floors and vents warm air through rooftop chimneys, cutting cooling energy use by roughly ninety percent.",
+        evidenceQuote:
+          "architects in hot climates increasingly study how desert organisms stay cool.",
+        prompt: "Choose the most suitable heading for Paragraph C.",
+        headings: [
+          { id: "i", text: "The lifespan of concrete buildings in Africa" },
+          { id: "ii", text: "Applying natural cooling strategies to building design" },
+          { id: "iii", text: "Why termite colonies migrate during dry seasons" },
+          { id: "iv", text: "Government subsidies for office air conditioning" },
+          { id: "v", text: "Problems with rooftop ventilation systems" },
+        ],
+        answerId: "ii",
+        hints: [
+          "The Zimbabwe office building is one example—what broader theme does it illustrate?",
+        ],
+        explanation:
+          "Heading ii captures the main idea: adapting cooling mechanisms from nature (biomimicry) to design low-energy buildings. Heading iii is a classic detail trap.",
+      },
+      {
+        id: "mh-04",
+        type: "matching-headings",
+        difficulty: "band-7",
+        skillTag: "Method & Process",
+        passageTitle: "Tracking Whale Migrations from Space",
+        paragraphLabel: "Paragraph D",
+        paragraph:
+          "Counting marine mammals across vast polar oceans by aircraft is costly, weather-dependent, and risky for survey crews. Researchers now combine ultra-high-resolution satellite imagery with automated detection software that scans thousands of square kilometres of sea surface in hours, flagging distinctive splashes and body silhouettes for marine biologists to verify.",
+        evidenceQuote:
+          "Researchers now combine ultra-high-resolution satellite imagery with automated detection software that scans thousands of square kilometres of sea surface in hours",
+        prompt: "Choose the most suitable heading for Paragraph D.",
+        headings: [
+          { id: "i", text: "Seasonal changes in whale feeding habits" },
+          { id: "ii", text: "A faster, remote method for monitoring ocean wildlife" },
+          { id: "iii", text: "International bans on commercial whaling" },
+          { id: "iv", text: "Training pilots for Arctic weather conditions" },
+          { id: "v", text: "Why satellite cameras fail during winter storms" },
+        ],
+        answerId: "ii",
+        hints: [
+          "Contrast the slow, costly aircraft method in sentence 1 with the new technology in sentence 2.",
+        ],
+        explanation:
+          "Heading ii matches the paragraph's focus on replacing aerial surveys with satellite imagery and automated software to monitor marine mammals.",
+      },
+      {
+        id: "mh-05",
+        type: "matching-headings",
+        difficulty: "band-8-plus",
+        skillTag: "Nuanced Debate",
+        passageTitle: "Seed Vaults and Crop Diversity",
+        paragraphLabel: "Paragraph E",
+        paragraph:
+          "Deep-freeze seed vaults safeguard backup copies of thousands of crop varieties against wars, floods, and power failures. Agronomists caution, however, that frozen seeds stop evolving while pests, fungal diseases, and regional climates keep changing. True food security therefore depends equally on farmers continuing to grow and adapt diverse local varieties in living fields.",
+        evidenceQuote:
+          "True food security therefore depends equally on farmers continuing to grow and adapt diverse local varieties in living fields.",
+        prompt: "Choose the most suitable heading for Paragraph E.",
+        headings: [
+          { id: "i", text: "How freezing temperatures damage rare grains" },
+          { id: "ii", text: "Why cold storage alone cannot guarantee agricultural resilience" },
+          { id: "iii", text: "The cost of constructing underground bunkers" },
+          { id: "iv", text: "New chemical pesticides developed for staple crops" },
+          { id: "v", text: "A history of global seed-exchange treaties" },
+        ],
+        answerId: "ii",
+        hints: [
+          "What is the limitation of seed vaults, and why do agronomists say living fields are still essential?",
+        ],
+        explanation:
+          "Heading ii captures the exact balance: seed vaults are valuable backups, yet frozen seeds cannot co-evolve with changing climates and pests, so cold storage alone is insufficient.",
+      },
+      {
+        id: "mh-06",
+        type: "matching-headings",
+        difficulty: "band-8-plus",
+        skillTag: "Economic Shift",
+        passageTitle: "The Second Life of Electric Vehicle Batteries",
+        paragraphLabel: "Paragraph F",
+        paragraph:
+          "When an electric car battery drops to around seventy-five percent of its original capacity, it no longer delivers the driving range most motorists expect. Rather than shredding the pack immediately for raw metals, utility companies increasingly link retired vehicle batteries together in stationary containers to store midday solar electricity and stabilise neighbourhood grids during evening peaks.",
+        evidenceQuote:
+          "utility companies increasingly link retired vehicle batteries together in stationary containers to store midday solar electricity and stabilise neighbourhood grids during evening peaks.",
+        prompt: "Choose the most suitable heading for Paragraph F.",
+        headings: [
+          { id: "i", text: "Why motorists hesitate to buy used electric cars" },
+          { id: "ii", text: "Repurposing ageing car batteries for grid energy storage" },
+          { id: "iii", text: "Mining shortages affecting lithium battery factories" },
+          { id: "iv", text: "How fast chargers reduce battery lifespan" },
+          { id: "v", text: "Safety rules for transporting hazardous metals" },
+        ],
+        answerId: "ii",
+        hints: [
+          "Look at what utility companies do with batteries after they are too weak for cars.",
+        ],
+        explanation:
+          "Heading ii directly summarizes the paragraph: giving retired EV batteries a second life storing solar power for local electricity grids.",
+      },
+    ],
+  },
 ];

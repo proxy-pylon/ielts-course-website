@@ -44,6 +44,18 @@ describe("grading engine", () => {
     const punc = allQuestions.find((q) => q.type === "punctuation")!;
     expect(checkAnswer(punc, punc.answer)).toBe(true);
     expect(checkAnswer(punc, "???")).toBe(false);
+
+    const sc = allQuestions.find((q) => q.type === "sentence-completion")!;
+    expect(checkAnswer(sc, sc.acceptedAnswers[0])).toBe(true);
+    expect(checkAnswer(sc, `  ${sc.acceptedAnswers[0].toUpperCase()}. `)).toBe(
+      true
+    );
+    expect(checkAnswer(sc, "")).toBe(false);
+    expect(checkAnswer(sc, "wrong-word")).toBe(false);
+
+    const mh = allQuestions.find((q) => q.type === "matching-headings")!;
+    expect(checkAnswer(mh, mh.answerId)).toBe(true);
+    expect(checkAnswer(mh, "ix")).toBe(false);
   });
 
   it("splits passage into highlighted evidence segments", () => {

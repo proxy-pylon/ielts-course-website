@@ -138,11 +138,65 @@ export const PunctuationQuestionSchema = BaseQuestionSchema.extend({
   }
 });
 
+export const SentenceCompletionQuestionSchema = BaseQuestionSchema.extend({
+  type: z.literal("sentence-completion"),
+  passageTitle: z.string().min(1),
+  passage: z.string().min(20),
+  wordLimit: z.string().min(1),
+  beforeBlank: z.string(),
+  afterBlank: z.string(),
+  acceptedAnswers: z.array(z.string().min(1)).min(1),
+  evidenceQuote: z.string().optional(),
+}).superRefine((val, ctx) => {
+  if (val.evidenceQuote && !val.passage.includes(val.evidenceQuote)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: `evidenceQuote must appear verbatim inside passage for question "${val.id}"`,
+      path: ["evidenceQuote"],
+    });
+  }
+});
+
+export const MatchingHeadingsQuestionSchema = BaseQuestionSchema.extend({
+  type: z.literal("matching-headings"),
+  passageTitle: z.string().min(1),
+  paragraphLabel: z.string().min(1),
+  paragraph: z.string().min(20),
+  headings: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        text: z.string().min(1),
+      })
+    )
+    .min(4)
+    .max(6),
+  answerId: z.string().min(1),
+  evidenceQuote: z.string().optional(),
+}).superRefine((val, ctx) => {
+  if (!val.headings.some((h) => h.id === val.answerId)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: `answerId "${val.answerId}" must match one of the headings`,
+      path: ["answerId"],
+    });
+  }
+  if (val.evidenceQuote && !val.paragraph.includes(val.evidenceQuote)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: `evidenceQuote must appear verbatim inside paragraph for question "${val.id}"`,
+      path: ["evidenceQuote"],
+    });
+  }
+});
+
 export const QuestionSchema = z.union([
   TfngQuestionSchema,
   McqQuestionSchema,
   ClozeQuestionSchema,
   PunctuationQuestionSchema,
+  SentenceCompletionQuestionSchema,
+  MatchingHeadingsQuestionSchema,
 ]);
 
 export const LessonSchema = z.object({

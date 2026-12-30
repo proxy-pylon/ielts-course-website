@@ -127,6 +127,19 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
   const [afterSlot, setAfterSlot] = useState("");
   const [puncAnswer, setPuncAnswer] = useState(";");
 
+  // Sentence completion fields
+  const [scWordLimit, setScWordLimit] = useState("ONE WORD ONLY");
+  const [scAcceptedText, setScAcceptedText] = useState("");
+
+  // Matching headings fields
+  const [mhParagraphLabel, setMhParagraphLabel] = useState("Paragraph A");
+  const [mhHeading1, setMhHeading1] = useState("");
+  const [mhHeading2, setMhHeading2] = useState("");
+  const [mhHeading3, setMhHeading3] = useState("");
+  const [mhHeading4, setMhHeading4] = useState("");
+  const [mhHeading5, setMhHeading5] = useState("");
+  const [mhAnswerId, setMhAnswerId] = useState("i");
+
   // Bulk JSON state
   const [bulkUnit, setBulkUnit] = useState<UnitSlug>("vocabulary");
   const [bulkLesson, setBulkLesson] = useState("common-ielts-vocabulary");
@@ -280,7 +293,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
         options,
         answer: clozeAnswer.trim(),
       };
-    } else {
+    } else if (formType === "punctuation") {
       candidate = {
         ...base,
         type: "punctuation",
@@ -293,6 +306,40 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
           { value: "", label: "No punctuation" },
         ],
         answer: puncAnswer,
+      };
+    } else if (formType === "sentence-completion") {
+      const acceptedAnswers = scAcceptedText
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      candidate = {
+        ...base,
+        type: "sentence-completion",
+        passageTitle: passageTitle.trim(),
+        passage: passage.trim(),
+        wordLimit: scWordLimit.trim() || "ONE WORD ONLY",
+        beforeBlank: beforeBlank.trim(),
+        afterBlank: afterBlank.trim(),
+        acceptedAnswers,
+        evidenceQuote: evidenceQuote.trim() || undefined,
+      };
+    } else {
+      const headings = [
+        { id: "i", text: mhHeading1.trim() },
+        { id: "ii", text: mhHeading2.trim() },
+        { id: "iii", text: mhHeading3.trim() },
+        { id: "iv", text: mhHeading4.trim() },
+        { id: "v", text: mhHeading5.trim() },
+      ].filter((h) => h.text.length > 0);
+      candidate = {
+        ...base,
+        type: "matching-headings",
+        passageTitle: passageTitle.trim(),
+        paragraphLabel: mhParagraphLabel.trim() || "Paragraph A",
+        paragraph: passage.trim(),
+        headings,
+        answerId: mhAnswerId,
+        evidenceQuote: evidenceQuote.trim() || undefined,
       };
     }
 
@@ -336,6 +383,12 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
       setClozeAnswer("");
       setBeforeSlot("");
       setAfterSlot("");
+      setScAcceptedText("");
+      setMhHeading1("");
+      setMhHeading2("");
+      setMhHeading3("");
+      setMhHeading4("");
+      setMhHeading5("");
       await fetchDbQuestions();
     } catch (err) {
       setErrorMessage(getSupabaseError(err));
@@ -636,6 +689,8 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
                 className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
               >
                 <option value="tfng">TFNG / YNNG</option>
+                <option value="sentence-completion">Sentence Completion</option>
+                <option value="matching-headings">Matching Headings</option>
                 <option value="mcq">Multiple Choice (MCQ)</option>
                 <option value="cloze">Fill-in-the-Blank (Cloze)</option>
                 <option value="punctuation">Punctuation Slot</option>
@@ -914,6 +969,160 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
                   <option value="">No punctuation</option>
                 </select>
               </div>
+            </div>
+          )}
+
+          {formType === "sentence-completion" && (
+            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <input
+                  type="text"
+                  required
+                  placeholder="Passage Title"
+                  value={passageTitle}
+                  onChange={(e) => setPassageTitle(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+                <input
+                  type="text"
+                  required
+                  placeholder="Word limit (e.g. ONE WORD ONLY)"
+                  value={scWordLimit}
+                  onChange={(e) => setScWordLimit(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+              </div>
+              <textarea
+                required
+                rows={4}
+                placeholder="Short Reading Passage"
+                value={passage}
+                onChange={(e) => setPassage(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              />
+              <div className="grid gap-3 sm:grid-cols-2">
+                <input
+                  type="text"
+                  placeholder="Sentence before blank"
+                  value={beforeBlank}
+                  onChange={(e) => setBeforeBlank(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+                <input
+                  type="text"
+                  placeholder="Sentence after blank"
+                  value={afterBlank}
+                  onChange={(e) => setAfterBlank(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <input
+                  type="text"
+                  required
+                  placeholder="Accepted answers (comma-separated, e.g. water)"
+                  value={scAcceptedText}
+                  onChange={(e) => setScAcceptedText(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+                <input
+                  type="text"
+                  placeholder="Evidence quote (optional, exact substring)"
+                  value={evidenceQuote}
+                  onChange={(e) => setEvidenceQuote(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+              </div>
+            </div>
+          )}
+
+          {formType === "matching-headings" && (
+            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <input
+                  type="text"
+                  required
+                  placeholder="Passage Title"
+                  value={passageTitle}
+                  onChange={(e) => setPassageTitle(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+                <input
+                  type="text"
+                  required
+                  placeholder="Paragraph Label (e.g. Paragraph A)"
+                  value={mhParagraphLabel}
+                  onChange={(e) => setMhParagraphLabel(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+              </div>
+              <textarea
+                required
+                rows={4}
+                placeholder="Paragraph text"
+                value={passage}
+                onChange={(e) => setPassage(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              />
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                <input
+                  type="text"
+                  required
+                  placeholder="Heading i"
+                  value={mhHeading1}
+                  onChange={(e) => setMhHeading1(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+                <input
+                  type="text"
+                  required
+                  placeholder="Heading ii"
+                  value={mhHeading2}
+                  onChange={(e) => setMhHeading2(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+                <input
+                  type="text"
+                  required
+                  placeholder="Heading iii"
+                  value={mhHeading3}
+                  onChange={(e) => setMhHeading3(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+                <input
+                  type="text"
+                  required
+                  placeholder="Heading iv"
+                  value={mhHeading4}
+                  onChange={(e) => setMhHeading4(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+                <input
+                  type="text"
+                  placeholder="Heading v (optional)"
+                  value={mhHeading5}
+                  onChange={(e) => setMhHeading5(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+                <select
+                  value={mhAnswerId}
+                  onChange={(e) => setMhAnswerId(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                >
+                  <option value="i">Correct: i</option>
+                  <option value="ii">Correct: ii</option>
+                  <option value="iii">Correct: iii</option>
+                  <option value="iv">Correct: iv</option>
+                  <option value="v">Correct: v</option>
+                </select>
+              </div>
+              <input
+                type="text"
+                placeholder="Evidence quote (optional, exact substring)"
+                value={evidenceQuote}
+                onChange={(e) => setEvidenceQuote(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              />
             </div>
           )}
 

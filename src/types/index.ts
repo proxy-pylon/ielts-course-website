@@ -6,6 +6,8 @@ import type {
   McqQuestionSchema,
   ClozeQuestionSchema,
   PunctuationQuestionSchema,
+  SentenceCompletionQuestionSchema,
+  MatchingHeadingsQuestionSchema,
   QuestionSchema,
   LessonSchema,
   UnitMetadataSchema,
@@ -23,6 +25,12 @@ export type TfngQuestion = z.infer<typeof TfngQuestionSchema>;
 export type McqQuestion = z.infer<typeof McqQuestionSchema>;
 export type ClozeQuestion = z.infer<typeof ClozeQuestionSchema>;
 export type PunctuationQuestion = z.infer<typeof PunctuationQuestionSchema>;
+export type SentenceCompletionQuestion = z.infer<
+  typeof SentenceCompletionQuestionSchema
+>;
+export type MatchingHeadingsQuestion = z.infer<
+  typeof MatchingHeadingsQuestionSchema
+>;
 export type Question = z.infer<typeof QuestionSchema>;
 export type Lesson = z.infer<typeof LessonSchema>;
 export type UnitMetadata = z.infer<typeof UnitMetadataSchema>;
