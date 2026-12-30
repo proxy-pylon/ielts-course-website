@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  BookMarked,
+  ChevronDown,
   Flame,
   Infinity as InfinityIcon,
   RotateCcw,
@@ -29,6 +31,7 @@ interface CourseDashboardProps {
 export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
   const { progress, isLoaded, resetProgress } = useProgress();
   const [activeFilter, setActiveFilter] = useState<"all" | UnitSlug>("all");
+  const [openTipKey, setOpenTipKey] = useState<string | null>(null);
 
   const totalAnswered = isLoaded ? progress.attempts.length : 0;
   const overallAccuracy = isLoaded
@@ -192,12 +195,7 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
                   <UnitIcon icon={unit.icon} accent={unit.accent} size="md" />
                   <div>
                     <h2 className="text-base font-bold text-slate-900 sm:text-lg">
-                      <Link
-                        href={`/units/${unit.slug}`}
-                        className="hover:text-blue-700 hover:underline"
-                      >
-                        {unit.title}
-                      </Link>
+                      {unit.title}
                     </h2>
                     {stats.answered > 0 && (
                       <p className="text-xs text-slate-500">
@@ -219,6 +217,8 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
 
               <div className="divide-y divide-slate-100">
                 {unitLessons.map((lesson) => {
+                  const rowKey = `${lesson.unitSlug}/${lesson.slug}`;
+                  const tipOpen = openTipKey === rowKey;
                   const recent = isLoaded
                     ? getRecentLessonAccuracy(
                         lesson.unitSlug,
@@ -228,43 +228,79 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
                     : null;
 
                   return (
-                    <div
-                      key={lesson.slug}
-                      className="flex items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-slate-50/70 sm:px-6"
-                    >
-                      <span className="truncate text-sm font-medium text-slate-800 sm:text-base">
-                        {lesson.title}
-                      </span>
+                    <div key={lesson.slug}>
+                      <div className="flex items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-slate-50/70 sm:px-6">
+                        <span className="truncate text-sm font-medium text-slate-800 sm:text-base">
+                          {lesson.title}
+                        </span>
 
-                      <div className="flex shrink-0 items-center gap-3">
-                        {recent && (
-                          <span
-                            className={cn(
-                              "text-xs font-semibold tabular-nums",
-                              recent.percent >= 80
-                                ? "text-emerald-700"
-                                : recent.percent >= 50
-                                ? "text-amber-700"
-                                : "text-rose-700"
-                            )}
-                            title={`Accuracy over your most recent ${recent.count} ${
-                              recent.count === 1 ? "answer" : "answers"
-                            }`}
-                          >
-                            {recent.percent}%{" "}
-                            <span className="font-normal text-slate-400">
-                              ({recent.correct}/{recent.count})
+                        <div className="flex shrink-0 items-center gap-2.5">
+                          {recent && (
+                            <span
+                              className={cn(
+                                "text-xs font-semibold tabular-nums",
+                                recent.percent >= 80
+                                  ? "text-emerald-700"
+                                  : recent.percent >= 50
+                                  ? "text-amber-700"
+                                  : "text-rose-700"
+                              )}
+                              title={`Accuracy over your most recent ${recent.count} ${
+                                recent.count === 1 ? "answer" : "answers"
+                              }`}
+                            >
+                              {recent.percent}%{" "}
+                              <span className="font-normal text-slate-400">
+                                ({recent.correct}/{recent.count})
+                              </span>
                             </span>
-                          </span>
-                        )}
-                        <Link
-                          href={`/practice/${lesson.unitSlug}/${lesson.slug}`}
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
-                        >
-                          <span>Practice</span>
-                          <ArrowRight className="h-3 w-3" />
-                        </Link>
+                          )}
+
+                          <button
+                            type="button"
+                            aria-expanded={tipOpen}
+                            onClick={() =>
+                              setOpenTipKey(tipOpen ? null : rowKey)
+                            }
+                            className={cn(
+                              "inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors",
+                              tipOpen
+                                ? "border-blue-300 bg-blue-50 text-blue-700"
+                                : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                            )}
+                          >
+                            <BookMarked className="h-3.5 w-3.5 text-blue-600" />
+                            <span>Tips</span>
+                            <ChevronDown
+                              className={cn(
+                                "h-3 w-3 transition-transform",
+                                tipOpen && "rotate-180"
+                              )}
+                            />
+                          </button>
+
+                          <Link
+                            href={`/practice/${lesson.unitSlug}/${lesson.slug}`}
+                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
+                          >
+                            <span>Practice</span>
+                            <ArrowRight className="h-3 w-3" />
+                          </Link>
+                        </div>
                       </div>
+
+                      {tipOpen && (
+                        <div className="border-t border-slate-100 bg-slate-50/80 px-5 py-3.5 sm:px-6">
+                          <ul className="space-y-1.5 text-sm text-slate-600">
+                            {lesson.studyTip.bullets.map((bullet, i) => (
+                              <li key={i} className="flex items-start gap-2">
+                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" />
+                                <span>{bullet}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
                     </div>
                   );
                 })}

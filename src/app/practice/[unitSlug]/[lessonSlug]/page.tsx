@@ -24,8 +24,8 @@ export default async function PracticeLessonPage({
   return (
     <PracticeRunner
       title={lesson.title}
-      backHref={`/units/${unit.slug}`}
-      backLabel={`Back to ${unit.shortTitle}`}
+      backHref="/"
+      backLabel="All Skills"
       items={items}
       studyTip={lesson.studyTip}
       mode="endless"
