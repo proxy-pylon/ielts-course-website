@@ -42,8 +42,8 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
       {/* Editorial Minimalist Header */}
       <section className="mb-8 flex flex-col gap-4 border-b border-neutral-200 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-neutral-800">
         <div>
-          <h1 className="font-serif text-3xl font-semibold tracking-tight text-neutral-950 dark:text-white">
-            IELTS Practice
+          <h1 className="font-serif text-2xl font-semibold tracking-tight text-neutral-950 sm:text-3xl dark:text-white">
+            Your daily dose of IELTS improvement
           </h1>
           <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-neutral-500 tabular-nums sm:text-sm dark:text-neutral-400">
             <span>
