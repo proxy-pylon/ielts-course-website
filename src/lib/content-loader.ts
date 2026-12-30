@@ -5,15 +5,35 @@ import { grammarLessons } from "@/content/grammar";
 import { punctuationLessons } from "@/content/punctuation";
 import { linkingWordsLessons } from "@/content/linking-words";
 import { vocabularyLessons } from "@/content/vocabulary";
+import { readingExtraByLesson } from "@/content/expansions/reading-extra";
+import { writingExtraByLesson } from "@/content/expansions/writing-extra";
+import { grammarExtraByLesson } from "@/content/expansions/grammar-extra";
+import { vocabularyExtraByLesson } from "@/content/expansions/vocabulary-extra";
 import type { Lesson, Question, UnitMetadata, UnitSlug } from "@/types";
 
-const RAW_LESSONS: Lesson[] = [
+const BASE_LESSONS: Lesson[] = [
   ...readingTfngLessons,
   ...grammarLessons,
   ...punctuationLessons,
   ...linkingWordsLessons,
   ...vocabularyLessons,
 ];
+
+const EXTRA_BY_LESSON: Record<string, Question[]> = {
+  ...readingExtraByLesson,
+  ...writingExtraByLesson,
+  ...grammarExtraByLesson,
+  ...vocabularyExtraByLesson,
+};
+
+const MERGED_LESSONS: Lesson[] = BASE_LESSONS.map((lesson) => {
+  const extras = EXTRA_BY_LESSON[lesson.slug];
+  if (!extras || extras.length === 0) return lesson;
+  return {
+    ...lesson,
+    questions: [...lesson.questions, ...extras],
+  };
+});
 
 let cachedLessons: Lesson[] | null = null;
 let cachedUnits: UnitMetadata[] | null = null;
@@ -31,7 +51,7 @@ export function getUnitBySlug(slug: string): UnitMetadata | undefined {
 
 export function getAllLessons(): Lesson[] {
   if (!cachedLessons) {
-    cachedLessons = RAW_LESSONS.map((lesson) => LessonSchema.parse(lesson));
+    cachedLessons = MERGED_LESSONS.map((lesson) => LessonSchema.parse(lesson));
   }
   return cachedLessons;
 }
