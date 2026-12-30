@@ -221,9 +221,8 @@ export function WordBankClient() {
             Your Word Bank is empty
           </h2>
           <p className="mx-auto mt-1.5 max-w-md text-sm text-slate-500">
-            While practicing Reading, Writing, Grammar, or Vocabulary, click any
-            unknown word to automatically capture its sentence and save a
-            flashcard here.
+            Turn on <strong>Mine words</strong> while practicing and click any
+            unknown word to save a flashcard here.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
@@ -288,7 +287,7 @@ export function WordBankClient() {
             </div>
           </div>
 
-          {/* Click-to-flip Flashcard */}
+          {/* Anki-style Reveal Card (sentence locked in place, zero layout jump) */}
           <div
             role="button"
             tabIndex={0}
@@ -299,89 +298,64 @@ export function WordBankClient() {
                 setFlipped((f) => !f);
               }
             }}
-            className="flex min-h-72 cursor-pointer flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm transition-all hover:border-blue-200 hover:shadow-md sm:p-9"
+            className="cursor-pointer overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm transition-colors hover:border-blue-200"
           >
-            <div className="flex items-center justify-between text-xs">
-              <span
-                className={cn(
-                  "rounded-full px-2.5 py-0.5 font-semibold uppercase",
-                  flipped
-                    ? "bg-emerald-50 text-emerald-700"
-                    : "bg-blue-50 text-blue-700"
-                )}
-              >
-                {flipped ? "Back · Meaning" : "Front · Sentence"}
-              </span>
+            {/* Locked Top Half: Context Sentence */}
+            <div className="p-6 sm:p-9">
               {currentCard.sourceTitle && (
-                <span className="text-slate-400">{currentCard.sourceTitle}</span>
+                <p className="mb-4 text-xs font-medium text-slate-400">
+                  {currentCard.sourceTitle}
+                </p>
               )}
+
+              <p className="text-center font-serif text-lg leading-[1.85] text-slate-900 sm:text-xl">
+                {highlightWordInSentence(
+                  currentCard.sentence,
+                  currentCard.word
+                ).map((seg, i) =>
+                  seg.highlighted ? (
+                    <mark
+                      key={i}
+                      className="rounded-md bg-amber-200/85 px-1.5 py-0.5 font-semibold text-slate-950"
+                    >
+                      {seg.text}
+                    </mark>
+                  ) : (
+                    <span key={i}>{seg.text}</span>
+                  )
+                )}
+              </p>
             </div>
 
-            {!flipped ? (
-              <div className="my-8 text-center">
-                <p className="font-serif text-xl leading-[1.85] text-slate-900 sm:text-2xl">
-                  {highlightWordInSentence(
-                    currentCard.sentence,
-                    currentCard.word
-                  ).map((seg, i) =>
-                    seg.highlighted ? (
-                      <mark
-                        key={i}
-                        className="rounded-md bg-amber-200/85 px-1.5 py-0.5 font-semibold text-slate-950"
-                      >
-                        {seg.text}
-                      </mark>
-                    ) : (
-                      <span key={i}>{seg.text}</span>
-                    )
-                  )}
+            {/* Fixed-height Bottom Half: Answer Reveal Zone */}
+            <div className="flex min-h-44 flex-col items-center justify-center border-t border-slate-100 bg-slate-50/50 px-6 py-6 text-center sm:px-9">
+              {!flipped ? (
+                <p className="text-sm font-medium text-slate-400">
+                  Click card to show answer
                 </p>
-              </div>
-            ) : (
-              <div className="my-6 space-y-5">
-                <p className="rounded-xl bg-slate-50 px-4 py-3 font-serif text-sm leading-relaxed text-slate-600 sm:text-base">
-                  {highlightWordInSentence(
-                    currentCard.sentence,
-                    currentCard.word
-                  ).map((seg, i) =>
-                    seg.highlighted ? (
-                      <strong key={i} className="font-semibold text-slate-900">
-                        {seg.text}
-                      </strong>
-                    ) : (
-                      <span key={i}>{seg.text}</span>
-                    )
-                  )}
-                </p>
-
-                <div className="text-center">
+              ) : (
+                <div className="w-full">
                   <div className="inline-flex flex-wrap items-baseline justify-center gap-2">
-                    <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
+                    <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
                       {currentCard.word}
                     </h2>
                     {currentCard.partOfSpeech && (
-                      <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 italic">
+                      <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-medium text-slate-600 italic ring-1 ring-slate-200">
                         {currentCard.partOfSpeech}
                       </span>
                     )}
                   </div>
-                  <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-slate-800 sm:text-lg">
+                  <p className="mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-slate-800 sm:text-base">
                     {currentCard.meaning}
                   </p>
                   {currentCard.note && (
-                    <p className="mx-auto mt-3 max-w-lg rounded-xl border border-amber-200/80 bg-amber-50/70 px-3.5 py-2 text-sm text-amber-950">
+                    <p className="mx-auto mt-3 max-w-lg rounded-xl border border-amber-200/80 bg-amber-50/80 px-3.5 py-2 text-xs text-amber-950 sm:text-sm">
                       {currentCard.note}
                     </p>
                   )}
                 </div>
-              </div>
-            )}
-
-            <p className="text-center text-xs text-slate-400">
-              {flipped
-                ? "Click card to see front again"
-                : "Click card to reveal meaning"}
-            </p>
+              )}
+            </div>
           </div>
 
           {/* Deck Controls */}
@@ -401,7 +375,7 @@ export function WordBankClient() {
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-blue-700"
             >
               <RotateCw className="h-4 w-4" />
-              <span>{flipped ? "Show Front" : "Show Meaning"}</span>
+              <span>{flipped ? "Hide Answer" : "Show Answer"}</span>
             </button>
 
             <button
