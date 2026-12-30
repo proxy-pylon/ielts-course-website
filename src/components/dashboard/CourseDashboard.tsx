@@ -44,7 +44,7 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
           <h1 className="font-serif text-3xl font-semibold tracking-tight text-neutral-950">
             IELTS Practice
           </h1>
-          <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-sans text-xs font-medium text-neutral-500 tabular-nums sm:text-sm">
+          <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-neutral-500 tabular-nums sm:text-sm">
             <span>
               <strong className="font-semibold text-neutral-900">
                 {totalAnswered}

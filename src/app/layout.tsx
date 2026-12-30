@@ -37,22 +37,22 @@ export default function RootLayout({
             <TopNav />
             <main className="flex-1">{children}</main>
             <footer className="border-t border-neutral-200/80 bg-white py-5">
-              <div className="mx-auto flex max-w-5xl items-center justify-between px-4 text-xs text-neutral-500 sm:px-6">
-                <span>IELTS Practice</span>
-                <div className="flex items-center gap-5">
-                  <Link
-                    href="/about"
-                    className="font-medium text-neutral-500 transition-colors hover:text-neutral-950"
-                  >
-                    About
-                  </Link>
-                  <Link
-                    href="/privacy"
-                    className="font-medium text-neutral-500 transition-colors hover:text-neutral-950"
-                  >
-                    Privacy Policy
-                  </Link>
-                </div>
+              <div className="mx-auto flex max-w-5xl items-center justify-center gap-3 px-4 text-xs text-neutral-500 sm:px-6">
+                <Link
+                  href="/about"
+                  className="font-medium text-neutral-500 transition-colors hover:text-neutral-950"
+                >
+                  About
+                </Link>
+                <span className="text-neutral-300" aria-hidden="true">
+                  ·
+                </span>
+                <Link
+                  href="/privacy"
+                  className="font-medium text-neutral-500 transition-colors hover:text-neutral-950"
+                >
+                  Privacy Policy
+                </Link>
               </div>
             </footer>
           </VocabProvider>
