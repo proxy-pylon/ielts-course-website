@@ -190,6 +190,37 @@ export const MatchingHeadingsQuestionSchema = BaseQuestionSchema.extend({
   }
 });
 
+export const ReadingMcqQuestionSchema = BaseQuestionSchema.extend({
+  type: z.literal("reading-mcq"),
+  passageTitle: z.string().min(1),
+  passage: z.string().min(20),
+  evidenceQuote: z.string().optional(),
+  choices: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        text: z.string().min(1),
+      })
+    )
+    .length(4),
+  answerId: z.string().min(1),
+}).superRefine((val, ctx) => {
+  if (!val.choices.some((c) => c.id === val.answerId)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: `answerId "${val.answerId}" must match one of the choices`,
+      path: ["answerId"],
+    });
+  }
+  if (val.evidenceQuote && !val.passage.includes(val.evidenceQuote)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: `evidenceQuote must appear verbatim inside passage for question "${val.id}"`,
+      path: ["evidenceQuote"],
+    });
+  }
+});
+
 export const QuestionSchema = z.union([
   TfngQuestionSchema,
   McqQuestionSchema,
@@ -197,6 +228,7 @@ export const QuestionSchema = z.union([
   PunctuationQuestionSchema,
   SentenceCompletionQuestionSchema,
   MatchingHeadingsQuestionSchema,
+  ReadingMcqQuestionSchema,
 ]);
 
 export const LessonSchema = z.object({

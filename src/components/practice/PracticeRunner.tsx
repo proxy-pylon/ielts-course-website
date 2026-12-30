@@ -30,6 +30,7 @@ import { ClozeQuestion } from "./questions/ClozeQuestion";
 import { PunctuationQuestion } from "./questions/PunctuationQuestion";
 import { SentenceCompletionQuestion } from "./questions/SentenceCompletionQuestion";
 import { MatchingHeadingsQuestion } from "./questions/MatchingHeadingsQuestion";
+import { ReadingMcqQuestion } from "./questions/ReadingMcqQuestion";
 import { cn } from "@/lib/utils";
 import type { Lesson, Question } from "@/types";
 
@@ -394,6 +395,14 @@ export function PracticeRunner({
         )}
         {currentQuestion.type === "matching-headings" && (
           <MatchingHeadingsQuestion
+            question={currentQuestion}
+            selected={selectedAnswer ?? ""}
+            isChecked={isChecked}
+            onSelect={(val) => setSelectedAnswer(val)}
+          />
+        )}
+        {currentQuestion.type === "reading-mcq" && (
+          <ReadingMcqQuestion
             question={currentQuestion}
             selected={selectedAnswer ?? ""}
             isChecked={isChecked}

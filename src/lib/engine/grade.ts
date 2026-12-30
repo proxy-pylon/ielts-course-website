@@ -27,6 +27,8 @@ export function checkAnswer(question: Question, userAnswer: string): boolean {
     }
     case "matching-headings":
       return userAnswer === question.answerId;
+    case "reading-mcq":
+      return userAnswer === question.answerId;
   }
 }
 
@@ -49,6 +51,15 @@ export function getCorrectAnswerDisplay(question: Question): string {
     case "matching-headings": {
       const heading = question.headings.find((h) => h.id === question.answerId);
       return heading ? `${heading.id}. ${heading.text}` : question.answerId;
+    }
+    case "reading-mcq": {
+      const idx = question.choices.findIndex((c) => c.id === question.answerId);
+      const choice = idx >= 0 ? question.choices[idx] : undefined;
+      const letter =
+        idx >= 0
+          ? ["A", "B", "C", "D"][idx] ?? question.answerId.toUpperCase()
+          : question.answerId.toUpperCase();
+      return choice ? `${letter}. ${choice.text}` : question.answerId;
     }
   }
 }

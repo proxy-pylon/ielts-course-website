@@ -63,10 +63,14 @@ export function QuestionEditorModal({
     item.question.type === "mcq" ? item.question.context ?? "" : ""
   );
   const [mcqChoices, setMcqChoices] = useState(
-    item.question.type === "mcq" ? item.question.choices : []
+    item.question.type === "mcq" || item.question.type === "reading-mcq"
+      ? item.question.choices
+      : []
   );
   const [mcqAnswerId, setMcqAnswerId] = useState(
-    item.question.type === "mcq" ? item.question.answerId : "a"
+    item.question.type === "mcq" || item.question.type === "reading-mcq"
+      ? item.question.answerId
+      : "a"
   );
   const [beforeBlank, setBeforeBlank] = useState(
     item.question.type === "cloze" || item.question.type === "sentence-completion"
@@ -213,6 +217,18 @@ export function QuestionEditorModal({
             .filter((h) => h.text.length > 0),
           answerId: headingAnswerId,
           evidenceQuote: evidenceQuote.trim() || undefined,
+        };
+      case "reading-mcq":
+        return {
+          ...base,
+          type: "reading-mcq",
+          passageTitle: passageTitle.trim(),
+          passage: passageBody.trim(),
+          evidenceQuote: evidenceQuote.trim() || undefined,
+          choices: mcqChoices
+            .map((c) => ({ id: c.id, text: c.text.trim() }))
+            .filter((c) => c.text.length > 0),
+          answerId: mcqAnswerId,
         };
     }
   };
@@ -445,7 +461,8 @@ export function QuestionEditorModal({
 
               {(item.question.type === "tfng" ||
                 item.question.type === "sentence-completion" ||
-                item.question.type === "matching-headings") && (
+                item.question.type === "matching-headings" ||
+                item.question.type === "reading-mcq") && (
                 <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
@@ -594,6 +611,44 @@ export function QuestionEditorModal({
                           {headings.map((h) => (
                             <option key={h.id} value={h.id}>
                               {h.id}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+                  )}
+
+                  {item.question.type === "reading-mcq" && (
+                    <div className="space-y-2">
+                      {mcqChoices.map((c, i) => (
+                        <div key={c.id} className="flex items-center gap-2">
+                          <span className="w-6 text-center text-xs font-bold uppercase text-slate-600">
+                            {c.id}
+                          </span>
+                          <input
+                            type="text"
+                            value={c.text}
+                            onChange={(e) => {
+                              const next = [...mcqChoices];
+                              next[i] = { ...c, text: e.target.value };
+                              setMcqChoices(next);
+                            }}
+                            className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm"
+                          />
+                        </div>
+                      ))}
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700">
+                          Correct Choice
+                        </label>
+                        <select
+                          value={mcqAnswerId}
+                          onChange={(e) => setMcqAnswerId(e.target.value)}
+                          className="mt-1 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm"
+                        >
+                          {mcqChoices.map((c) => (
+                            <option key={c.id} value={c.id}>
+                              {c.id.toUpperCase()}
                             </option>
                           ))}
                         </select>

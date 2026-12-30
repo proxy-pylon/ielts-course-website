@@ -640,4 +640,584 @@ export const readingTfngLessons: Lesson[] = [
       },
     ],
   },
+  {
+    slug: "reading-multiple-choice",
+    unitSlug: "reading",
+    title: "Multiple Choice",
+    studyTip: {
+      title: "How to handle IELTS Reading Multiple Choice",
+      bullets: [
+        "Read the question stem first and notice what it actually asks: writer's purpose ('What is the writer doing?'), rhetorical example ('mentions X to make the point that'), or phrase reference.",
+        "Eliminate distractors that borrow words from the passage but twist the scope, reverse the cause, or reflect a view the writer rejects.",
+        "The correct choice almost always paraphrases the writer's underlying idea rather than repeating exact phrases from the text.",
+      ],
+    },
+    questions: [
+      {
+        id: "rmcq-01",
+        type: "reading-mcq",
+        difficulty: "band-7",
+        skillTag: "Writer's Purpose",
+        passageTitle: "Artificial Night Light and Bird Migration",
+        passage:
+          "Public campaigns to protect nocturnal migratory birds have understandably concentrated on dramatic collisions with illuminated glass skyscrapers in financial districts. Yet multi-year carcass counts across suburban corridors tell a less photogenic story. Low-rise office parks, sports pitches, and ordinary brightly lit house windows collectively account for an even larger share of disoriented birds drawn off course each autumn. Focusing regulations solely on downtown towers therefore leaves the broader landscape of light hazards largely untouched.",
+        evidenceQuote:
+          "Low-rise office parks, sports pitches, and ordinary brightly lit house windows collectively account for an even larger share of disoriented birds drawn off course each autumn.",
+        prompt: "What is the writer doing in this paragraph?",
+        choices: [
+          {
+            id: "a",
+            text: "predicting a decline in nocturnal bird populations",
+          },
+          {
+            id: "b",
+            text: "outlining how architects design bird-safe glass facades",
+          },
+          {
+            id: "c",
+            text: "addressing a misconception about where collision risks are concentrated",
+          },
+          {
+            id: "d",
+            text: "comparing autumn and spring migration routes across cities",
+          },
+        ],
+        answerId: "c",
+        hints: [
+          "Notice the contrast introduced by 'Yet' in the second sentence.",
+          "People assume skyscrapers are the main hazard, whereas the writer shows low-rise and residential lighting causes an even greater share.",
+        ],
+        explanation:
+          "C is correct. The writer challenges the common assumption that downtown skyscrapers are the primary threat by showing that ordinary low-rise buildings and house windows cause an even larger share of collisions.",
+      },
+      {
+        id: "rmcq-02",
+        type: "reading-mcq",
+        difficulty: "band-7",
+        skillTag: "Writer's Emphasis",
+        passageTitle: "Mountain Irrigation Networks",
+        passage:
+          "High in semi-arid mountain basins, stone-lined channels have carried glacial meltwater to terraced fields for more than six centuries. What fascinates anthropologists is not merely the stonework itself, but the intricate social code that kept the water flowing through droughts and political upheavals. Village assemblies revised allocation schedules whenever snowpack shrank, rotated maintenance labour among households, and imposed fines on anyone who tapped a canal out of turn. Modern concrete pipelines built without those local rules have frequently fallen into disrepair within a single decade.",
+        evidenceQuote:
+          "Village assemblies revised allocation schedules whenever snowpack shrank, rotated maintenance labour among households, and imposed fines on anyone who tapped a canal out of turn.",
+        prompt:
+          "When discussing mountain irrigation channels, the writer stresses",
+        choices: [
+          {
+            id: "a",
+            text: "how community governance rules sustained the system over centuries.",
+          },
+          {
+            id: "b",
+            text: "why stone-lined canals leak less water than modern concrete pipes.",
+          },
+          {
+            id: "c",
+            text: "the increasing scarcity of glacial meltwater in recent decades.",
+          },
+          {
+            id: "d",
+            text: "how political authorities financed large-scale terraced farming.",
+          },
+        ],
+        answerId: "a",
+        hints: [
+          "Look at the sentence beginning 'What fascinates anthropologists is not merely...'.",
+          "The emphasis is on the 'intricate social code' and local village rules rather than construction materials alone.",
+        ],
+        explanation:
+          "A is correct. The writer explicitly shifts attention away from the stonework to stress the community governance—revised schedules, shared maintenance, and local fines—that kept the channels working for centuries.",
+      },
+      {
+        id: "rmcq-03",
+        type: "reading-mcq",
+        difficulty: "band-8-plus",
+        skillTag: "Rhetorical Example",
+        passageTitle: "Coordination Without Micromanagement",
+        passage:
+          "Management textbooks often assume that complex, time-critical tasks break down unless a supervisor issues step-by-step directives. Experienced practitioners know otherwise. Watch a professional symphony orchestra during a live concerto: although the conductor sets the overall tempo and phrasing, string and wind players constantly adjust intonation, volume, and timing by reading subtle breaths and bow movements from neighbours several metres away. Similar horizontal awareness allows surgical teams and air-traffic crews to respond faster than any strict chain of command could permit.",
+        evidenceQuote:
+          "string and wind players constantly adjust intonation, volume, and timing by reading subtle breaths and bow movements from neighbours several metres away.",
+        prompt:
+          "The writer mentions symphony orchestras to make the point that",
+        choices: [
+          {
+            id: "a",
+            text: "creative professions rely less on discipline than technical industries.",
+          },
+          {
+            id: "b",
+            text: "leaders have little influence once a skilled team begins working.",
+          },
+          {
+            id: "c",
+            text: "physical proximity is essential for preventing workplace mistakes.",
+          },
+          {
+            id: "d",
+            text: "skilled groups can synchronise smoothly through peer cues rather than constant orders.",
+          },
+        ],
+        answerId: "d",
+        hints: [
+          "Check what claim the orchestra example is used to disprove in sentence 1.",
+          "The musicians still have a conductor, so B is too extreme; look for the option about mutual adjustment.",
+        ],
+        explanation:
+          "D is correct. The orchestra illustrates 'horizontal awareness'—skilled performers coordinating dynamically via mutual cues rather than waiting for step-by-step orders. B is a classic IELTS extreme trap because the conductor still sets overall tempo.",
+      },
+      {
+        id: "rmcq-04",
+        type: "reading-mcq",
+        difficulty: "band-8-plus",
+        skillTag: "Phrase Reference",
+        passageTitle: "Reading Ancient Climate From Tree Rings",
+        passage:
+          "Annual growth rings in sub-arctic pines preserve a remarkable archive of past summers, yet interpreting them is far from straightforward. A single narrow ring might reflect a regional cooling trend, or it could merely record a localised insect outbreak, a brief spring frost, or competition from a neighbouring tree's canopy. Only by cross-dating hundreds of timber samples across an entire watershed can climatologists begin sifting out the noise and reconstructing genuine multi-decade temperature shifts.",
+        evidenceQuote:
+          "Only by cross-dating hundreds of timber samples across an entire watershed can climatologists begin sifting out the noise and reconstructing genuine multi-decade temperature shifts.",
+        prompt:
+          "The phrase 'sifting out the noise' refers to the task of",
+        choices: [
+          {
+            id: "a",
+            text: "filtering acoustic interference from automated forest sensors.",
+          },
+          {
+            id: "b",
+            text: "discarding timber samples that are too damaged to measure.",
+          },
+          {
+            id: "c",
+            text: "separating broad climate signals from isolated local disturbances.",
+          },
+          {
+            id: "d",
+            text: "reconciling conflicting historical records kept by early meteorologists.",
+          },
+        ],
+        answerId: "c",
+        hints: [
+          "Read the sentence immediately before 'sifting out the noise' to see what the 'noise' represents.",
+          "An insect outbreak, brief frost, or neighbouring tree are isolated local disturbances.",
+        ],
+        explanation:
+          "C is correct. In context, 'the noise' refers to local, non-climatic disruptions (insects, frost, canopy competition) that must be separated from genuine watershed-wide temperature trends. A is a literal-meaning trap on the word 'noise'.",
+      },
+      {
+        id: "rmcq-05",
+        type: "reading-mcq",
+        difficulty: "foundation",
+        skillTag: "Writer's Purpose",
+        passageTitle: "The Rise of Mycelium Materials",
+        passage:
+          "Beneath forest floors, thread-like fungal roots known as mycelium bind decaying leaves into dense, fibrous mats. Over the past decade, materials engineers have harnessed this biological network to grow an astonishing array of commercial products on agricultural waste. Moulded mycelium cushions now replace polystyrene foam inside electronics packaging; compressed sheets serve as fire-resistant acoustic panels in offices; treated mats mimic supple leather for handbags; and experimental builders are even testing lightweight fungal bricks for interior wall insulation.",
+        evidenceQuote:
+          "materials engineers have harnessed this biological network to grow an astonishing array of commercial products on agricultural waste.",
+        prompt: "What is the writer doing in this paragraph?",
+        choices: [
+          {
+            id: "a",
+            text: "highlighting the range of uses for fungal-based materials",
+          },
+          {
+            id: "b",
+            text: "explaining why fungal bricks are stronger than conventional clay",
+          },
+          {
+            id: "c",
+            text: "describing consumer scepticism towards biodegradable products",
+          },
+          {
+            id: "d",
+            text: "assessing the environmental cost of growing mycelium at scale",
+          },
+        ],
+        answerId: "a",
+        hints: [
+          "Look at the list in the second half of the paragraph: packaging, acoustic panels, handbags, and bricks.",
+          "Why does the writer mention four completely different industries?",
+        ],
+        explanation:
+          "A is correct. By listing packaging, office acoustic panels, leather alternatives, and wall insulation, the writer demonstrates the breadth ('an astonishing array') of applications for mycelium materials.",
+      },
+      {
+        id: "rmcq-06",
+        type: "reading-mcq",
+        difficulty: "band-7",
+        skillTag: "Writer's Evaluation",
+        passageTitle: "Smart-City Sensor Platforms",
+        passage:
+          "Advocates of 'smart-city' infrastructure promise smoother traffic flow and lower energy bills once lampposts, waste bins, and bus stops are fitted with networked sensors. Yet several municipal technology officers have sounded a cautious note. Because most cities lack the engineering staff to build software in-house, they lease turnkey analytics platforms from private contractors. Once a city's transit signals and maintenance logs run inside a vendor's proprietary ecosystem, switching suppliers—or even auditing how automated decisions are reached—can become prohibitively expensive.",
+        evidenceQuote:
+          "Once a city's transit signals and maintenance logs run inside a vendor's proprietary ecosystem, switching suppliers—or even auditing how automated decisions are reached—can become prohibitively expensive.",
+        prompt:
+          "When discussing smart-city sensor networks, the writer",
+        choices: [
+          {
+            id: "a",
+            text: "specifies their probable origins.",
+          },
+          {
+            id: "b",
+            text: "points out a risk involved.",
+          },
+          {
+            id: "c",
+            text: "weighs up their visual pros and cons.",
+          },
+          {
+            id: "d",
+            text: "identifies the cities that adopted them first.",
+          },
+        ],
+        answerId: "b",
+        hints: [
+          "Read from 'Yet several municipal technology officers have sounded a cautious note' to the end.",
+          "Vendor lock-in and high auditing/switching costs represent a hazard or risk.",
+        ],
+        explanation:
+          "B is correct. After briefly citing proponents' promises, the writer highlights a serious risk: cities outsourcing platforms can become trapped in costly proprietary systems they cannot easily audit or leave.",
+      },
+      {
+        id: "rmcq-07",
+        type: "reading-mcq",
+        difficulty: "band-8-plus",
+        skillTag: "Inference & Attitude",
+        passageTitle: "The Trouble With Voluntary Carbon Offsets",
+        passage:
+          "A growing number of airlines and consumer brands now invite customers to tick a box and render their purchase 'carbon neutral' for a few extra dollars. Independent audits of major offset registries, however, have repeatedly found that a large proportion of forestry credits finance the protection of woodland that faced little realistic threat of logging in the first place. Meanwhile, the sponsoring companies continue expanding flights or manufacturing lines as usual, comforted by a spreadsheet entry that looks impressive in annual reports while leaving atmospheric carbon unchanged.",
+        evidenceQuote:
+          "comforted by a spreadsheet entry that looks impressive in annual reports while leaving atmospheric carbon unchanged.",
+        prompt:
+          "The writer suggests that many corporate carbon-neutral pledges may",
+        choices: [
+          {
+            id: "a",
+            text: "have failed to win support from environmentally conscious buyers.",
+          },
+          {
+            id: "b",
+            text: "be too expensive for smaller airlines to administer properly.",
+          },
+          {
+            id: "c",
+            text: "reflect a lack of scientific consensus on how forests store carbon.",
+          },
+          {
+            id: "d",
+            text: "create the appearance of climate action without actually cutting emissions.",
+          },
+        ],
+        answerId: "d",
+        hints: [
+          "Focus on the final sentence: 'looks impressive in annual reports while leaving atmospheric carbon unchanged'.",
+          "Which option paraphrases 'appearance on paper' versus 'no real reduction'?",
+        ],
+        explanation:
+          "D is correct. The writer implies that flawed forestry offsets let firms boast about carbon neutrality on paper ('a spreadsheet entry that looks impressive') while continuing business as usual without reducing real emissions.",
+      },
+      {
+        id: "rmcq-08",
+        type: "reading-mcq",
+        difficulty: "band-7",
+        skillTag: "Overall Message",
+        passageTitle: "Review: The Quiet Architecture of Civic Trust",
+        passage:
+          "In her concluding chapter, urban sociologist Ingrid Lindholm steps back from grand debates over national politics to examine the ordinary places where strangers briefly share space: branch libraries, shaded park benches, neighbourhood bakeries, and community tool sheds. Drawing on twelve years of fieldwork across six European towns, she argues that these unglamorous settings foster casual familiarity across age and income divides long before any formal policy intervention does. Without investing in such everyday meeting grounds, Lindholm concludes, even the best-funded social cohesion programmes struggle to take root.",
+        evidenceQuote:
+          "these unglamorous settings foster casual familiarity across age and income divides long before any formal policy intervention does.",
+        prompt:
+          "What does the reviewer suggest is the overall message of Lindholm's book?",
+        choices: [
+          {
+            id: "a",
+            text: "National governments should transfer all funding to local municipalities.",
+          },
+          {
+            id: "b",
+            text: "Everyday public spaces play a vital, often overlooked role in building community trust.",
+          },
+          {
+            id: "c",
+            text: "European towns preserve historic architecture more effectively than other regions.",
+          },
+          {
+            id: "d",
+            text: "Formal social cohesion programmes rarely deliver any measurable benefits.",
+          },
+        ],
+        answerId: "b",
+        hints: [
+          "Summarise what libraries, park benches, and bakeries do in Lindholm's argument.",
+          "Watch out for extreme claims in A ('all funding') and D ('rarely deliver any benefits').",
+        ],
+        explanation:
+          "B is correct. The reviewer presents Lindholm's core thesis as the indispensable role of ordinary, unglamorous shared spaces in cultivating everyday familiarity and civic trust.",
+      },
+      {
+        id: "rmcq-09",
+        type: "reading-mcq",
+        difficulty: "band-8-plus",
+        skillTag: "Rhetorical Example",
+        passageTitle: "How Infrastructure Rewires Everyday Life",
+        passage:
+          "New technologies rarely leave human routines intact once they scale beyond early enthusiasts. Consider nineteenth-century railway timetables. Until express trains began linking distant cities on tight schedules, almost every market town set its church clocks by local noon, meaning towns a hundred kilometres apart routinely disagreed by several minutes. To prevent collisions and missed connections, rail operators forced the adoption of standardised national time—an administrative convenience that quietly trained generations of citizens to divide work, meals, and leisure into uniform, clock-bound minutes.",
+        evidenceQuote:
+          "an administrative convenience that quietly trained generations of citizens to divide work, meals, and leisure into uniform, clock-bound minutes.",
+        prompt:
+          "The writer mentions nineteenth-century railway timetables to make the point that",
+        choices: [
+          {
+            id: "a",
+            text: "large-scale technical systems can profoundly reshape ordinary daily habits.",
+          },
+          {
+            id: "b",
+            text: "early railway passengers complained frequently about inaccurate church clocks.",
+          },
+          {
+            id: "c",
+            text: "national governments originally invented standardised time to regulate factories.",
+          },
+          {
+            id: "d",
+            text: "rural towns resisted rail expansion because it disrupted traditional market days.",
+          },
+        ],
+        answerId: "a",
+        hints: [
+          "Read the opening topic sentence alongside the final clause about 'uniform, clock-bound minutes'.",
+          "Why did the writer introduce railway timetables right after sentence 1?",
+        ],
+        explanation:
+          "A is correct. The example illustrates the opening claim that scaled technologies transform everyday routines—railway timetables led to standardised time, restructuring how people organised work, meals, and leisure.",
+      },
+      {
+        id: "rmcq-10",
+        type: "reading-mcq",
+        difficulty: "band-7",
+        skillTag: "Writer's Purpose",
+        passageTitle: "Rethinking Childhood Bilingualism",
+        passage:
+          "For much of the twentieth century, educational psychologists warned immigrant families that exposing toddlers to two languages simultaneously would overload developing minds and delay academic progress. That consensus began to crumble once researchers stopped comparing affluent monolingual pupils with under-resourced bilingual children and instead controlled for socioeconomic background. Studies over the past three decades have shown that bilingual children reach core language milestones at the same age as peers while frequently demonstrating stronger attentional control when switching between tasks.",
+        evidenceQuote:
+          "That consensus began to crumble once researchers stopped comparing affluent monolingual pupils with under-resourced bilingual children and instead controlled for socioeconomic background.",
+        prompt: "What is the writer doing in this paragraph?",
+        choices: [
+          {
+            id: "a",
+            text: "outlining aspects of childhood speech that remain poorly understood",
+          },
+          {
+            id: "b",
+            text: "pinpointing a major shift in how experts understand bilingual development",
+          },
+          {
+            id: "c",
+            text: "summarising parents' anxieties about classroom immersion programmes",
+          },
+          {
+            id: "d",
+            text: "comparing the grammar systems of different immigrant languages",
+          },
+        ],
+        answerId: "b",
+        hints: [
+          "Trace the timeline from 'For much of the twentieth century' to 'over the past three decades'.",
+          "The paragraph describes how an old scientific consensus crumbled and was replaced by new findings.",
+        ],
+        explanation:
+          "B is correct. The writer tracks a decisive shift in expert understanding—from earlier warnings of cognitive overload to properly controlled studies showing normal milestones and cognitive flexibility.",
+      },
+      {
+        id: "rmcq-11",
+        type: "reading-mcq",
+        difficulty: "band-8-plus",
+        skillTag: "Phrase Reference",
+        passageTitle: "Re-examining Prehistoric Graves",
+        passage:
+          "When nineteenth-century antiquarians unearthed prehistoric graves containing spears or hunting blades, they almost automatically labelled the skeletons male, while bodies buried beside pottery or weaving tools were catalogued as female. Modern ancient-DNA sequencing and tooth-enamel protein analysis have begun to unravel those assumptions. Across sites from Scandinavia to the Andes, biological analyses have identified numerous women buried with hunting weaponry and men interred with domestic crafts, forcing archaeologists to revisit decades of museum labels.",
+        evidenceQuote:
+          "biological analyses have identified numerous women buried with hunting weaponry and men interred with domestic crafts, forcing archaeologists to revisit decades of museum labels.",
+        prompt:
+          "The phrase 'unravel those assumptions' refers to the task of",
+        choices: [
+          {
+            id: "a",
+            text: "recovering fragile woven textiles preserved inside ancient tombs.",
+          },
+          {
+            id: "b",
+            text: "proving that prehistoric artefacts were traded across continents.",
+          },
+          {
+            id: "c",
+            text: "questioning whether nineteenth-century grave goods were genuine.",
+          },
+          {
+            id: "d",
+            text: "overturning earlier interpretations shaped by rigid gender stereotypes.",
+          },
+        ],
+        answerId: "d",
+        hints: [
+          "Check what 'those assumptions' refers back to in sentence 1.",
+          "Antiquarians assumed weapons = male and pottery/weaving = female; DNA testing overturns that.",
+        ],
+        explanation:
+          "D is correct. 'Those assumptions' refers to the nineteenth-century habit of assigning sex purely from modern gender stereotypes about weapons versus domestic tools, which DNA and protein analysis are overturning.",
+      },
+      {
+        id: "rmcq-12",
+        type: "reading-mcq",
+        difficulty: "foundation",
+        skillTag: "Writer's Suggestion",
+        passageTitle: "The Economics of Open-Access Publishing",
+        passage:
+          "Moving academic journals from subscription paywalls to open-access publishing was hailed as a victory for global knowledge: clinicians, teachers, and independent scholars anywhere with an internet connection can now read newly published studies free of charge. Yet the shift has merely moved the financial gate rather than dismantling it. Many leading open-access journals charge authors several thousand dollars per accepted paper—a fee that wealthy laboratories absorb effortlessly, but one that routinely prices out researchers from lower-income institutions.",
+        evidenceQuote:
+          "Many leading open-access journals charge authors several thousand dollars per accepted paper—a fee that wealthy laboratories absorb effortlessly, but one that routinely prices out researchers from lower-income institutions.",
+        prompt:
+          "What does the writer suggest about open-access academic journals?",
+        choices: [
+          {
+            id: "a",
+            text: "They have eliminated almost all financial inequalities in scientific research.",
+          },
+          {
+            id: "b",
+            text: "They expand free readership while introducing steep cost barriers for many authors.",
+          },
+          {
+            id: "c",
+            text: "They attract fewer submissions from wealthy laboratories than subscription journals.",
+          },
+          {
+            id: "d",
+            text: "They are gradually returning to subscription paywalls to cover editorial costs.",
+          },
+        ],
+        answerId: "b",
+        hints: [
+          "Notice the two-sided structure: sentence 1 gives the benefit for readers; sentences 2–3 give the barrier for authors.",
+          "Look for the option that captures 'moved the financial gate rather than dismantling it'.",
+        ],
+        explanation:
+          "B is correct. The writer acknowledges that open access frees readers from paywalls, yet stresses that high author-processing fees create a new financial barrier for researchers at less wealthy institutions.",
+      },
+      {
+        id: "rmcq-13",
+        type: "reading-mcq",
+        difficulty: "band-7",
+        skillTag: "Writer's Emphasis",
+        passageTitle: "Life Around Deep-Sea Vents",
+        passage:
+          "Before 1977, biology textbooks taught a seemingly unbreakable rule: every complex ecosystem on Earth ultimately ran on solar energy captured by plants or algae. That certainty evaporated when a research submersible descended more than two kilometres to the pitch-black Galapagos Rift and beamed back images of giant tube worms, clams, and blind shrimp clustering around mineral-rich hydrothermal vents. Rather than relying on sunlight, bacteria inside these organisms oxidise hydrogen sulphide from volcanic vents to manufacture nutrients—proving that thriving ecosystems can exist in total darkness.",
+        evidenceQuote:
+          "That certainty evaporated when a research submersible descended more than two kilometres to the pitch-black Galapagos Rift and beamed back images of giant tube worms, clams, and blind shrimp clustering around mineral-rich hydrothermal vents.",
+        prompt:
+          "When discussing deep-sea hydrothermal vents, the writer stresses",
+        choices: [
+          {
+            id: "a",
+            text: "the technical difficulty of designing submersibles for deep dives.",
+          },
+          {
+            id: "b",
+            text: "the commercial potential of harvesting volcanic minerals from the seabed.",
+          },
+          {
+            id: "c",
+            text: "how their discovery overturned a long-standing principle of biology.",
+          },
+          {
+            id: "d",
+            text: "why blind shrimp outnumber clams around the Galapagos Rift.",
+          },
+        ],
+        answerId: "c",
+        hints: [
+          "Look at the opening sentence ('a seemingly unbreakable rule') and the start of sentence 2 ('That certainty evaporated').",
+          "The entire paragraph is framed around disproving the sunlight-only rule of life.",
+        ],
+        explanation:
+          "C is correct. The writer frames the 1977 vent discovery specifically around how chemosynthetic ecosystems disproved the foundational assumption that all complex life depends on sunlight.",
+      },
+      {
+        id: "rmcq-14",
+        type: "reading-mcq",
+        difficulty: "band-8-plus",
+        skillTag: "Writer's Evaluation",
+        passageTitle: "The Limits of Speed-Reading",
+        passage:
+          "Commercial speed-reading courses frequently advertise that clients can triple their reading pace without sacrificing understanding by training their eyes to take in whole paragraphs at a glance. Decades of eye-tracking research, however, point to a stubborn anatomical bottleneck: human vision resolves fine letter detail only within a narrow central zone spanning a few characters. When volunteers are pushed above roughly 450 words per minute on unfamiliar academic prose, they do not absorb full sentences faster—they simply skip larger stretches of text, and their comprehension scores drop sharply.",
+        evidenceQuote:
+          "When volunteers are pushed above roughly 450 words per minute on unfamiliar academic prose, they do not absorb full sentences faster—they simply skip larger stretches of text, and their comprehension scores drop sharply.",
+        prompt: "When discussing speed-reading courses, the writer",
+        choices: [
+          {
+            id: "a",
+            text: "points out a trade-off confirmed by scientific measurement.",
+          },
+          {
+            id: "b",
+            text: "recommends them for students preparing for timed exams.",
+          },
+          {
+            id: "c",
+            text: "specifies how eye-training exercises evolved over recent decades.",
+          },
+          {
+            id: "d",
+            text: "compares their effectiveness on fiction versus scientific articles.",
+          },
+        ],
+        answerId: "a",
+        hints: [
+          "What happens to comprehension scores when speed is pushed above 450 words per minute?",
+          "Higher speed comes directly at the expense of understanding—a classic trade-off confirmed by eye-tracking.",
+        ],
+        explanation:
+          "A is correct. The writer uses eye-tracking evidence to show that pushing speed beyond visual limits causes skipping and sharply lower comprehension—a direct speed-versus-understanding trade-off.",
+      },
+      {
+        id: "rmcq-15",
+        type: "reading-mcq",
+        difficulty: "foundation",
+        skillTag: "Writer's Suggestion",
+        passageTitle: "Hybrid Defences for Rising Coastlines",
+        passage:
+          "For generations, coastal cities answered storm surges by pouring taller concrete seawalls. While hard barriers remain vital around densely built harbours where land is scarce, rigid walls reflect wave energy back onto adjacent beaches, accelerating erosion and requiring expensive repairs whenever sea levels edge upward. Coastal engineers increasingly advocate pairing targeted concrete structures with restored saltmarshes and oyster reefs offshore. These living buffers absorb much of a storm's force before waves ever strike the wall, extending the lifespan of built infrastructure while adapting naturally to gradual water rise.",
+        evidenceQuote:
+          "Coastal engineers increasingly advocate pairing targeted concrete structures with restored saltmarshes and oyster reefs offshore.",
+        prompt: "What does the writer suggest in this paragraph?",
+        choices: [
+          {
+            id: "a",
+            text: "Concrete seawalls should be removed from all major port cities.",
+          },
+          {
+            id: "b",
+            text: "Restored saltmarshes are too fragile to survive severe winter storms.",
+          },
+          {
+            id: "c",
+            text: "Hard coastal barriers have become cheaper to repair as sea levels rise.",
+          },
+          {
+            id: "d",
+            text: "Combining natural ecosystems with built barriers offers more resilient flood protection.",
+          },
+        ],
+        answerId: "d",
+        hints: [
+          "Look at the sentence starting 'Coastal engineers increasingly advocate pairing...'.",
+          "Notice that concrete walls are still described as 'vital around densely built harbours', ruling out A.",
+        ],
+        explanation:
+          "D is correct. The writer does not reject concrete walls outright, but suggests that pairing them with living buffers like saltmarshes and oyster reefs absorbs wave energy and creates longer-lasting coastal protection.",
+      },
+    ],
+  },
 ];

@@ -15,6 +15,7 @@ import { ClozeQuestion } from "@/components/practice/questions/ClozeQuestion";
 import { PunctuationQuestion } from "@/components/practice/questions/PunctuationQuestion";
 import { SentenceCompletionQuestion } from "@/components/practice/questions/SentenceCompletionQuestion";
 import { MatchingHeadingsQuestion } from "@/components/practice/questions/MatchingHeadingsQuestion";
+import { ReadingMcqQuestion } from "@/components/practice/questions/ReadingMcqQuestion";
 import { getCorrectAnswerDisplay } from "@/lib/engine/grade";
 import type { ManagedQuestionItem } from "@/lib/questions-codec";
 
@@ -72,7 +73,7 @@ export function DraftReviewQueue({
   const selectedForPreview =
     q.type === "tfng"
       ? q.answer
-      : q.type === "mcq"
+      : q.type === "mcq" || q.type === "reading-mcq"
       ? q.answerId
       : q.type === "cloze"
       ? q.answer
@@ -157,6 +158,14 @@ export function DraftReviewQueue({
         )}
         {q.type === "matching-headings" && (
           <MatchingHeadingsQuestion
+            question={q}
+            selected={selectedForPreview}
+            isChecked={true}
+            onSelect={noop}
+          />
+        )}
+        {q.type === "reading-mcq" && (
+          <ReadingMcqQuestion
             question={q}
             selected={selectedForPreview}
             isChecked={true}

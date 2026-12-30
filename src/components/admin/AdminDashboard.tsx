@@ -434,6 +434,22 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
         acceptedAnswers,
         evidenceQuote: evidenceQuote.trim() || undefined,
       };
+    } else if (formType === "reading-mcq") {
+      const choices = [
+        { id: "a", text: choiceA.trim() },
+        { id: "b", text: choiceB.trim() },
+        { id: "c", text: choiceC.trim() },
+        { id: "d", text: choiceD.trim() },
+      ].filter((c) => c.text.length > 0);
+      candidate = {
+        ...base,
+        type: "reading-mcq",
+        passageTitle: passageTitle.trim(),
+        passage: passage.trim(),
+        evidenceQuote: evidenceQuote.trim() || undefined,
+        choices,
+        answerId: mcqAnswerId,
+      };
     } else {
       const headings = [
         { id: "i", text: mhHeading1.trim() },
@@ -928,6 +944,7 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
                 <option value="tfng">TFNG / YNNG</option>
                 <option value="sentence-completion">Sentence Completion</option>
                 <option value="matching-headings">Matching Headings</option>
+                <option value="reading-mcq">Reading Multiple Choice</option>
                 <option value="mcq">Multiple Choice (MCQ)</option>
                 <option value="cloze">Fill-in-the-Blank (Cloze)</option>
                 <option value="punctuation">Punctuation Slot</option>
@@ -1069,6 +1086,78 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
                 onChange={(e) => setEvidenceQuote(e.target.value)}
                 className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
               />
+            </div>
+          )}
+
+          {formType === "reading-mcq" && (
+            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+              <input
+                type="text"
+                required
+                placeholder="Passage Title"
+                value={passageTitle}
+                onChange={(e) => setPassageTitle(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              />
+              <textarea
+                required
+                rows={4}
+                placeholder="Short Reading Passage"
+                value={passage}
+                onChange={(e) => setPassage(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              />
+              <input
+                type="text"
+                placeholder="Evidence Quote (optional, must match passage text verbatim)"
+                value={evidenceQuote}
+                onChange={(e) => setEvidenceQuote(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              />
+              <div className="grid gap-3 sm:grid-cols-2">
+                <input
+                  type="text"
+                  required
+                  placeholder="Choice A"
+                  value={choiceA}
+                  onChange={(e) => setChoiceA(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+                <input
+                  type="text"
+                  required
+                  placeholder="Choice B"
+                  value={choiceB}
+                  onChange={(e) => setChoiceB(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+                <input
+                  type="text"
+                  required
+                  placeholder="Choice C"
+                  value={choiceC}
+                  onChange={(e) => setChoiceC(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+                <input
+                  type="text"
+                  required
+                  placeholder="Choice D"
+                  value={choiceD}
+                  onChange={(e) => setChoiceD(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+              </div>
+              <select
+                value={mcqAnswerId}
+                onChange={(e) => setMcqAnswerId(e.target.value)}
+                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              >
+                <option value="a">Correct: A</option>
+                <option value="b">Correct: B</option>
+                <option value="c">Correct: C</option>
+                <option value="d">Correct: D</option>
+              </select>
             </div>
           )}
 

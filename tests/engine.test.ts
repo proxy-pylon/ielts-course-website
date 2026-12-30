@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   checkAnswer,
   formatPunctuatedSentence,
+  getCorrectAnswerDisplay,
   getEvidenceSegments,
 } from "@/lib/engine/grade";
 import {
@@ -62,6 +63,11 @@ describe("grading engine", () => {
     const mh = allQuestions.find((q) => q.type === "matching-headings")!;
     expect(checkAnswer(mh, mh.answerId)).toBe(true);
     expect(checkAnswer(mh, "ix")).toBe(false);
+
+    const rmcq = allQuestions.find((q) => q.type === "reading-mcq")!;
+    expect(checkAnswer(rmcq, rmcq.answerId)).toBe(true);
+    expect(checkAnswer(rmcq, "wrong")).toBe(false);
+    expect(getCorrectAnswerDisplay(rmcq)).toMatch(/^[A-D]\. /);
   });
 
   it("splits passage into highlighted evidence segments", () => {
