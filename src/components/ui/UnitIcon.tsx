@@ -28,8 +28,6 @@ export function UnitIcon({
   accent: UnitMetadata["accent"];
   size?: "sm" | "md" | "lg";
 }) {
-  const boxSize =
-    size === "sm" ? "h-8 w-8" : size === "lg" ? "h-12 w-12" : "h-9 w-9";
   const iconSize =
     size === "sm" ? "h-4 w-4" : size === "lg" ? "h-5 w-5" : "h-4.5 w-4.5";
 
@@ -47,13 +45,9 @@ export function UnitIcon({
       : Library;
 
   return (
-    <div
-      className={cn(
-        "flex shrink-0 items-center justify-center rounded-xl border border-neutral-200/80 bg-neutral-50 text-neutral-700",
-        boxSize
-      )}
-    >
-      <IconComponent className={iconSize} />
-    </div>
+    <IconComponent
+      className={cn("shrink-0 text-neutral-500", iconSize)}
+      strokeWidth={1.75}
+    />
   );
 }

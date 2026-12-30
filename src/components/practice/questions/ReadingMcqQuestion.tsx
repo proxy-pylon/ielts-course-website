@@ -34,17 +34,17 @@ export function ReadingMcqQuestion({
     <div className="grid gap-6 lg:grid-cols-12">
       {/* Left: Reading Passage */}
       <div className="lg:col-span-7">
-        <div className="flex h-full flex-col rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
-          <div className="flex items-center gap-2 border-b border-neutral-100 pb-3 text-xs font-semibold tracking-wide text-neutral-500 uppercase">
-            <BookOpen className="h-4 w-4" />
+        <div className="flex h-full flex-col rounded-xl border border-neutral-200 bg-white p-6 sm:p-7">
+          <div className="flex items-center gap-2 border-b border-neutral-100 pb-3 text-xs font-medium tracking-wide text-neutral-400 uppercase">
+            <BookOpen className="h-3.5 w-3.5" />
             <span>Reading Passage</span>
           </div>
 
-          <h3 className="mt-4 font-serif text-lg font-semibold text-neutral-950 sm:text-xl">
+          <h3 className="mt-5 font-serif text-xl font-semibold text-neutral-950">
             {question.passageTitle}
           </h3>
 
-          <p className="mt-3 font-serif text-[16px] leading-[1.85] text-neutral-800 sm:text-[17px]">
+          <p className="mt-3.5 font-serif text-[17px] leading-[1.85] text-neutral-800">
             {segmentsWithOffsets.map((seg, idx) =>
               seg.highlighted ? (
                 <mark
@@ -82,9 +82,9 @@ export function ReadingMcqQuestion({
       </div>
 
       {/* Right: IELTS Multiple Choice */}
-      <div className="flex flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6 lg:col-span-5">
+      <div className="flex flex-col justify-between rounded-xl border border-neutral-200 bg-white p-6 sm:p-7 lg:col-span-5">
         <div>
-          <p className="text-xs font-semibold tracking-wide text-neutral-500 uppercase">
+          <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
             Choose the correct letter, A, B, C or D.
           </p>
 
@@ -125,7 +125,7 @@ export function ReadingMcqQuestion({
                   disabled={isChecked}
                   onClick={() => onSelect(choice.id)}
                   className={cn(
-                    "flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-all",
+                    "flex w-full items-start gap-3 rounded-lg border p-3.5 text-left transition-all",
                     stateStyle,
                     !isChecked && "cursor-pointer"
                   )}

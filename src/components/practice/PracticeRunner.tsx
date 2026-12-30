@@ -192,16 +192,16 @@ export function PracticeRunner({
   if (showSummary) {
     return (
       <div className="mx-auto max-w-xl px-4 py-12 sm:px-6">
-        <div className="rounded-2xl border border-neutral-200 bg-white p-7 text-center sm:p-9">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-neutral-200 bg-neutral-50 text-neutral-900">
-            <Award className="h-6 w-6" />
+        <div className="rounded-xl border border-neutral-200 bg-white p-7 text-center sm:p-9">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-900">
+            <Award className="h-5 w-5" />
           </div>
-          <h1 className="mt-4 text-xl font-bold text-neutral-950">
+          <h1 className="mt-4 font-serif text-2xl font-semibold text-neutral-950">
             Session Recap
           </h1>
           <p className="mt-1 text-sm text-neutral-500">{title}</p>
 
-          <div className="mt-6 grid grid-cols-3 gap-3 rounded-2xl border border-neutral-200 bg-neutral-50/70 p-4 tabular-nums">
+          <div className="mt-6 grid grid-cols-3 gap-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 tabular-nums">
             <div>
               <p className="text-xs font-medium text-neutral-500">Solved</p>
               <p className="mt-1 text-2xl font-bold text-neutral-950">
@@ -266,7 +266,7 @@ export function PracticeRunner({
             <span>Back</span>
           </Link>
           <div>
-            <h1 className="text-sm font-semibold text-neutral-950 sm:text-base">
+            <h1 className="font-serif text-base font-semibold text-neutral-950 sm:text-lg">
               {title}
             </h1>
             <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500">
@@ -355,7 +355,7 @@ export function PracticeRunner({
 
       {/* Collapsible Tips */}
       {studyTip && showStudyTip && (
-        <div className="mb-5 rounded-2xl border border-neutral-200 bg-neutral-50 p-4">
+        <div className="mb-5 rounded-xl border border-neutral-200 bg-neutral-50 p-4">
           <ul className="space-y-1.5 text-sm text-neutral-700">
             {studyTip.bullets.map((b, i) => (
               <li key={i} className="flex items-start gap-2">
@@ -459,7 +459,7 @@ export function PracticeRunner({
       {isChecked && lastIsCorrect !== null && (
         <div
           className={cn(
-            "mt-5 rounded-2xl border p-5",
+            "mt-5 rounded-xl border p-5",
             contentWidthClass,
             lastIsCorrect
               ? "border-emerald-200 bg-emerald-50/70"
@@ -524,7 +524,7 @@ export function PracticeRunner({
               disabled={!canCheck}
               onClick={handleCheck}
               className={cn(
-                "inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium transition-colors",
+                "inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-colors",
                 canCheck
                   ? "cursor-pointer bg-neutral-900 text-white hover:bg-neutral-800"
                   : "cursor-not-allowed bg-neutral-200 text-neutral-400"
@@ -536,7 +536,7 @@ export function PracticeRunner({
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800"
             >
               <span>
                 {mode === "review" && reviewIndex + 1 >= reviewQueue.length

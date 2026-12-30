@@ -54,15 +54,15 @@ export function TfngQuestion({
         <PassagePane question={question} showEvidence={isChecked} />
       </div>
 
-      <div className="flex flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6 lg:col-span-5">
+      <div className="flex flex-col justify-between rounded-xl border border-neutral-200 bg-white p-6 sm:p-7 lg:col-span-5">
         <div>
-          <p className="text-xs font-semibold tracking-wide text-neutral-500 uppercase">
+          <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
             {question.mode === "tfng"
               ? "Does this statement agree with the passage?"
               : "Does this statement agree with the writer's views?"}
           </p>
 
-          <blockquote className="mt-3 rounded-xl border-l-3 border-neutral-900 bg-neutral-50 px-4 py-3.5 text-base font-medium leading-relaxed text-neutral-950">
+          <blockquote className="mt-4 border-l-2 border-neutral-900 pl-4 text-base font-medium leading-relaxed text-neutral-950">
             {question.prompt}
           </blockquote>
 
@@ -95,7 +95,7 @@ export function TfngQuestion({
                   disabled={isChecked}
                   onClick={() => onSelect(opt.value)}
                   className={cn(
-                    "flex w-full items-start justify-between gap-3 rounded-xl border p-3.5 text-left transition-all",
+                    "flex w-full items-start justify-between gap-3 rounded-lg border p-3.5 text-left transition-all",
                     stateStyle,
                     !isChecked && "cursor-pointer"
                   )}

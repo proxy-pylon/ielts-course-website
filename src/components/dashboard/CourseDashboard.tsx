@@ -2,14 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BookMarked,
-  ChevronDown,
-  Infinity as InfinityIcon,
-  RotateCcw,
-  Trash2,
-} from "lucide-react";
+import { ArrowRight, ChevronDown, Trash2 } from "lucide-react";
 import { useProgress } from "@/hooks/use-progress";
 import {
   getAccuracyPercent,
@@ -45,14 +38,14 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
       : units.filter((u) => u.slug === activeFilter);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       {/* Editorial Minimalist Header */}
-      <section className="mb-7 flex flex-col gap-4 border-b border-neutral-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <section className="mb-8 flex flex-col gap-4 border-b border-neutral-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-neutral-950 sm:text-[26px]">
+          <h1 className="font-serif text-3xl font-semibold tracking-tight text-neutral-950">
             IELTS Practice
           </h1>
-          <p className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-neutral-500 tabular-nums sm:text-sm">
+          <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-neutral-500 tabular-nums sm:text-sm">
             <span>
               <strong className="font-semibold text-neutral-900">
                 {totalAnswered}
@@ -80,26 +73,25 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
           {missedCount > 0 && (
             <Link
               href="/review"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 bg-white px-3.5 py-2 text-sm font-medium text-neutral-800 transition-colors hover:border-neutral-400 hover:bg-neutral-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3.5 py-2 text-sm font-medium text-neutral-800 transition-colors hover:border-neutral-400 hover:text-neutral-950"
             >
-              <RotateCcw className="h-3.5 w-3.5 text-neutral-500" />
               <span>Review Missed ({missedCount})</span>
             </Link>
           )}
 
           <Link
             href="/practice/all"
-            className="inline-flex items-center gap-2 rounded-xl bg-neutral-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
           >
-            <InfinityIcon className="h-4 w-4" />
             <span>Start Mixed Practice</span>
+            <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
       </section>
 
       {/* 6-Pillar Filter Tabs */}
       <div
-        className="mb-5 flex items-center gap-1.5 overflow-x-auto pb-1"
+        className="mb-6 flex items-center gap-1.5 overflow-x-auto pb-1"
         role="tablist"
         aria-label="Filter by IELTS category"
       >
@@ -109,10 +101,10 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
           aria-selected={activeFilter === "all"}
           onClick={() => setActiveFilter("all")}
           className={cn(
-            "shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors sm:text-sm",
+            "shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm",
             activeFilter === "all"
               ? "bg-neutral-900 text-white"
-              : "border border-neutral-200 bg-white text-neutral-600 hover:border-neutral-300 hover:text-neutral-950"
+              : "text-neutral-500 hover:bg-neutral-200/60 hover:text-neutral-950"
           )}
         >
           All
@@ -125,10 +117,10 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
             aria-selected={activeFilter === unit.slug}
             onClick={() => setActiveFilter(unit.slug)}
             className={cn(
-              "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors sm:text-sm",
+              "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm",
               activeFilter === unit.slug
                 ? "bg-neutral-900 text-white"
-                : "border border-neutral-200 bg-white text-neutral-600 hover:border-neutral-300 hover:text-neutral-950"
+                : "text-neutral-500 hover:bg-neutral-200/60 hover:text-neutral-950"
             )}
           >
             <span>{unit.shortTitle}</span>
@@ -148,7 +140,7 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
       </div>
 
       {/* Skill Categories */}
-      <section aria-label="Practice Categories" className="space-y-4">
+      <section aria-label="Practice Categories" className="space-y-5">
         {visibleUnits.map((unit) => {
           const unitLessons = lessons.filter((l) => l.unitSlug === unit.slug);
           const isComingSoon =
@@ -161,15 +153,15 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
             return (
               <article
                 key={unit.slug}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-dashed border-neutral-200 bg-white/60 px-5 py-4 sm:px-6"
+                className="flex items-center justify-between gap-3 rounded-xl border border-dashed border-neutral-200 bg-white/60 px-5 py-4 sm:px-6"
               >
-                <div className="flex items-center gap-3.5 opacity-60">
+                <div className="flex items-center gap-3 opacity-55">
                   <UnitIcon icon={unit.icon} accent={unit.accent} size="md" />
-                  <h2 className="text-base font-semibold text-neutral-700 sm:text-lg">
+                  <h2 className="font-serif text-lg font-semibold text-neutral-700">
                     {unit.title}
                   </h2>
                 </div>
-                <span className="rounded-full border border-neutral-200 bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-500">
+                <span className="text-xs font-medium text-neutral-400">
                   Coming soon
                 </span>
               </article>
@@ -179,28 +171,27 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
           return (
             <article
               key={unit.slug}
-              className="overflow-hidden rounded-2xl border border-neutral-200 bg-white"
+              className="overflow-hidden rounded-xl border border-neutral-200 bg-white"
             >
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-100 px-5 py-4 sm:px-6">
-                <div className="flex items-center gap-3.5">
+                <div className="flex items-center gap-3">
                   <UnitIcon icon={unit.icon} accent={unit.accent} size="md" />
-                  <div>
-                    <h2 className="text-base font-semibold text-neutral-950 sm:text-lg">
+                  <div className="flex flex-wrap items-baseline gap-x-2.5">
+                    <h2 className="font-serif text-lg font-semibold text-neutral-950">
                       {unit.title}
                     </h2>
                     {stats.answered > 0 && (
-                      <p className="text-xs text-neutral-500 tabular-nums">
+                      <span className="text-xs text-neutral-400 tabular-nums">
                         {stats.answered} solved
-                        {stats.accuracy !== null &&
-                          ` · ${stats.accuracy}% accuracy`}
-                      </p>
+                        {stats.accuracy !== null && ` · ${stats.accuracy}%`}
+                      </span>
                     )}
                   </div>
                 </div>
 
                 <Link
                   href={`/practice/${unit.slug}`}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-neutral-900 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-neutral-700 sm:text-sm"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-900 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-neutral-700"
                 >
                   <span>Practice All</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -221,15 +212,18 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
 
                   return (
                     <div key={lesson.slug}>
-                      <div className="flex items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-neutral-50/80 sm:px-6">
-                        <span className="truncate text-sm font-medium text-neutral-800 sm:text-[15px]">
+                      <div className="group flex items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-neutral-50 sm:px-6">
+                        <Link
+                          href={`/practice/${lesson.unitSlug}/${lesson.slug}`}
+                          className="min-w-0 flex-1 truncate text-sm font-medium text-neutral-800 transition-colors group-hover:text-neutral-950 sm:text-[15px]"
+                        >
                           {lesson.title}
-                        </span>
+                        </Link>
 
-                        <div className="flex shrink-0 items-center gap-2">
+                        <div className="flex shrink-0 items-center gap-4">
                           {recent && (
                             <span
-                              className="mr-1 text-xs font-semibold text-neutral-700 tabular-nums"
+                              className="text-xs font-semibold text-neutral-700 tabular-nums"
                               title={`Accuracy over your most recent ${recent.count} ${
                                 recent.count === 1 ? "answer" : "answers"
                               }`}
@@ -248,13 +242,12 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
                               setOpenTipKey(tipOpen ? null : rowKey)
                             }
                             className={cn(
-                              "inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors",
+                              "inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-1 text-xs font-medium transition-colors",
                               tipOpen
-                                ? "border-neutral-900 bg-neutral-900 text-white"
-                                : "border-neutral-200 bg-white text-neutral-600 hover:border-neutral-400 hover:text-neutral-950"
+                                ? "bg-neutral-900 text-white"
+                                : "text-neutral-400 hover:text-neutral-900"
                             )}
                           >
-                            <BookMarked className="h-3.5 w-3.5" />
                             <span>Tips</span>
                             <ChevronDown
                               className={cn(
@@ -266,20 +259,20 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
 
                           <Link
                             href={`/practice/${lesson.unitSlug}/${lesson.slug}`}
-                            className="inline-flex items-center gap-1 rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium text-neutral-800 transition-colors hover:border-neutral-900 hover:bg-neutral-900 hover:text-white"
+                            className="inline-flex items-center gap-1 text-xs font-medium text-neutral-500 transition-colors hover:text-neutral-950 group-hover:text-neutral-950"
                           >
                             <span>Practice</span>
-                            <ArrowRight className="h-3 w-3" />
+                            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                           </Link>
                         </div>
                       </div>
 
                       {tipOpen && (
-                        <div className="border-t border-neutral-100 bg-neutral-50/80 px-5 py-3.5 sm:px-6">
-                          <ul className="space-y-1.5 text-sm text-neutral-600">
+                        <div className="border-t border-neutral-100 bg-neutral-50/70 px-5 py-3.5 sm:px-6">
+                          <ul className="space-y-1.5 text-sm leading-relaxed text-neutral-600">
                             {lesson.studyTip.bullets.map((bullet, i) => (
-                              <li key={i} className="flex items-start gap-2">
-                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-neutral-400" />
+                              <li key={i} className="flex items-start gap-2.5">
+                                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-neutral-400" />
                                 <span>{bullet}</span>
                               </li>
                             ))}
@@ -296,7 +289,7 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
       </section>
 
       {isLoaded && totalAnswered > 0 && (
-        <div className="mt-6 flex justify-end">
+        <div className="mt-8 flex justify-end">
           <button
             type="button"
             onClick={() => {
@@ -308,7 +301,7 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
                 resetProgress();
               }
             }}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-700"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium text-neutral-400 transition-colors hover:text-neutral-700"
           >
             <Trash2 className="h-3.5 w-3.5" />
             <span>Reset stats</span>

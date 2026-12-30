@@ -34,11 +34,13 @@ export function ClozeQuestion({
     .trim();
 
   return (
-    <div className="mx-auto max-w-3xl rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8">
-      <p className="text-sm font-medium text-neutral-500">{question.prompt}</p>
+    <div className="mx-auto max-w-3xl rounded-xl border border-neutral-200 bg-white p-6 sm:p-8">
+      <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
+        {question.prompt}
+      </p>
 
       {/* Live-filled sentence preview */}
-      <div className="mt-4 rounded-xl border border-neutral-200/80 bg-neutral-50 p-5 sm:p-6">
+      <div className="mt-4 border-b border-neutral-100 pb-6">
         <p className="font-serif text-lg leading-[1.9] text-neutral-950 sm:text-xl">
           {question.beforeBlank && (
             <span>
@@ -139,7 +141,7 @@ export function ClozeQuestion({
               disabled={isChecked}
               onClick={() => onSelect(opt)}
               className={cn(
-                "flex items-center justify-between gap-2 rounded-xl border px-4 py-3.5 text-left text-sm font-semibold transition-all sm:text-base",
+                "flex items-center justify-between gap-2 rounded-lg border px-4 py-3.5 text-left text-sm font-medium transition-all sm:text-base",
                 stateStyle,
                 !isChecked && "cursor-pointer"
               )}

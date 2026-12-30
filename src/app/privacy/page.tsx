@@ -18,8 +18,8 @@ export default function PrivacyPage() {
         <span>Back to skills</span>
       </Link>
 
-      <article className="mt-5 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8">
-        <h1 className="text-2xl font-bold tracking-tight text-neutral-950">
+      <article className="mt-5 rounded-xl border border-neutral-200 bg-white p-7 sm:p-9">
+        <h1 className="font-serif text-3xl font-semibold tracking-tight text-neutral-950">
           Privacy Policy
         </h1>
         <p className="mt-1 text-xs text-neutral-500">

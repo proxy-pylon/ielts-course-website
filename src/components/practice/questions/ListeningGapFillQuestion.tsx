@@ -140,10 +140,10 @@ export function ListeningGapFillQuestion({
       />
 
       {/* Audio Player Card */}
-      <div className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
+      <div className="rounded-xl border border-neutral-200 bg-white p-5 sm:p-6">
         <div className="flex items-center justify-between gap-2 border-b border-neutral-100 pb-3">
-          <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-neutral-500 uppercase">
-            <Headphones className="h-4 w-4" />
+          <div className="flex items-center gap-2 text-xs font-medium tracking-wide text-neutral-400 uppercase">
+            <Headphones className="h-3.5 w-3.5" />
             <span>Listening Audio</span>
           </div>
           <button
@@ -211,8 +211,8 @@ export function ListeningGapFillQuestion({
       </div>
 
       {/* IELTS Form Completion Card */}
-      <div className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
-        <p className="text-xs font-semibold tracking-wide text-neutral-500 uppercase">
+      <div className="rounded-xl border border-neutral-200 bg-white p-6 sm:p-7">
+        <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
           {question.prompt}
         </p>
         <p className="mt-1.5 text-sm leading-snug text-neutral-600">
@@ -223,11 +223,11 @@ export function ListeningGapFillQuestion({
           for your answer.
         </p>
 
-        <div className="mt-4 overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50/70">
-          <div className="border-b border-neutral-200/80 bg-white px-4 py-2.5 text-sm font-semibold text-neutral-950">
+        <div className="mt-5 border-t border-neutral-100 pt-5">
+          <p className="font-serif text-base font-semibold text-neutral-950">
             {question.contextTitle}
-          </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-5 text-base text-neutral-950 sm:px-5">
+          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-base text-neutral-950">
             <span className="min-w-32 text-sm font-medium text-neutral-600">
               {question.fieldLabel}
             </span>
@@ -287,9 +287,9 @@ export function ListeningGapFillQuestion({
 
       {/* Post-Check Audio Transcript */}
       {isChecked && (
-        <div className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
-          <div className="flex items-center gap-2 border-b border-neutral-100 pb-3 text-xs font-semibold tracking-wide text-neutral-500 uppercase">
-            <Volume2 className="h-4 w-4 text-neutral-500" />
+        <div className="rounded-xl border border-neutral-200 bg-white p-6 sm:p-7">
+          <div className="flex items-center gap-2 border-b border-neutral-100 pb-3 text-xs font-medium tracking-wide text-neutral-400 uppercase">
+            <Volume2 className="h-3.5 w-3.5 text-neutral-400" />
             <span>Audio Transcript</span>
           </div>
           <div className="mt-3 whitespace-pre-line font-serif text-[15px] leading-[1.85] text-neutral-800 sm:text-[16px]">

@@ -19,10 +19,10 @@ export function McqQuestion({
   onSelect,
 }: McqQuestionProps) {
   return (
-    <div className="mx-auto max-w-3xl rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8">
+    <div className="mx-auto max-w-3xl rounded-xl border border-neutral-200 bg-white p-6 sm:p-8">
       {question.context && (
-        <div className="mb-5 rounded-xl border border-neutral-200/80 bg-neutral-50 p-4 sm:p-5">
-          <p className="font-serif text-base leading-relaxed text-neutral-800 sm:text-lg">
+        <div className="mb-5 border-b border-neutral-100 pb-5">
+          <p className="font-serif text-[17px] leading-[1.8] text-neutral-800 sm:text-lg">
             <MineableText
               text={question.context}
               sourceTitle={question.skillTag}
@@ -62,7 +62,7 @@ export function McqQuestion({
               disabled={isChecked}
               onClick={() => onSelect(choice.id)}
               className={cn(
-                "flex w-full items-start gap-3.5 rounded-xl border p-4 text-left transition-all",
+                "flex w-full items-start gap-3.5 rounded-lg border p-4 text-left transition-all",
                 stateStyle,
                 !isChecked && "cursor-pointer"
               )}

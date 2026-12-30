@@ -294,7 +294,7 @@ export function WordBankClient() {
                 setFlipped((f) => !f);
               }
             }}
-            className="cursor-pointer overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-colors hover:border-neutral-400"
+            className="cursor-pointer overflow-hidden rounded-xl border border-neutral-200 bg-white transition-colors hover:border-neutral-400"
           >
             {/* Locked Top Half: Context Sentence */}
             <div className="p-6 sm:p-9">
@@ -359,7 +359,7 @@ export function WordBankClient() {
             <button
               type="button"
               onClick={handlePrev}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-700 hover:border-neutral-400 hover:text-neutral-950"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Prev</span>
@@ -368,7 +368,7 @@ export function WordBankClient() {
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-700 hover:border-neutral-400 hover:text-neutral-950"
             >
               <span>Next</span>
               <ArrowRight className="h-4 w-4" />

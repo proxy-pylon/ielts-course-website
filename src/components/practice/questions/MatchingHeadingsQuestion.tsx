@@ -32,18 +32,18 @@ export function MatchingHeadingsQuestion({
     <div className="grid gap-6 lg:grid-cols-12">
       {/* Left: Paragraph */}
       <div className="lg:col-span-7">
-        <div className="flex h-full flex-col rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
+        <div className="flex h-full flex-col rounded-xl border border-neutral-200 bg-white p-6 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-100 pb-3">
-            <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-neutral-500 uppercase">
-              <BookOpen className="h-4 w-4" />
+            <div className="flex items-center gap-2 text-xs font-medium tracking-wide text-neutral-400 uppercase">
+              <BookOpen className="h-3.5 w-3.5" />
               <span>{question.passageTitle}</span>
             </div>
-            <span className="rounded-full bg-neutral-100 px-2.5 py-0.5 text-[11px] font-medium text-neutral-600">
+            <span className="text-[11px] font-medium text-neutral-400">
               {question.paragraphLabel}
             </span>
           </div>
 
-          <p className="mt-4 font-serif text-[16px] leading-[1.85] text-neutral-800 sm:text-[17px]">
+          <p className="mt-5 font-serif text-[17px] leading-[1.85] text-neutral-800">
             {segmentsWithOffsets.map((seg, idx) =>
               seg.highlighted ? (
                 <mark
@@ -81,9 +81,9 @@ export function MatchingHeadingsQuestion({
       </div>
 
       {/* Right: List of Headings */}
-      <div className="flex flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6 lg:col-span-5">
+      <div className="flex flex-col justify-between rounded-xl border border-neutral-200 bg-white p-6 sm:p-7 lg:col-span-5">
         <div>
-          <p className="text-xs font-semibold tracking-wide text-neutral-500 uppercase">
+          <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
             {question.prompt}
           </p>
 
@@ -120,7 +120,7 @@ export function MatchingHeadingsQuestion({
                   disabled={isChecked}
                   onClick={() => onSelect(heading.id)}
                   className={cn(
-                    "flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-all",
+                    "flex w-full items-start gap-3 rounded-lg border p-3.5 text-left transition-all",
                     stateStyle,
                     !isChecked && "cursor-pointer"
                   )}
