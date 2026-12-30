@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, Trash2 } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { useProgress } from "@/hooks/use-progress";
 import {
   getAccuracyPercent,
@@ -22,6 +22,7 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
   const { progress, isLoaded, resetProgress } = useProgress();
   const [activeFilter, setActiveFilter] = useState<"all" | UnitSlug>("all");
   const [openTipKey, setOpenTipKey] = useState<string | null>(null);
+  const [confirmResetOpen, setConfirmResetOpen] = useState(false);
 
   const totalAnswered = isLoaded ? progress.attempts.length : 0;
   const overallAccuracy = isLoaded
@@ -65,6 +66,18 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
               </strong>{" "}
               streak
             </span>
+            {isLoaded && totalAnswered > 0 && (
+              <>
+                <span className="text-neutral-300 dark:text-neutral-700">·</span>
+                <button
+                  type="button"
+                  onClick={() => setConfirmResetOpen(true)}
+                  className="cursor-pointer font-medium text-neutral-400 underline-offset-4 transition-colors hover:text-neutral-800 hover:underline dark:text-neutral-500 dark:hover:text-neutral-200"
+                >
+                  Reset
+                </button>
+              </>
+            )}
           </p>
         </div>
 
@@ -281,24 +294,48 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
         })}
       </section>
 
-      {isLoaded && totalAnswered > 0 && (
-        <div className="mt-8 flex justify-end">
-          <button
-            type="button"
-            onClick={() => {
-              if (
-                window.confirm(
-                  "Reset all saved practice history and stats?"
-                )
-              ) {
-                resetProgress();
-              }
-            }}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium text-neutral-400 transition-colors hover:text-neutral-700 dark:text-neutral-500 dark:hover:text-neutral-300"
+      {confirmResetOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-[2px]"
+          onClick={() => setConfirmResetOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="reset-stats-title"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-sm rounded-xl border border-neutral-200 bg-white p-6 shadow-xl dark:border-neutral-800 dark:bg-[#141414]"
           >
-            <Trash2 className="h-3.5 w-3.5" />
-            <span>Reset stats</span>
-          </button>
+            <h2
+              id="reset-stats-title"
+              className="font-serif text-lg font-semibold text-neutral-950 dark:text-white"
+            >
+              Reset all practice stats?
+            </h2>
+            <p className="mt-2 font-sans text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+              This permanently clears your solved count, accuracy, streak, and
+              missed questions. Your Word Bank flashcards will not be affected.
+            </p>
+            <div className="mt-5 flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setConfirmResetOpen(false)}
+                className="cursor-pointer rounded-lg border border-neutral-200 bg-white px-3.5 py-2 text-xs font-medium text-neutral-700 hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-white"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  resetProgress();
+                  setConfirmResetOpen(false);
+                }}
+                className="cursor-pointer rounded-lg bg-neutral-900 px-3.5 py-2 text-xs font-medium text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
+              >
+                Reset stats
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

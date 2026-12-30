@@ -496,57 +496,53 @@ export function PracticeRunner({
       {/* Inline Action Row */}
       <div
         className={cn(
-          "mt-4 flex items-center justify-between gap-3",
+          "mt-4 flex items-center justify-end gap-3",
           contentWidthClass
         )}
       >
-        <div>
-          {!isChecked && hintsShown < currentQuestion.hints.length && (
-            <button
-              type="button"
-              onClick={() => setHintsShown((h) => h + 1)}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium text-neutral-500 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white"
-            >
-              <Lightbulb className="h-3.5 w-3.5" />
-              <span>
-                {hintsShown === 0
-                  ? `Hint (1/${currentQuestion.hints.length})`
-                  : `Next hint (${hintsShown + 1}/${currentQuestion.hints.length})`}
-              </span>
-            </button>
-          )}
-        </div>
+        {!isChecked && hintsShown < currentQuestion.hints.length && (
+          <button
+            type="button"
+            onClick={() => setHintsShown((h) => h + 1)}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white"
+          >
+            <Lightbulb className="h-3.5 w-3.5" />
+            <span>
+              {hintsShown === 0
+                ? `Hint (1/${currentQuestion.hints.length})`
+                : `Next hint (${hintsShown + 1}/${currentQuestion.hints.length})`}
+            </span>
+          </button>
+        )}
 
-        <div className="flex items-center gap-3">
-          {!isChecked ? (
-            <button
-              type="button"
-              disabled={!canCheck}
-              onClick={handleCheck}
-              className={cn(
-                "inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-colors",
-                canCheck
-                  ? "cursor-pointer bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
-                  : "cursor-not-allowed bg-neutral-200 text-neutral-400 dark:bg-neutral-800 dark:text-neutral-600"
-              )}
-            >
-              <span>Check Answer</span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={handleNext}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
-            >
-              <span>
-                {mode === "review" && reviewIndex + 1 >= reviewQueue.length
-                  ? "Finish Review"
-                  : "Next Question"}
-              </span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          )}
-        </div>
+        {!isChecked ? (
+          <button
+            type="button"
+            disabled={!canCheck}
+            onClick={handleCheck}
+            className={cn(
+              "inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-colors",
+              canCheck
+                ? "cursor-pointer bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
+                : "cursor-not-allowed bg-neutral-200 text-neutral-400 dark:bg-neutral-800 dark:text-neutral-600"
+            )}
+          >
+            <span>Check Answer</span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={handleNext}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
+          >
+            <span>
+              {mode === "review" && reviewIndex + 1 >= reviewQueue.length
+                ? "Finish Review"
+                : "Next Question"}
+            </span>
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        )}
       </div>
     </div>
   );
