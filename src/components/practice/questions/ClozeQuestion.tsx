@@ -41,7 +41,7 @@ export function ClozeQuestion({
 
       {/* Live-filled sentence preview */}
       <div className="mt-4 border-b border-neutral-100 pb-6">
-        <p className="font-serif text-lg leading-[1.9] text-neutral-950 sm:text-xl">
+        <p className="text-base leading-[1.9] text-neutral-950 sm:text-lg">
           {question.beforeBlank && (
             <span>
               <MineableText

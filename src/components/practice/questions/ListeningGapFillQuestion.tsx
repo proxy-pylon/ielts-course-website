@@ -224,14 +224,14 @@ export function ListeningGapFillQuestion({
         </p>
 
         <div className="mt-5 border-t border-neutral-100 pt-5">
-          <p className="font-serif text-base font-semibold text-neutral-950">
+          <p className="text-base font-semibold text-neutral-950">
             {question.contextTitle}
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-base text-neutral-950">
             <span className="min-w-32 text-sm font-medium text-neutral-600">
               {question.fieldLabel}
             </span>
-            <div className="flex flex-wrap items-center gap-1.5 font-serif text-base sm:text-lg">
+            <div className="flex flex-wrap items-center gap-1.5 text-base">
               {question.beforeBlank && <span>{question.beforeBlank}</span>}
               <input
                 type="text"
@@ -292,7 +292,7 @@ export function ListeningGapFillQuestion({
             <Volume2 className="h-3.5 w-3.5 text-neutral-400" />
             <span>Audio Transcript</span>
           </div>
-          <div className="mt-3 whitespace-pre-line font-serif text-[15px] leading-[1.85] text-neutral-800 sm:text-[16px]">
+          <div className="mt-3 whitespace-pre-line text-[15px] leading-[1.8] text-neutral-800">
             {segmentsWithOffsets.map((seg, idx) =>
               seg.highlighted ? (
                 <mark

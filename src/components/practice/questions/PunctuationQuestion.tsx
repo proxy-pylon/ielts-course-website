@@ -39,7 +39,7 @@ export function PunctuationQuestion({
 
       {/* Interactive live sentence preview */}
       <div className="mt-4 border-b border-neutral-100 pb-6">
-        <p className="font-serif text-lg leading-[1.95] text-neutral-950 sm:text-xl">
+        <p className="text-base leading-[1.95] text-neutral-950 sm:text-lg">
           <span>
             <MineableText
               text={question.beforeSlot}

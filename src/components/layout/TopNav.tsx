@@ -69,7 +69,7 @@ export function TopNav() {
             >
               <span>Review</span>
               {missedCount > 0 && (
-                <span className="text-xs font-medium text-neutral-400 tabular-nums">
+                <span className="font-sans text-xs font-medium text-neutral-400 tabular-nums">
                   {missedCount}
                 </span>
               )}
@@ -81,7 +81,7 @@ export function TopNav() {
             >
               <span>Word Bank</span>
               {vocabCount > 0 && (
-                <span className="text-xs font-medium text-neutral-400 tabular-nums">
+                <span className="font-sans text-xs font-medium text-neutral-400 tabular-nums">
                   {vocabCount}
                 </span>
               )}

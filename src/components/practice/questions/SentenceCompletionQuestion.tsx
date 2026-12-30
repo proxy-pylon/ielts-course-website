@@ -42,11 +42,11 @@ export function SentenceCompletionQuestion({
             </div>
           </div>
 
-          <h3 className="mt-5 font-serif text-xl font-semibold text-neutral-950">
+          <h3 className="mt-5 text-lg font-semibold text-neutral-950 sm:text-xl">
             {question.passageTitle}
           </h3>
 
-          <p className="mt-3.5 font-serif text-[17px] leading-[1.85] text-neutral-800">
+          <p className="mt-3.5 text-[15.5px] leading-[1.8] text-neutral-800 sm:text-[16px]">
             {segmentsWithOffsets.map((seg, idx) =>
               seg.highlighted ? (
                 <mark
@@ -90,7 +90,7 @@ export function SentenceCompletionQuestion({
           </p>
 
           <div className="mt-5 border-t border-neutral-100 pt-5">
-            <p className="font-serif text-base leading-[2.1] text-neutral-950 sm:text-lg">
+            <p className="text-base leading-[2.1] text-neutral-950">
               {question.beforeBlank && <span>{question.beforeBlank} </span>}
               <input
                 type="text"

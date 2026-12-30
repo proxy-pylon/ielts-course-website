@@ -22,7 +22,7 @@ export function McqQuestion({
     <div className="mx-auto max-w-3xl rounded-xl border border-neutral-200 bg-white p-6 sm:p-8">
       {question.context && (
         <div className="mb-5 border-b border-neutral-100 pb-5">
-          <p className="font-serif text-[17px] leading-[1.8] text-neutral-800 sm:text-lg">
+          <p className="text-base leading-[1.75] text-neutral-800 sm:text-[17px]">
             <MineableText
               text={question.context}
               sourceTitle={question.skillTag}

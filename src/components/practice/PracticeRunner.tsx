@@ -201,7 +201,7 @@ export function PracticeRunner({
           </h1>
           <p className="mt-1 text-sm text-neutral-500">{title}</p>
 
-          <div className="mt-6 grid grid-cols-3 gap-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 tabular-nums">
+          <div className="mt-6 grid grid-cols-3 gap-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 font-sans tabular-nums">
             <div>
               <p className="text-xs font-medium text-neutral-500">Solved</p>
               <p className="mt-1 text-2xl font-bold text-neutral-950">
@@ -269,7 +269,7 @@ export function PracticeRunner({
             <h1 className="font-serif text-base font-semibold text-neutral-950 sm:text-lg">
               {title}
             </h1>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500">
+            <div className="flex flex-wrap items-center gap-2 font-sans text-xs text-neutral-500">
               <span className="font-medium text-neutral-600">
                 {currentQuestion.skillTag}
               </span>
@@ -312,7 +312,7 @@ export function PracticeRunner({
             </button>
           )}
 
-          <div className="flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-700 tabular-nums">
+          <div className="flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1 font-sans text-xs font-medium text-neutral-700 tabular-nums">
             {mode === "review" ? (
               <span>
                 {reviewIndex + 1} / {reviewQueue.length}
@@ -367,8 +367,8 @@ export function PracticeRunner({
         </div>
       )}
 
-      {/* Question Renderer */}
-      <div>
+      {/* Question Renderer (IELTS-style crisp sans-serif) */}
+      <div className="font-sans">
         {currentQuestion.type === "tfng" && (
           <TfngQuestion
             question={currentQuestion}
@@ -459,7 +459,7 @@ export function PracticeRunner({
       {isChecked && lastIsCorrect !== null && (
         <div
           className={cn(
-            "mt-5 rounded-xl border p-5",
+            "mt-5 rounded-xl border p-5 font-sans",
             contentWidthClass,
             lastIsCorrect
               ? "border-emerald-200 bg-emerald-50/70"

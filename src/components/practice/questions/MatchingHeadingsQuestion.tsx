@@ -43,7 +43,7 @@ export function MatchingHeadingsQuestion({
             </span>
           </div>
 
-          <p className="mt-5 font-serif text-[17px] leading-[1.85] text-neutral-800">
+          <p className="mt-5 text-[15.5px] leading-[1.8] text-neutral-800 sm:text-[16px]">
             {segmentsWithOffsets.map((seg, idx) =>
               seg.highlighted ? (
                 <mark

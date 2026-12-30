@@ -31,7 +31,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${sourceSerif.variable}`}>
-      <body className="flex min-h-screen flex-col bg-[#fafafa] font-sans text-neutral-900 antialiased">
+      <body className="flex min-h-screen flex-col bg-[#fafafa] font-serif text-neutral-900 antialiased">
         <AppProvider>
           <VocabProvider>
             <TopNav />

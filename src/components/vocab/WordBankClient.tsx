@@ -294,7 +294,7 @@ export function WordBankClient() {
                 setFlipped((f) => !f);
               }
             }}
-            className="cursor-pointer overflow-hidden rounded-xl border border-neutral-200 bg-white transition-colors hover:border-neutral-400"
+            className="cursor-pointer overflow-hidden rounded-xl border border-neutral-200 bg-white font-sans transition-colors hover:border-neutral-400"
           >
             {/* Locked Top Half: Context Sentence */}
             <div className="p-6 sm:p-9">
@@ -304,7 +304,7 @@ export function WordBankClient() {
                 </p>
               )}
 
-              <p className="text-center font-serif text-lg leading-[1.85] text-neutral-950 sm:text-xl">
+              <p className="text-center text-lg leading-[1.8] text-neutral-950 sm:text-xl">
                 {highlightWordInSentence(
                   currentCard.sentence,
                   currentCard.word
@@ -521,7 +521,7 @@ export function WordBankClient() {
                     )}
                   </div>
                   <p className="mt-1 text-sm text-slate-700">{card.meaning}</p>
-                  <p className="mt-1.5 font-serif text-xs leading-relaxed text-slate-500">
+                  <p className="mt-1.5 font-sans text-xs leading-relaxed text-slate-500">
                     {highlightWordInSentence(card.sentence, card.word).map(
                       (seg, i) =>
                         seg.highlighted ? (

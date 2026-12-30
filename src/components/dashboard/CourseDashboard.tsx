@@ -45,7 +45,7 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
           <h1 className="font-serif text-3xl font-semibold tracking-tight text-neutral-950">
             IELTS Practice
           </h1>
-          <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-neutral-500 tabular-nums sm:text-sm">
+          <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-sans text-xs font-medium text-neutral-500 tabular-nums sm:text-sm">
             <span>
               <strong className="font-semibold text-neutral-900">
                 {totalAnswered}
@@ -181,7 +181,7 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
                       {unit.title}
                     </h2>
                     {stats.answered > 0 && (
-                      <span className="text-xs text-neutral-400 tabular-nums">
+                      <span className="font-sans text-xs text-neutral-400 tabular-nums">
                         {stats.answered} solved
                         {stats.accuracy !== null && ` · ${stats.accuracy}%`}
                       </span>
@@ -223,7 +223,7 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
                         <div className="flex shrink-0 items-center gap-4">
                           {recent && (
                             <span
-                              className="text-xs font-semibold text-neutral-700 tabular-nums"
+                              className="font-sans text-xs font-semibold text-neutral-700 tabular-nums"
                               title={`Accuracy over your most recent ${recent.count} ${
                                 recent.count === 1 ? "answer" : "answers"
                               }`}
