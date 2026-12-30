@@ -1,17 +1,10 @@
-import {
-  PracticeRunner,
-  type PracticeItem,
-} from "@/components/practice/PracticeRunner";
-import { getAllLessons } from "@/lib/content-loader";
+import { PracticeRunner } from "@/components/practice/PracticeRunner";
+import { loadPracticeItems } from "@/lib/questions-db";
 
-export default function PracticeAllPage() {
-  const items: PracticeItem[] = getAllLessons().flatMap((lesson) =>
-    lesson.questions.map((question) => ({
-      question,
-      unitSlug: lesson.unitSlug,
-      lessonSlug: lesson.slug,
-    }))
-  );
+export const dynamic = "force-dynamic";
+
+export default async function PracticeAllPage() {
+  const items = await loadPracticeItems();
 
   return (
     <PracticeRunner

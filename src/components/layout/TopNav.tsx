@@ -11,8 +11,10 @@ import {
   LogIn,
   LogOut,
   RotateCcw,
+  Shield,
 } from "lucide-react";
 import { useProgress } from "@/hooks/use-progress";
+import { isAdminEmail } from "@/lib/auth/admin";
 import { getMissedQuestionIds } from "@/lib/engine/mastery";
 import { cn } from "@/lib/utils";
 
@@ -30,6 +32,7 @@ export function TopNav() {
   const missedCount = isLoaded
     ? getMissedQuestionIds(progress.attempts).length
     : 0;
+  const showAdmin = isAdminEmail(user?.email);
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur">
@@ -89,6 +92,21 @@ export function TopNav() {
               </span>
             )}
           </Link>
+
+          {showAdmin && (
+            <Link
+              href="/admin"
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors",
+                pathname === "/admin"
+                  ? "bg-blue-50 text-blue-700"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+              )}
+            >
+              <Shield className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Admin</span>
+            </Link>
+          )}
 
           <div
             className="hidden items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 md:inline-flex"

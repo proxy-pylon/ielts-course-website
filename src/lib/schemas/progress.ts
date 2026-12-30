@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { UnitSlugSchema } from "./content";
+import { NormalizedUnitSlugSchema } from "./content";
 
 export const MasteryLevelSchema = z.enum([
   "not-started",
@@ -12,7 +12,7 @@ export const MasteryLevelSchema = z.enum([
 export const QuestionAttemptSchema = z.object({
   questionId: z.string().min(1),
   lessonSlug: z.string().min(1),
-  unitSlug: UnitSlugSchema,
+  unitSlug: NormalizedUnitSlugSchema,
   isCorrect: z.boolean(),
   usedHint: z.boolean(),
   answeredAt: z.string().min(1),
@@ -20,7 +20,7 @@ export const QuestionAttemptSchema = z.object({
 
 export const LessonProgressSchema = z.object({
   lessonSlug: z.string().min(1),
-  unitSlug: UnitSlugSchema,
+  unitSlug: NormalizedUnitSlugSchema,
   mastery: MasteryLevelSchema,
   bestScore: z.number().min(0).max(100).default(0),
   attemptsCount: z.number().int().nonnegative().default(0),

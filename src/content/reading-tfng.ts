@@ -3,7 +3,7 @@ import type { Lesson } from "@/types";
 export const readingTfngLessons: Lesson[] = [
   {
     slug: "tfng-factual-traps",
-    unitSlug: "reading-tfng",
+    unitSlug: "reading",
     title: "True / False / Not Given",
     studyTip: {
       title: "How to beat TFNG traps",
@@ -185,7 +185,7 @@ export const readingTfngLessons: Lesson[] = [
   },
   {
     slug: "ynng-writer-views",
-    unitSlug: "reading-tfng",
+    unitSlug: "reading",
     title: "Yes / No / Not Given",
     studyTip: {
       title: "Spotting the writer's voice",

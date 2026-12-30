@@ -1,15 +1,9 @@
 import { ReviewClient } from "@/components/practice/ReviewClient";
-import { getAllLessons } from "@/lib/content-loader";
-import type { PracticeItem } from "@/components/practice/PracticeRunner";
+import { loadPracticeItems } from "@/lib/questions-db";
 
-export default function ReviewPage() {
-  const allItems: PracticeItem[] = getAllLessons().flatMap((lesson) =>
-    lesson.questions.map((question) => ({
-      question,
-      unitSlug: lesson.unitSlug,
-      lessonSlug: lesson.slug,
-    }))
-  );
+export const dynamic = "force-dynamic";
 
+export default async function ReviewPage() {
+  const allItems = await loadPracticeItems();
   return <ReviewClient allItems={allItems} />;
 }

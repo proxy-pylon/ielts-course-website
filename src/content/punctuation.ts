@@ -3,7 +3,7 @@ import type { Lesson } from "@/types";
 export const punctuationLessons: Lesson[] = [
   {
     slug: "commas-and-splices",
-    unitSlug: "punctuation",
+    unitSlug: "grammar",
     title: "Commas & Comma Splices",
     studyTip: {
       title: "Three high-impact comma rules",
@@ -183,7 +183,7 @@ export const punctuationLessons: Lesson[] = [
   },
   {
     slug: "semicolons-colons-apostrophes",
-    unitSlug: "punctuation",
+    unitSlug: "grammar",
     title: "Semicolons, Colons & Apostrophes",
     studyTip: {
       title: "Colon, semicolon & apostrophe essentials",

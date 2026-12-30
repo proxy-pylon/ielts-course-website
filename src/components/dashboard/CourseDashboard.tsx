@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -18,7 +19,7 @@ import {
 } from "@/lib/engine/mastery";
 import { UnitIcon } from "@/components/ui/UnitIcon";
 import { cn } from "@/lib/utils";
-import type { Lesson, UnitMetadata } from "@/types";
+import type { Lesson, UnitMetadata, UnitSlug } from "@/types";
 
 interface CourseDashboardProps {
   units: UnitMetadata[];
@@ -27,6 +28,7 @@ interface CourseDashboardProps {
 
 export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
   const { progress, isLoaded, resetProgress } = useProgress();
+  const [activeFilter, setActiveFilter] = useState<"all" | UnitSlug>("all");
 
   const totalAnswered = isLoaded ? progress.attempts.length : 0;
   const overallAccuracy = isLoaded
@@ -36,10 +38,15 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
     ? getMissedQuestionIds(progress.attempts).length
     : 0;
 
+  const visibleUnits =
+    activeFilter === "all"
+      ? units
+      : units.filter((u) => u.slug === activeFilter);
+
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       {/* Compact Top Bar */}
-      <section className="mb-7 flex flex-col gap-5 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <section className="mb-6 flex flex-col gap-5 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div>
           <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
             IELTS Practice
@@ -99,13 +106,81 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
         </div>
       </section>
 
+      {/* 6-Pillar Filter Tabs */}
+      <div
+        className="mb-5 flex items-center gap-1.5 overflow-x-auto pb-1"
+        role="tablist"
+        aria-label="Filter by IELTS category"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeFilter === "all"}
+          onClick={() => setActiveFilter("all")}
+          className={cn(
+            "shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors sm:text-sm",
+            activeFilter === "all"
+              ? "bg-slate-900 text-white"
+              : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+          )}
+        >
+          All
+        </button>
+        {units.map((unit) => (
+          <button
+            key={unit.slug}
+            type="button"
+            role="tab"
+            aria-selected={activeFilter === unit.slug}
+            onClick={() => setActiveFilter(unit.slug)}
+            className={cn(
+              "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors sm:text-sm",
+              activeFilter === unit.slug
+                ? "bg-slate-900 text-white"
+                : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+            )}
+          >
+            <span>{unit.shortTitle}</span>
+            {unit.comingSoon && (
+              <span
+                className={cn(
+                  "h-1.5 w-1.5 rounded-full",
+                  activeFilter === unit.slug ? "bg-slate-400" : "bg-slate-300"
+                )}
+                aria-hidden="true"
+              />
+            )}
+          </button>
+        ))}
+      </div>
+
       {/* Skill Categories */}
       <section aria-label="Practice Categories" className="space-y-4">
-        {units.map((unit) => {
+        {visibleUnits.map((unit) => {
           const unitLessons = lessons.filter((l) => l.unitSlug === unit.slug);
+          const isComingSoon = Boolean(unit.comingSoon) || unitLessons.length === 0;
           const stats = isLoaded
             ? getUnitStats(unit.slug, progress.attempts)
             : { answered: 0, accuracy: null };
+
+          if (isComingSoon) {
+            return (
+              <article
+                key={unit.slug}
+                className="flex items-center justify-between gap-3 rounded-2xl border border-dashed border-slate-200 bg-white/70 px-5 py-4 sm:px-6"
+              >
+                <div className="flex items-center gap-3.5 opacity-75">
+                  <UnitIcon icon={unit.icon} accent={unit.accent} size="md" />
+                  <h2 className="text-base font-bold text-slate-700 sm:text-lg">
+                    {unit.title}
+                  </h2>
+                </div>
+                <span className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">
+                  Coming soon
+                </span>
+              </article>
+            );
+          }
 
           return (
             <article
@@ -206,7 +281,7 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
             onClick={() => {
               if (
                 window.confirm(
-                  "Reset all locally saved practice history and stats?"
+                  "Reset all saved practice history and stats?"
                 )
               ) {
                 resetProgress();

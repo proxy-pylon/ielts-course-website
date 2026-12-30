@@ -1,12 +1,32 @@
 import { z } from "zod";
 
 export const UnitSlugSchema = z.enum([
-  "reading-tfng",
+  "listening",
+  "reading",
+  "writing",
+  "speaking",
   "grammar",
-  "punctuation",
-  "linking-words",
   "vocabulary",
 ]);
+
+const LEGACY_UNIT_SLUG_MAP: Record<string, z.infer<typeof UnitSlugSchema>> = {
+  "reading-tfng": "reading",
+  "linking-words": "writing",
+  punctuation: "grammar",
+};
+
+export function normalizeUnitSlug(
+  raw: string
+): z.infer<typeof UnitSlugSchema> | null {
+  const mapped = LEGACY_UNIT_SLUG_MAP[raw] ?? raw;
+  const parsed = UnitSlugSchema.safeParse(mapped);
+  return parsed.success ? parsed.data : null;
+}
+
+export const NormalizedUnitSlugSchema = z.preprocess(
+  (val) => (typeof val === "string" ? LEGACY_UNIT_SLUG_MAP[val] ?? val : val),
+  UnitSlugSchema
+);
 
 export const DifficultySchema = z.enum(["foundation", "band-7", "band-8-plus"]);
 
@@ -140,6 +160,14 @@ export const UnitMetadataSchema = z.object({
   slug: UnitSlugSchema,
   title: z.string().min(1),
   shortTitle: z.string().min(1),
-  accent: z.enum(["blue", "emerald", "amber", "violet", "rose"]),
-  icon: z.enum(["book-open", "sparkles", "quote", "link-2", "library"]),
+  accent: z.enum(["blue", "emerald", "amber", "violet", "rose", "sky"]),
+  icon: z.enum([
+    "headphones",
+    "book-open",
+    "pen-tool",
+    "mic",
+    "sparkles",
+    "library",
+  ]),
+  comingSoon: z.boolean().optional(),
 });

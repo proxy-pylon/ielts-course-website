@@ -15,6 +15,12 @@ import { pickNextEndlessItem, type PracticeItem } from "@/lib/engine/selector";
 import { mergeGuestProgress } from "@/lib/storage/remote-repo";
 import { buildLessonsMapFromAttempts } from "@/lib/storage/supabase-repo";
 import { generateGoogleNoncePair } from "@/lib/auth/google-nonce";
+import { isAdminEmail } from "@/lib/auth/admin";
+import {
+  parseQuestionRows,
+  toQuestionRow,
+  validateBulkImportJson,
+} from "@/lib/questions-codec";
 import { getAllLessons } from "@/lib/content-loader";
 import type { QuestionAttempt, UserProgressState } from "@/types";
 
@@ -264,5 +270,38 @@ describe("endless selector & progress stats", () => {
     expect(rawNonce).toMatch(/^[0-9a-f]{64}$/);
     expect(hashedNonce).toMatch(/^[0-9a-f]{64}$/);
     expect(hashedNonce).not.toBe(rawNonce);
+  });
+
+  it("checks admin email case-insensitively", () => {
+    expect(isAdminEmail("adil.akimshe@gmail.com")).toBe(true);
+    expect(isAdminEmail(" ADIL.AKIMSHE@GMAIL.COM ")).toBe(true);
+    expect(isAdminEmail("student@example.com")).toBe(false);
+    expect(isAdminEmail(null)).toBe(false);
+  });
+
+  it("round-trips PracticeItems through Supabase rows and validates bulk JSON imports", () => {
+    const firstLesson = getAllLessons()[0];
+    const item: PracticeItem = {
+      unitSlug: firstLesson.unitSlug,
+      lessonSlug: firstLesson.slug,
+      question: firstLesson.questions[0],
+    };
+
+    const row = toQuestionRow(item);
+    const parsedBack = parseQuestionRows([row]);
+    expect(parsedBack).toHaveLength(1);
+    expect(parsedBack[0].question.id).toBe(item.question.id);
+
+    const bulk = validateBulkImportJson(
+      JSON.stringify([
+        { ...item.question, id: "bulk-test-01" },
+        { id: "broken-01", type: "mcq" },
+      ]),
+      item.unitSlug,
+      item.lessonSlug
+    );
+    expect(bulk.valid).toHaveLength(1);
+    expect(bulk.valid[0].question.id).toBe("bulk-test-01");
+    expect(bulk.errors).toHaveLength(1);
   });
 });

@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { UnitSlugSchema } from "@/lib/schemas/content";
+import { normalizeUnitSlug } from "@/lib/schemas/content";
 import { calculateRollingSkillLevel } from "@/lib/engine/mastery";
 import {
   createEmptyProgressState,
@@ -87,11 +87,11 @@ export async function fetchRemoteProgress(
   const rows = ((attemptsRes.data ?? []) as AttemptRow[]).reverse();
   const attempts: QuestionAttempt[] = [];
   for (const row of rows) {
-    const parsedUnit = UnitSlugSchema.safeParse(row.unit_slug);
-    if (!parsedUnit.success) continue;
+    const unitSlug = normalizeUnitSlug(row.unit_slug);
+    if (!unitSlug) continue;
     attempts.push({
       questionId: row.question_id,
-      unitSlug: parsedUnit.data,
+      unitSlug,
       lessonSlug: row.lesson_slug,
       isCorrect: row.is_correct,
       usedHint: row.used_hint,

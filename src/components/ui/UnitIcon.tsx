@@ -1,8 +1,9 @@
 import {
   BookOpen,
+  Headphones,
   Library,
-  Link2,
-  Quote,
+  Mic,
+  PenTool,
   Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -12,6 +13,12 @@ const ACCENT_STYLES: Record<
   UnitMetadata["accent"],
   { bg: string; text: string; ring: string; bar: string }
 > = {
+  sky: {
+    bg: "bg-sky-50",
+    text: "text-sky-700",
+    ring: "ring-sky-100",
+    bar: "bg-sky-600",
+  },
   blue: {
     bg: "bg-blue-50",
     text: "text-blue-700",
@@ -64,14 +71,16 @@ export function UnitIcon({
     size === "sm" ? "h-4 w-4" : size === "lg" ? "h-6 w-6" : "h-5 w-5";
 
   const IconComponent =
-    icon === "book-open"
+    icon === "headphones"
+      ? Headphones
+      : icon === "book-open"
       ? BookOpen
+      : icon === "pen-tool"
+      ? PenTool
+      : icon === "mic"
+      ? Mic
       : icon === "sparkles"
       ? Sparkles
-      : icon === "quote"
-      ? Quote
-      : icon === "link-2"
-      ? Link2
       : Library;
 
   return (

@@ -1,21 +1,25 @@
 import { describe, expect, it } from "vitest";
 import { getAllLessons, getAllUnits } from "@/lib/content-loader";
+import { normalizeUnitSlug } from "@/lib/schemas/content";
 
-describe("IELTS drill content integrity", () => {
-  it("loads all 5 curriculum units with valid metadata", () => {
+describe("IELTS content integrity", () => {
+  it("loads all 6 IELTS curriculum pillars with valid metadata", () => {
     const units = getAllUnits();
     expect(units.map((u) => u.slug)).toEqual([
-      "reading-tfng",
+      "listening",
+      "reading",
+      "writing",
+      "speaking",
       "grammar",
-      "punctuation",
-      "linking-words",
       "vocabulary",
     ]);
+    expect(units.find((u) => u.slug === "listening")?.comingSoon).toBe(true);
+    expect(units.find((u) => u.slug === "speaking")?.comingSoon).toBe(true);
   });
 
   it("validates every lesson and ensures unique question IDs across the entire bank", () => {
     const lessons = getAllLessons();
-    expect(lessons.length).toBeGreaterThanOrEqual(10);
+    expect(lessons.length).toBeGreaterThanOrEqual(12);
 
     const seenIds = new Set<string>();
     const seenLessonKeys = new Set<string>();
@@ -32,12 +36,20 @@ describe("IELTS drill content integrity", () => {
     }
   });
 
-  it("ensures every unit has at least one lesson", () => {
-    const units = getAllUnits();
+  it("ensures every active unit has at least one lesson", () => {
+    const units = getAllUnits().filter((u) => !u.comingSoon);
     const lessons = getAllLessons();
     for (const unit of units) {
       const unitLessons = lessons.filter((l) => l.unitSlug === unit.slug);
       expect(unitLessons.length).toBeGreaterThan(0);
     }
+  });
+
+  it("normalizes legacy unit slugs to preserve existing saved attempts", () => {
+    expect(normalizeUnitSlug("reading-tfng")).toBe("reading");
+    expect(normalizeUnitSlug("linking-words")).toBe("writing");
+    expect(normalizeUnitSlug("punctuation")).toBe("grammar");
+    expect(normalizeUnitSlug("vocabulary")).toBe("vocabulary");
+    expect(normalizeUnitSlug("unknown-unit")).toBeNull();
   });
 });

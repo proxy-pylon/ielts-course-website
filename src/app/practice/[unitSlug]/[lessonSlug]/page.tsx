@@ -1,16 +1,9 @@
 import { notFound } from "next/navigation";
-import {
-  PracticeRunner,
-  type PracticeItem,
-} from "@/components/practice/PracticeRunner";
-import { getAllLessons, getLesson, getUnitBySlug } from "@/lib/content-loader";
+import { PracticeRunner } from "@/components/practice/PracticeRunner";
+import { getLesson, getUnitBySlug } from "@/lib/content-loader";
+import { loadPracticeItems } from "@/lib/questions-db";
 
-export function generateStaticParams() {
-  return getAllLessons().map((lesson) => ({
-    unitSlug: lesson.unitSlug,
-    lessonSlug: lesson.slug,
-  }));
-}
+export const dynamic = "force-dynamic";
 
 export default async function PracticeLessonPage({
   params,
@@ -23,11 +16,10 @@ export default async function PracticeLessonPage({
 
   if (!unit || !lesson) notFound();
 
-  const items: PracticeItem[] = lesson.questions.map((question) => ({
-    question,
+  const items = await loadPracticeItems({
     unitSlug: lesson.unitSlug,
     lessonSlug: lesson.slug,
-  }));
+  });
 
   return (
     <PracticeRunner

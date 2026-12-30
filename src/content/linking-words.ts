@@ -3,8 +3,8 @@ import type { Lesson } from "@/types";
 export const linkingWordsLessons: Lesson[] = [
   {
     slug: "contrast-and-concession",
-    unitSlug: "linking-words",
-    title: "Contrast & Concession",
+    unitSlug: "writing",
+    title: "Linking Words: Contrast & Concession",
     studyTip: {
       title: "Meaning + Grammar = Band 8 Cohesion",
       bullets: [
@@ -159,8 +159,8 @@ export const linkingWordsLessons: Lesson[] = [
   },
   {
     slug: "cause-effect-addition",
-    unitSlug: "linking-words",
-    title: "Cause, Effect & Addition",
+    unitSlug: "writing",
+    title: "Linking Words: Cause, Effect & Addition",
     studyTip: {
       title: "Choosing cause vs. effect linkers",
       bullets: [
@@ -298,6 +298,179 @@ export const linkingWordsLessons: Lesson[] = [
         ],
         explanation:
           "'For instance' introduces a specific example supporting a broader statement.",
+      },
+    ],
+  },
+  {
+    slug: "formal-academic-register",
+    unitSlug: "writing",
+    title: "Formal Academic Register",
+    studyTip: {
+      title: "Keeping IELTS Writing Task 2 formal",
+      bullets: [
+        "Avoid casual phrasing ('a lot of', 'kids', 'get rid of', 'huge problem') in Academic Writing—use precise formal equivalents ('numerous', 'children', 'eliminate', 'pressing issue').",
+        "Avoid contractions ('don't', 'can't') and overly emotional/absolute claims ('everyone knows', 'totally useless').",
+        "Use cautious academic hedging ('tends to', 'may contribute to', 'is widely regarded as') when stating generalisations.",
+      ],
+    },
+    questions: [
+      {
+        id: "writ-01",
+        type: "mcq",
+        difficulty: "foundation",
+        skillTag: "Academic Register",
+        prompt:
+          "Which sentence has the most appropriate formal tone for an IELTS Writing Task 2 essay?",
+        choices: [
+          {
+            id: "a",
+            text: "A lot of big cities have tons of traffic because folks don't want to ride slow buses.",
+          },
+          {
+            id: "b",
+            text: "Many major cities experience severe congestion because commuters are reluctant to rely on infrequent bus services.",
+          },
+          {
+            id: "c",
+            text: "Big cities get totally jammed up since nobody likes waiting around for buses.",
+          },
+          {
+            id: "d",
+            text: "Traffic is super bad in most cities as buses aren't great.",
+          },
+        ],
+        answerId: "b",
+        hints: [
+          "Eliminate contractions ('don't', 'aren't') and casual words ('tons of', 'folks', 'totally jammed', 'super bad').",
+        ],
+        explanation:
+          "Option B uses precise, objective academic vocabulary ('severe congestion', 'commuters are reluctant', 'infrequent') without slang or contractions.",
+      },
+      {
+        id: "writ-02",
+        type: "cloze",
+        difficulty: "foundation",
+        skillTag: "Formal Verb Choice",
+        prompt:
+          "Replace the informal phrase 'get rid of' with a precise formal verb.",
+        beforeBlank:
+          "Several European municipalities have introduced deposit schemes to",
+        afterBlank:
+          "single-use plastic bottles from public parks.",
+        options: ["eliminate", "dump", "kick out", "clear off"],
+        answer: "eliminate",
+        hints: [
+          "Pick the standard academic verb meaning 'remove completely'.",
+        ],
+        explanation:
+          "'Eliminate' is the formal academic equivalent of 'get rid of'.",
+      },
+      {
+        id: "writ-03",
+        type: "mcq",
+        difficulty: "band-7",
+        skillTag: "Academic Hedging",
+        prompt:
+          "Which sentence expresses a cautious, well-hedged academic claim rather than an overgeneralisation?",
+        choices: [
+          {
+            id: "a",
+            text: "Social media always destroys teenagers' concentration and ruins every student's grades.",
+          },
+          {
+            id: "b",
+            text: "Excessive late-night screen use can impair adolescents' attention spans and may negatively affect academic performance.",
+          },
+          {
+            id: "c",
+            text: "Everyone knows smartphones are completely bad for young people's brains.",
+          },
+          {
+            id: "d",
+            text: "Teenagers never study properly anymore because of phones.",
+          },
+        ],
+        answerId: "b",
+        hints: [
+          "Watch out for extreme words like 'always', 'every', 'never', and 'everyone knows'.",
+        ],
+        explanation:
+          "Option B uses appropriate academic hedging ('can impair', 'may negatively affect') and specifies 'excessive late-night screen use' instead of sweeping absolutes.",
+      },
+      {
+        id: "writ-04",
+        type: "cloze",
+        difficulty: "band-7",
+        skillTag: "Formal Noun Phrase",
+        prompt:
+          "Choose the most formal academic phrase to complete this Task 1 overview.",
+        beforeBlank:
+          "Between 2005 and 2020, renewable electricity generation experienced",
+        afterBlank:
+          ", rising from 12 percent to nearly 45 percent of national output.",
+        options: [
+          "a substantial increase",
+          "a really big jump",
+          "lots of growth",
+          "a super fast climb",
+        ],
+        answer: "a substantial increase",
+        hints: [
+          "In IELTS Writing Task 1, pair formal adjectives ('substantial', 'marked', 'gradual') with nouns ('increase', 'decline').",
+        ],
+        explanation:
+          "'A substantial increase' matches the formal analytical tone expected in IELTS Academic Writing Task 1.",
+      },
+      {
+        id: "writ-05",
+        type: "mcq",
+        difficulty: "band-8-plus",
+        skillTag: "Objective Framing",
+        prompt:
+          "Which opening sentence introduces a balanced Task 2 debate most objectively?",
+        choices: [
+          {
+            id: "a",
+            text: "I think people who oppose congestion charges are totally wrong and selfish.",
+          },
+          {
+            id: "b",
+            text: "Whether urban congestion charges represent an effective policy tool remains a subject of considerable debate.",
+          },
+          {
+            id: "c",
+            text: "Nowadays, congestion charges are a hot topic that everybody argues about all the time.",
+          },
+          {
+            id: "d",
+            text: "Let's talk about why cities put fees on drivers entering downtown.",
+          },
+        ],
+        answerId: "b",
+        hints: [
+          "Avoid conversational openers ('Let's talk about'), clichés ('hot topic'), and emotional attacks ('totally wrong and selfish').",
+        ],
+        explanation:
+          "Option B frames the issue neutrally and concisely using formal noun-clause syntax ('Whether ... remains a subject of considerable debate').",
+      },
+      {
+        id: "writ-06",
+        type: "cloze",
+        difficulty: "band-7",
+        skillTag: "Formal Quantifier",
+        prompt:
+          "Select the formal alternative to 'a lot of' before an uncountable noun.",
+        beforeBlank:
+          "Constructing high-speed rail corridors requires",
+        afterBlank:
+          "public investment before ticket revenue covers operating costs.",
+        options: ["considerable", "tons of", "a bunch of", "plenty"],
+        answer: "considerable",
+        hints: [
+          "Notice there is no 'of' after the blank, and 'investment' is uncountable.",
+        ],
+        explanation:
+          "'Considerable public investment' is concise, grammatical, and formal (whereas 'plenty' requires 'of', and 'tons of'/'a bunch of' are informal).",
       },
     ],
   },

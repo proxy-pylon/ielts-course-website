@@ -74,3 +74,48 @@ drop policy if exists "Users can delete own stats" on public.user_stats;
 create policy "Users can delete own stats"
   on public.user_stats for delete
   using (auth.uid() = user_id);
+
+-- =====================================================================
+-- Question Bank (publicly readable; only admin email can insert/edit/delete)
+-- =====================================================================
+
+create table if not exists public.questions (
+  id text primary key,
+  unit_slug text not null,
+  lesson_slug text not null,
+  type text not null,
+  difficulty text not null,
+  payload jsonb not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists questions_unit_lesson_idx
+  on public.questions (unit_slug, lesson_slug);
+
+alter table public.questions enable row level security;
+
+grant usage on schema public to anon, authenticated;
+grant select on public.questions to anon, authenticated;
+grant insert, update, delete on public.questions to authenticated;
+
+drop policy if exists "Anyone can read questions" on public.questions;
+create policy "Anyone can read questions"
+  on public.questions for select
+  using (true);
+
+drop policy if exists "Admin can insert questions" on public.questions;
+create policy "Admin can insert questions"
+  on public.questions for insert
+  with check (lower(coalesce(auth.jwt() ->> 'email', '')) = 'adil.akimshe@gmail.com');
+
+drop policy if exists "Admin can update questions" on public.questions;
+create policy "Admin can update questions"
+  on public.questions for update
+  using (lower(coalesce(auth.jwt() ->> 'email', '')) = 'adil.akimshe@gmail.com')
+  with check (lower(coalesce(auth.jwt() ->> 'email', '')) = 'adil.akimshe@gmail.com');
+
+drop policy if exists "Admin can delete questions" on public.questions;
+create policy "Admin can delete questions"
+  on public.questions for delete
+  using (lower(coalesce(auth.jwt() ->> 'email', '')) = 'adil.akimshe@gmail.com');
