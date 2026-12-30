@@ -103,7 +103,7 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
 
       {/* 6-Pillar Filter Tabs */}
       <div
-        className="mb-6 flex items-center gap-1.5 overflow-x-auto pb-1"
+        className="mb-6 flex flex-wrap items-center gap-1.5"
         role="tablist"
         aria-label="Filter by IELTS category"
       >
