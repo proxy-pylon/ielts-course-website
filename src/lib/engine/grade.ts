@@ -18,7 +18,8 @@ export function checkAnswer(question: Question, userAnswer: string): boolean {
       return userAnswer.trim() === question.answer.trim();
     case "punctuation":
       return userAnswer === question.answer;
-    case "sentence-completion": {
+    case "sentence-completion":
+    case "listening-gapfill": {
       const normalized = normalizeTextAnswer(userAnswer);
       if (!normalized) return false;
       return question.acceptedAnswers.some(
@@ -47,6 +48,7 @@ export function getCorrectAnswerDisplay(question: Question): string {
       return opt ? opt.label : question.answer;
     }
     case "sentence-completion":
+    case "listening-gapfill":
       return question.acceptedAnswers[0];
     case "matching-headings": {
       const heading = question.headings.find((h) => h.id === question.answerId);

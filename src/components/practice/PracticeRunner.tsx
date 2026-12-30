@@ -31,6 +31,7 @@ import { PunctuationQuestion } from "./questions/PunctuationQuestion";
 import { SentenceCompletionQuestion } from "./questions/SentenceCompletionQuestion";
 import { MatchingHeadingsQuestion } from "./questions/MatchingHeadingsQuestion";
 import { ReadingMcqQuestion } from "./questions/ReadingMcqQuestion";
+import { ListeningGapFillQuestion } from "./questions/ListeningGapFillQuestion";
 import { cn } from "@/lib/utils";
 import type { Lesson, Question } from "@/types";
 
@@ -102,7 +103,8 @@ export function PracticeRunner({
   const canCheck =
     selectedAnswer !== null &&
     !isChecked &&
-    (currentQuestion?.type !== "sentence-completion" ||
+    ((currentQuestion?.type !== "sentence-completion" &&
+      currentQuestion?.type !== "listening-gapfill") ||
       selectedAnswer.trim().length > 0);
 
   const handleCheck = useCallback(() => {
@@ -414,6 +416,14 @@ export function PracticeRunner({
             selected={selectedAnswer ?? ""}
             isChecked={isChecked}
             onSelect={(val) => setSelectedAnswer(val)}
+          />
+        )}
+        {currentQuestion.type === "listening-gapfill" && (
+          <ListeningGapFillQuestion
+            question={currentQuestion}
+            value={selectedAnswer ?? ""}
+            isChecked={isChecked}
+            onChange={(val) => setSelectedAnswer(val)}
           />
         )}
       </div>

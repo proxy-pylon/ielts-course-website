@@ -73,12 +73,16 @@ export function QuestionEditorModal({
       : "a"
   );
   const [beforeBlank, setBeforeBlank] = useState(
-    item.question.type === "cloze" || item.question.type === "sentence-completion"
+    item.question.type === "cloze" ||
+      item.question.type === "sentence-completion" ||
+      item.question.type === "listening-gapfill"
       ? item.question.beforeBlank
       : ""
   );
   const [afterBlank, setAfterBlank] = useState(
-    item.question.type === "cloze" || item.question.type === "sentence-completion"
+    item.question.type === "cloze" ||
+      item.question.type === "sentence-completion" ||
+      item.question.type === "listening-gapfill"
       ? item.question.afterBlank
       : ""
   );
@@ -89,12 +93,28 @@ export function QuestionEditorModal({
     item.question.type === "cloze" ? item.question.answer : ""
   );
   const [wordLimit, setWordLimit] = useState(
-    item.question.type === "sentence-completion" ? item.question.wordLimit : ""
+    item.question.type === "sentence-completion" ||
+      item.question.type === "listening-gapfill"
+      ? item.question.wordLimit
+      : ""
   );
   const [acceptedText, setAcceptedText] = useState(
-    item.question.type === "sentence-completion"
+    item.question.type === "sentence-completion" ||
+      item.question.type === "listening-gapfill"
       ? item.question.acceptedAnswers.join(", ")
       : ""
+  );
+  const [audioUrl, setAudioUrl] = useState(
+    item.question.type === "listening-gapfill" ? item.question.audioUrl : ""
+  );
+  const [contextTitle, setContextTitle] = useState(
+    item.question.type === "listening-gapfill" ? item.question.contextTitle : ""
+  );
+  const [fieldLabel, setFieldLabel] = useState(
+    item.question.type === "listening-gapfill" ? item.question.fieldLabel : ""
+  );
+  const [transcript, setTranscript] = useState(
+    item.question.type === "listening-gapfill" ? item.question.transcript : ""
   );
   const [paragraphLabel, setParagraphLabel] = useState(
     item.question.type === "matching-headings"
@@ -229,6 +249,23 @@ export function QuestionEditorModal({
             .map((c) => ({ id: c.id, text: c.text.trim() }))
             .filter((c) => c.text.length > 0),
           answerId: mcqAnswerId,
+        };
+      case "listening-gapfill":
+        return {
+          ...base,
+          type: "listening-gapfill",
+          audioUrl: audioUrl.trim(),
+          contextTitle: contextTitle.trim(),
+          wordLimit: wordLimit.trim(),
+          fieldLabel: fieldLabel.trim(),
+          beforeBlank: beforeBlank.trim(),
+          afterBlank: afterBlank.trim(),
+          acceptedAnswers: acceptedText
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean),
+          transcript: transcript.trim(),
+          evidenceQuote: evidenceQuote.trim() || undefined,
         };
     }
   };
@@ -655,6 +692,84 @@ export function QuestionEditorModal({
                       </div>
                     </div>
                   )}
+                </div>
+              )}
+
+              {item.question.type === "listening-gapfill" && (
+                <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <input
+                      type="text"
+                      required
+                      placeholder="Audio URL (e.g. /audio/listening/lsp-01.mp3)"
+                      value={audioUrl}
+                      onChange={(e) => setAudioUrl(e.target.value)}
+                      className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                    />
+                    <input
+                      type="text"
+                      required
+                      placeholder="Form Title"
+                      value={contextTitle}
+                      onChange={(e) => setContextTitle(e.target.value)}
+                      className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                    />
+                    <input
+                      type="text"
+                      required
+                      placeholder="Field Label (e.g. Surname:)"
+                      value={fieldLabel}
+                      onChange={(e) => setFieldLabel(e.target.value)}
+                      className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                    />
+                    <input
+                      type="text"
+                      required
+                      placeholder="Word Limit"
+                      value={wordLimit}
+                      onChange={(e) => setWordLimit(e.target.value)}
+                      className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                    />
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    <input
+                      type="text"
+                      placeholder="Before blank"
+                      value={beforeBlank}
+                      onChange={(e) => setBeforeBlank(e.target.value)}
+                      className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                    />
+                    <input
+                      type="text"
+                      placeholder="After blank"
+                      value={afterBlank}
+                      onChange={(e) => setAfterBlank(e.target.value)}
+                      className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                    />
+                    <input
+                      type="text"
+                      required
+                      placeholder="Accepted answers (comma-separated)"
+                      value={acceptedText}
+                      onChange={(e) => setAcceptedText(e.target.value)}
+                      className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                    />
+                  </div>
+                  <textarea
+                    required
+                    rows={4}
+                    placeholder="Audio transcript"
+                    value={transcript}
+                    onChange={(e) => setTranscript(e.target.value)}
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Evidence quote (verbatim substring from transcript)"
+                    value={evidenceQuote}
+                    onChange={(e) => setEvidenceQuote(e.target.value)}
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                  />
                 </div>
               )}
 

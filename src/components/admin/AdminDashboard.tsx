@@ -146,6 +146,10 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
   );
   const [scAcceptedText, setScAcceptedText] = useState("");
 
+  // Listening gap-fill fields
+  const [audioUrl, setAudioUrl] = useState("/audio/listening/");
+  const [listeningFieldLabel, setListeningFieldLabel] = useState("Surname:");
+
   // Matching headings fields
   const [mhParagraphLabel, setMhParagraphLabel] = useState("Paragraph A");
   const [mhHeading1, setMhHeading1] = useState("");
@@ -432,6 +436,24 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
         beforeBlank: beforeBlank.trim(),
         afterBlank: afterBlank.trim(),
         acceptedAnswers,
+        evidenceQuote: evidenceQuote.trim() || undefined,
+      };
+    } else if (formType === "listening-gapfill") {
+      const acceptedAnswers = scAcceptedText
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      candidate = {
+        ...base,
+        type: "listening-gapfill",
+        audioUrl: audioUrl.trim(),
+        contextTitle: passageTitle.trim(),
+        wordLimit: scWordLimit.trim() || "ONE WORD AND/OR A NUMBER",
+        fieldLabel: listeningFieldLabel.trim() || "Answer:",
+        beforeBlank: beforeBlank.trim(),
+        afterBlank: afterBlank.trim(),
+        acceptedAnswers,
+        transcript: passage.trim(),
         evidenceQuote: evidenceQuote.trim() || undefined,
       };
     } else if (formType === "reading-mcq") {
@@ -941,6 +963,9 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
                 }
                 className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
               >
+                <option value="listening-gapfill">
+                  Listening Spelling / Gap-Fill
+                </option>
                 <option value="tfng">TFNG / YNNG</option>
                 <option value="sentence-completion">Sentence Completion</option>
                 <option value="matching-headings">Matching Headings</option>
@@ -1014,6 +1039,84 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
               />
             </div>
           </div>
+
+          {formType === "listening-gapfill" && (
+            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <input
+                  type="text"
+                  required
+                  placeholder="Audio URL (e.g. /audio/listening/lsp-16.mp3)"
+                  value={audioUrl}
+                  onChange={(e) => setAudioUrl(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+                <input
+                  type="text"
+                  required
+                  placeholder="Form Title (e.g. Hotel Booking Form)"
+                  value={passageTitle}
+                  onChange={(e) => setPassageTitle(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+                <input
+                  type="text"
+                  required
+                  placeholder="Field Label (e.g. Surname:)"
+                  value={listeningFieldLabel}
+                  onChange={(e) => setListeningFieldLabel(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+                <input
+                  type="text"
+                  required
+                  placeholder="Word Limit (e.g. ONE WORD AND/OR A NUMBER)"
+                  value={scWordLimit}
+                  onChange={(e) => setScWordLimit(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+              </div>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <input
+                  type="text"
+                  placeholder="Before blank (optional)"
+                  value={beforeBlank}
+                  onChange={(e) => setBeforeBlank(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+                <input
+                  type="text"
+                  placeholder="After blank (optional)"
+                  value={afterBlank}
+                  onChange={(e) => setAfterBlank(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+                <input
+                  type="text"
+                  required
+                  placeholder="Accepted answers (comma-separated)"
+                  value={scAcceptedText}
+                  onChange={(e) => setScAcceptedText(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+              </div>
+              <textarea
+                required
+                rows={4}
+                placeholder="Audio Transcript (revealed after checking)"
+                value={passage}
+                onChange={(e) => setPassage(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              />
+              <input
+                type="text"
+                placeholder="Evidence quote (optional, verbatim substring from transcript)"
+                value={evidenceQuote}
+                onChange={(e) => setEvidenceQuote(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              />
+            </div>
+          )}
 
           {formType === "tfng" && (
             <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">

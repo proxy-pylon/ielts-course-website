@@ -9,6 +9,7 @@ import type {
   SentenceCompletionQuestionSchema,
   MatchingHeadingsQuestionSchema,
   ReadingMcqQuestionSchema,
+  ListeningGapFillQuestionSchema,
   QuestionSchema,
   LessonSchema,
   UnitMetadataSchema,
@@ -33,6 +34,9 @@ export type MatchingHeadingsQuestion = z.infer<
   typeof MatchingHeadingsQuestionSchema
 >;
 export type ReadingMcqQuestion = z.infer<typeof ReadingMcqQuestionSchema>;
+export type ListeningGapFillQuestion = z.infer<
+  typeof ListeningGapFillQuestionSchema
+>;
 export type Question = z.infer<typeof QuestionSchema>;
 export type Lesson = z.infer<typeof LessonSchema>;
 export type UnitMetadata = z.infer<typeof UnitMetadataSchema>;

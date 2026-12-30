@@ -1,5 +1,6 @@
 import { LessonSchema, UnitMetadataSchema } from "@/lib/schemas/content";
 import { UNITS } from "@/content/curriculum";
+import { listeningLessons } from "@/content/listening";
 import { readingTfngLessons } from "@/content/reading-tfng";
 import { grammarLessons } from "@/content/grammar";
 import { punctuationLessons } from "@/content/punctuation";
@@ -12,6 +13,7 @@ import { vocabularyExtraByLesson } from "@/content/expansions/vocabulary-extra";
 import type { Lesson, Question, UnitMetadata, UnitSlug } from "@/types";
 
 const BASE_LESSONS: Lesson[] = [
+  ...listeningLessons,
   ...readingTfngLessons,
   ...grammarLessons,
   ...punctuationLessons,

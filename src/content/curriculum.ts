@@ -7,7 +7,6 @@ export const UNITS: UnitMetadata[] = [
     shortTitle: "Listening",
     accent: "sky",
     icon: "headphones",
-    comingSoon: true,
   },
   {
     slug: "reading",

@@ -68,6 +68,12 @@ describe("grading engine", () => {
     expect(checkAnswer(rmcq, rmcq.answerId)).toBe(true);
     expect(checkAnswer(rmcq, "wrong")).toBe(false);
     expect(getCorrectAnswerDisplay(rmcq)).toMatch(/^[A-D]\. /);
+
+    const lgf = allQuestions.find((q) => q.type === "listening-gapfill")!;
+    expect(checkAnswer(lgf, lgf.acceptedAnswers[0])).toBe(true);
+    expect(checkAnswer(lgf, lgf.acceptedAnswers[0].toLowerCase())).toBe(true);
+    expect(checkAnswer(lgf, "")).toBe(false);
+    expect(checkAnswer(lgf, "misspelled")).toBe(false);
   });
 
   it("splits passage into highlighted evidence segments", () => {

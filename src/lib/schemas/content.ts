@@ -221,6 +221,27 @@ export const ReadingMcqQuestionSchema = BaseQuestionSchema.extend({
   }
 });
 
+export const ListeningGapFillQuestionSchema = BaseQuestionSchema.extend({
+  type: z.literal("listening-gapfill"),
+  audioUrl: z.string().min(1),
+  contextTitle: z.string().min(1),
+  wordLimit: z.string().min(1),
+  fieldLabel: z.string().min(1),
+  beforeBlank: z.string(),
+  afterBlank: z.string(),
+  acceptedAnswers: z.array(z.string().min(1)).min(1),
+  transcript: z.string().min(10),
+  evidenceQuote: z.string().optional(),
+}).superRefine((val, ctx) => {
+  if (val.evidenceQuote && !val.transcript.includes(val.evidenceQuote)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: `evidenceQuote must appear verbatim inside transcript for question "${val.id}"`,
+      path: ["evidenceQuote"],
+    });
+  }
+});
+
 export const QuestionSchema = z.union([
   TfngQuestionSchema,
   McqQuestionSchema,
@@ -229,6 +250,7 @@ export const QuestionSchema = z.union([
   SentenceCompletionQuestionSchema,
   MatchingHeadingsQuestionSchema,
   ReadingMcqQuestionSchema,
+  ListeningGapFillQuestionSchema,
 ]);
 
 export const LessonSchema = z.object({

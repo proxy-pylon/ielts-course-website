@@ -16,6 +16,7 @@ import { PunctuationQuestion } from "@/components/practice/questions/Punctuation
 import { SentenceCompletionQuestion } from "@/components/practice/questions/SentenceCompletionQuestion";
 import { MatchingHeadingsQuestion } from "@/components/practice/questions/MatchingHeadingsQuestion";
 import { ReadingMcqQuestion } from "@/components/practice/questions/ReadingMcqQuestion";
+import { ListeningGapFillQuestion } from "@/components/practice/questions/ListeningGapFillQuestion";
 import { getCorrectAnswerDisplay } from "@/lib/engine/grade";
 import type { ManagedQuestionItem } from "@/lib/questions-codec";
 
@@ -79,7 +80,7 @@ export function DraftReviewQueue({
       ? q.answer
       : q.type === "punctuation"
       ? q.answer
-      : q.type === "sentence-completion"
+      : q.type === "sentence-completion" || q.type === "listening-gapfill"
       ? q.acceptedAnswers[0]
       : q.answerId;
 
@@ -170,6 +171,14 @@ export function DraftReviewQueue({
             selected={selectedForPreview}
             isChecked={true}
             onSelect={noop}
+          />
+        )}
+        {q.type === "listening-gapfill" && (
+          <ListeningGapFillQuestion
+            question={q}
+            value={selectedForPreview}
+            isChecked={true}
+            onChange={noop}
           />
         )}
       </div>

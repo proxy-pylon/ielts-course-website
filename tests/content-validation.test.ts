@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import fs from "fs";
+import path from "path";
 import { getAllLessons, getAllUnits } from "@/lib/content-loader";
 import { normalizeUnitSlug } from "@/lib/schemas/content";
 
@@ -13,7 +15,7 @@ describe("IELTS content integrity", () => {
       "grammar",
       "vocabulary",
     ]);
-    expect(units.find((u) => u.slug === "listening")?.comingSoon).toBe(true);
+    expect(units.find((u) => u.slug === "listening")?.comingSoon).toBeFalsy();
     expect(units.find((u) => u.slug === "speaking")?.comingSoon).toBe(true);
   });
 
@@ -32,6 +34,10 @@ describe("IELTS content integrity", () => {
       for (const question of lesson.questions) {
         expect(seenIds.has(question.id)).toBe(false);
         seenIds.add(question.id);
+        if (question.type === "listening-gapfill" && question.audioUrl.startsWith("/")) {
+          const filePath = path.join(process.cwd(), "public", question.audioUrl);
+          expect(fs.existsSync(filePath)).toBe(true);
+        }
       }
     }
   });
