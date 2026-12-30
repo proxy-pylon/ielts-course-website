@@ -20,8 +20,17 @@ const sourceSerif = Source_Serif_4({
 
 export const metadata: Metadata = {
   title: "IELTS Practice",
-  description:
-    "Targeted IELTS practice for Listening, Reading, Writing, Grammar, and Vocabulary.",
+  description: "Your daily dose of IELTS improvement",
+  openGraph: {
+    title: "IELTS Practice",
+    description: "Your daily dose of IELTS improvement",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "IELTS Practice",
+    description: "Your daily dose of IELTS improvement",
+  },
 };
 
 const THEME_INIT_SCRIPT = `(function(){try{if(localStorage.getItem("ielts-theme")==="dark"){document.documentElement.classList.add("dark");}}catch(e){}})();`;
