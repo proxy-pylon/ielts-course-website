@@ -220,43 +220,102 @@ export function ListeningGapFillQuestion({
           <p className="text-base font-semibold text-neutral-950 dark:text-white">
             {question.contextTitle}
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-base text-neutral-950 dark:text-neutral-100">
-            <span className="min-w-32 text-sm font-medium text-neutral-600 dark:text-neutral-400">
-              {question.fieldLabel}
-            </span>
-            <div className="flex flex-wrap items-center gap-1.5 text-base">
-              {question.beforeBlank && <span>{question.beforeBlank}</span>}
-              <input
-                type="text"
-                disabled={isChecked}
-                value={value}
-                onChange={(e) => onChange(e.target.value)}
-                placeholder="Type spelling…"
-                autoComplete="off"
-                autoCorrect="off"
-                autoCapitalize="off"
-                spellCheck={false}
-                aria-label={question.fieldLabel}
-                className={cn(
-                  "inline-block w-48 rounded-lg border-2 bg-white px-3 py-1.5 text-sm font-semibold tracking-wide outline-none transition-colors sm:w-56 sm:text-base dark:bg-[#0e0e0e]",
-                  !isChecked &&
-                    "border-neutral-300 text-neutral-950 focus:border-neutral-900 focus:ring-2 focus:ring-neutral-200 dark:border-neutral-700 dark:text-white dark:focus:border-neutral-200 dark:focus:ring-neutral-800",
-                  isChecked &&
-                    isCorrect &&
-                    "border-emerald-500 bg-emerald-50 text-emerald-900 dark:border-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-200",
-                  isChecked &&
-                    !isCorrect &&
-                    "border-rose-400 bg-rose-50 text-rose-900 line-through dark:border-rose-600 dark:bg-rose-950/50 dark:text-rose-200"
+
+          {question.fieldLabel.trim().endsWith(":") ? (
+            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-base text-neutral-950 dark:text-neutral-100">
+              <span className="min-w-32 text-sm font-medium text-neutral-600 dark:text-neutral-400">
+                {question.fieldLabel}
+              </span>
+              <div className="flex flex-wrap items-center gap-1.5 text-base">
+                {question.beforeBlank && <span>{question.beforeBlank}</span>}
+                <input
+                  type="text"
+                  disabled={isChecked}
+                  value={value}
+                  onChange={(e) => onChange(e.target.value)}
+                  placeholder="Type spelling…"
+                  autoComplete="off"
+                  autoCorrect="off"
+                  autoCapitalize="off"
+                  spellCheck={false}
+                  aria-label={question.fieldLabel}
+                  className={cn(
+                    "inline-block w-48 rounded-lg border-2 bg-white px-3 py-1.5 text-sm font-semibold tracking-wide outline-none transition-colors sm:w-56 sm:text-base dark:bg-[#0e0e0e]",
+                    !isChecked &&
+                      "border-neutral-300 text-neutral-950 focus:border-neutral-900 focus:ring-2 focus:ring-neutral-200 dark:border-neutral-700 dark:text-white dark:focus:border-neutral-200 dark:focus:ring-neutral-800",
+                    isChecked &&
+                      isCorrect &&
+                      "border-emerald-500 bg-emerald-50 text-emerald-900 dark:border-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-200",
+                    isChecked &&
+                      !isCorrect &&
+                      "border-rose-400 bg-rose-50 text-rose-900 line-through dark:border-rose-600 dark:bg-rose-950/50 dark:text-rose-200"
+                  )}
+                />
+                {isChecked && !isCorrect && (
+                  <span className="inline-block rounded-lg border border-emerald-500 bg-emerald-100 px-2.5 py-1 text-sm font-semibold tracking-wide text-emerald-900 sm:text-base dark:border-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-200">
+                    {question.acceptedAnswers[0]}
+                  </span>
                 )}
-              />
-              {isChecked && !isCorrect && (
-                <span className="inline-block rounded-lg border border-emerald-500 bg-emerald-100 px-2.5 py-1 text-sm font-semibold tracking-wide text-emerald-900 sm:text-base dark:border-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-200">
-                  {question.acceptedAnswers[0]}
-                </span>
-              )}
-              {question.afterBlank && <span>{question.afterBlank}</span>}
+                {question.afterBlank && <span>{question.afterBlank}</span>}
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="mt-4 space-y-2.5">
+              {question.fieldLabel && (
+                <p className="text-xs font-semibold tracking-wide text-neutral-500 uppercase dark:text-neutral-400">
+                  {question.fieldLabel}
+                </p>
+              )}
+              <div className="flex items-start gap-2.5 text-base leading-[2.1] text-neutral-950 dark:text-neutral-100">
+                <span
+                  className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-neutral-400 dark:bg-neutral-500"
+                  aria-hidden="true"
+                />
+                <p className="flex-1">
+                  {question.beforeBlank && (
+                    <span>{question.beforeBlank} </span>
+                  )}
+                  <input
+                    type="text"
+                    disabled={isChecked}
+                    value={value}
+                    onChange={(e) => onChange(e.target.value)}
+                    placeholder="Type answer…"
+                    autoComplete="off"
+                    autoCorrect="off"
+                    autoCapitalize="off"
+                    spellCheck={false}
+                    aria-label={question.fieldLabel || "Fill in the blank"}
+                    className={cn(
+                      "mx-1 inline-block w-40 rounded-lg border-2 bg-white px-2.5 py-1 text-sm font-semibold outline-none transition-colors sm:w-44 sm:text-base dark:bg-[#0e0e0e]",
+                      !isChecked &&
+                        "border-neutral-300 text-neutral-950 focus:border-neutral-900 focus:ring-2 focus:ring-neutral-200 dark:border-neutral-700 dark:text-white dark:focus:border-neutral-200 dark:focus:ring-neutral-800",
+                      isChecked &&
+                        isCorrect &&
+                        "border-emerald-500 bg-emerald-50 text-emerald-900 dark:border-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-200",
+                      isChecked &&
+                        !isCorrect &&
+                        "border-rose-400 bg-rose-50 text-rose-900 line-through dark:border-rose-600 dark:bg-rose-950/50 dark:text-rose-200"
+                    )}
+                  />
+                  {isChecked && !isCorrect && (
+                    <span className="ml-1 inline-block rounded-lg border border-emerald-500 bg-emerald-100 px-2.5 py-0.5 text-sm font-semibold text-emerald-900 sm:text-base dark:border-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-200">
+                      {question.acceptedAnswers[0]}
+                    </span>
+                  )}
+                  {question.afterBlank && (
+                    <span>
+                      {question.afterBlank.startsWith(",") ||
+                      question.afterBlank.startsWith(".") ||
+                      question.afterBlank.startsWith(";")
+                        ? question.afterBlank
+                        : ` ${question.afterBlank}`}
+                    </span>
+                  )}
+                </p>
+              </div>
+            </div>
+          )}
         </div>
 
         {isChecked && (

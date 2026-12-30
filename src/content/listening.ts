@@ -356,4 +356,297 @@ export const listeningLessons: Lesson[] = [
       },
     ],
   },
+  {
+    slug: "listening-sentence-completion",
+    unitSlug: "listening",
+    title: "Sentence Completion",
+    studyTip: {
+      title: "How to handle IELTS Listening Sentence & Note Completion",
+      bullets: [
+        "Predict the grammar of the missing word before pressing Play (singular noun, plural noun, adjective, or number).",
+        "Listen for paraphrases around the gap—the speaker rarely uses the exact same phrasing as the note, but the answer word itself is spoken verbatim.",
+        "Stay alert for Part 1 distractors where a speaker mentions an old number, port price, or optional item before giving the real answer.",
+      ],
+    },
+    questions: [
+      {
+        id: "lsc-01",
+        type: "listening-gapfill",
+        difficulty: "foundation",
+        skillTag: "Part 1 · Group Size Distractor",
+        audioUrl: "/audio/listening/lsc-01.mp3",
+        contextTitle: "Harbourside Kayaking Club",
+        wordLimit: "ONE WORD AND/OR A NUMBER",
+        fieldLabel: "Taster session",
+        beforeBlank: "Groups are kept small, with a maximum of",
+        afterBlank: "participants per instructor.",
+        acceptedAnswers: ["6", "six"],
+        prompt: "Complete the notes below.",
+        transcript:
+          "CALLER: Hi, I'm interested in your Saturday taster session. How big are the groups usually? Around ten people?\nINSTRUCTOR: Oh no, nothing that crowded. We used to take eight beginners at a time, but this season we've kept groups even smaller—a maximum of six people per instructor, so everyone gets proper coaching on the water.\nCALLER: That sounds much better, thanks.",
+        evidenceQuote: "a maximum of six people per instructor",
+        hints: [
+          "Ignore 'ten' (the caller's guess) and 'eight' (the old limit).",
+          "Listen for what the club caps groups at 'this season'.",
+        ],
+        explanation:
+          "The instructor rejects ten and notes that eight was the old limit before confirming the current maximum of 6 (six) people per instructor.",
+      },
+      {
+        id: "lsc-02",
+        type: "listening-gapfill",
+        difficulty: "foundation",
+        skillTag: "Part 1 · Item Exclusion Trap",
+        audioUrl: "/audio/listening/lsc-02.mp3",
+        contextTitle: "Evening Pottery Workshops",
+        wordLimit: "ONE WORD ONLY",
+        fieldLabel: "What to bring",
+        beforeBlank: "Students should bring an old shirt and a",
+        afterBlank: "for drying their hands.",
+        acceptedAnswers: ["towel"],
+        prompt: "Complete the notes below.",
+        transcript:
+          "STUDENT: Is there anything I need to pack for the first evening workshop? Should I buy clay or an apron beforehand?\nCOORDINATOR: All the clay, tools, and heavy canvas aprons are included in the fee. Just wear an old shirt you don't mind getting dusty, and bring a towel from home to dry your hands—the studio paper dispensers always run out halfway through.",
+        evidenceQuote: "bring a towel from home to dry your hands",
+        hints: [
+          "Clay, tools, and aprons are already provided—listen for the item to bring from home.",
+        ],
+        explanation:
+          "The coordinator explains that clay and aprons are included, and asks students to wear an old shirt and bring a towel.",
+      },
+      {
+        id: "lsc-03",
+        type: "listening-gapfill",
+        difficulty: "band-7",
+        skillTag: "Part 1 · Conditional Price",
+        audioUrl: "/audio/listening/lsc-03.mp3",
+        contextTitle: "North Coast Ferry Crossing",
+        wordLimit: "ONE WORD AND/OR A NUMBER",
+        fieldLabel: "Fares & booking",
+        beforeBlank: "A return ticket for two adults with a car costs £",
+        afterBlank: "if booked online.",
+        acceptedAnswers: ["145"],
+        prompt: "Complete the notes below.",
+        transcript:
+          "TRAVELLER: Could you tell me the return fare for two adults travelling with a standard car in July?\nAGENT: Sure. If you pay at the harbour on the day of departure, the standard return fare is one hundred and seventy pounds. However, if you book online at least a week ahead, it drops to one hundred and forty-five pounds.\nTRAVELLER: Great, I'll definitely reserve it online then.",
+        evidenceQuote:
+          "if you book online at least a week ahead, it drops to one hundred and forty-five pounds.",
+        hints: [
+          "£170 is the harbour walk-up price—listen for the discounted online price.",
+        ],
+        explanation:
+          "£170 applies only when paying at the harbour; booking online reduces the fare to £145.",
+      },
+      {
+        id: "lsc-04",
+        type: "listening-gapfill",
+        difficulty: "band-7",
+        skillTag: "Part 1 · Included Item",
+        audioUrl: "/audio/listening/lsc-04.mp3",
+        contextTitle: "City Botanical Conservatory",
+        wordLimit: "ONE WORD ONLY",
+        fieldLabel: "Workshop fee",
+        beforeBlank: "All participants receive a useful",
+        afterBlank: "at the end of the session.",
+        acceptedAnswers: ["handbook"],
+        prompt: "Complete the notes below.",
+        transcript:
+          "VISITOR: Does the fee for the weekend conservatory workshop cover refreshments, or do we get any study notes to take away?\nGUIDE: Coffee and tea are available at the cafe next door for a small charge, though not included in the ticket. What is included, though, is a really useful handbook at the end of the session covering seasonal pruning and indoor plant care.",
+        evidenceQuote:
+          "What is included, though, is a really useful handbook at the end of the session",
+        hints: [
+          "Refreshments are NOT included—listen after 'What is included, though...'.",
+        ],
+        explanation:
+          "The guide rules out coffee and tea, then states that a useful handbook is included at the end of the session.",
+      },
+      {
+        id: "lsc-05",
+        type: "listening-gapfill",
+        difficulty: "foundation",
+        skillTag: "Part 1 · Policy Condition",
+        audioUrl: "/audio/listening/lsc-05.mp3",
+        contextTitle: "Highland Bike Rentals",
+        wordLimit: "ONE WORD ONLY",
+        fieldLabel: "Cancellation policy",
+        beforeBlank: "Customers receive a full",
+        afterBlank: "if they cancel at least seven days ahead.",
+        acceptedAnswers: ["refund"],
+        prompt: "Complete the notes below.",
+        transcript:
+          "CUSTOMER: One last thing—what happens if the weather turns awful and we have to cancel our electric bike booking?\nSTAFF: If you cancel with only forty-eight hours' notice, we can only offer credit towards another date. But as long as you let us know at least seven days in advance, you'll receive a full refund straight back to your card.",
+        evidenceQuote:
+          "as long as you let us know at least seven days in advance, you'll receive a full refund",
+        hints: [
+          "'Credit' applies only to 48 hours' notice—listen for the 7-day policy.",
+        ],
+        explanation:
+          "Cancelling at least seven days in advance entitles customers to a full refund rather than date credit.",
+      },
+      {
+        id: "lsc-06",
+        type: "listening-gapfill",
+        difficulty: "band-7",
+        skillTag: "Part 1 · Survey Opinion",
+        audioUrl: "/audio/listening/lsc-06.mp3",
+        contextTitle: "Riverside Market Visitor Survey",
+        wordLimit: "ONE WORD ONLY",
+        fieldLabel: "Opinions on the market hall",
+        beforeBlank: "The shopper thinks there are too many stalls selling",
+        afterBlank: "in the covered hall.",
+        acceptedAnswers: ["jewellery", "jewelry"],
+        prompt: "Complete the survey notes below.",
+        transcript:
+          "INTERVIEWER: Overall, how do you feel about the variety of stalls inside the covered market hall these days?\nSHOPPER: The fresh bakeries and cheese counters are fantastic, and the staff are always welcoming. My only complaint is that there are far too many stalls selling jewellery now—I'd much rather see a second-hand bookshop or a hardware stall instead.",
+        evidenceQuote:
+          "My only complaint is that there are far too many stalls selling jewellery now",
+        hints: [
+          "Skip what the shopper likes (bakeries and cheese) and wait for 'My only complaint is...'.",
+        ],
+        explanation:
+          "The shopper complains that there are far too many stalls selling jewellery (both UK 'jewellery' and US 'jewelry' are accepted).",
+      },
+      {
+        id: "lsc-07",
+        type: "listening-gapfill",
+        difficulty: "band-7",
+        skillTag: "Part 4 · Synonym Paraphrase",
+        audioUrl: "/audio/listening/lsc-07.mp3",
+        contextTitle: "Biochar and Soil Restoration",
+        wordLimit: "ONE WORD ONLY",
+        fieldLabel: "Key benefits",
+        beforeBlank: "Porous charcoal particles help dry farmland retain",
+        afterBlank: "during summer droughts.",
+        acceptedAnswers: ["moisture"],
+        prompt: "Complete the lecture notes below.",
+        transcript:
+          "LECTURER: Agronomists have long studied biochar—a fine charcoal produced by heating agricultural waste in low-oxygen kilns. Because each tiny grain is riddled with microscopic pores, mixing biochar into sandy farmland dramatically improves the soil's ability to hold onto moisture, helping young crops survive prolonged summer droughts without extra irrigation.",
+        evidenceQuote:
+          "dramatically improves the soil's ability to hold onto moisture",
+        hints: [
+          "'Hold onto' in the lecture paraphrases 'retain' in the note.",
+        ],
+        explanation:
+          "The lecturer says biochar improves the soil's ability to 'hold onto moisture' ('retain' = 'hold onto').",
+      },
+      {
+        id: "lsc-08",
+        type: "listening-gapfill",
+        difficulty: "band-8-plus",
+        skillTag: "Part 4 · Cause & Threat",
+        audioUrl: "/audio/listening/lsc-08.mp3",
+        contextTitle: "Commercial Banana Cultivation",
+        wordLimit: "ONE WORD ONLY",
+        fieldLabel: "Vulnerability to disease",
+        beforeBlank:
+          "Lack of genetic diversity means entire plantations can be wiped out by a single",
+        afterBlank: ".",
+        acceptedAnswers: ["fungus"],
+        prompt: "Complete the lecture notes below.",
+        transcript:
+          "LECTURER: Almost every banana sold in international supermarkets today belongs to a single cloned variety called the Cavendish. While cloning guarantees uniform size and taste, it eliminates genetic diversity completely. As a result, a single aggressive fungus spreading through the soil can wipe out entire plantations across a whole region.",
+        evidenceQuote:
+          "a single aggressive fungus spreading through the soil can wipe out entire plantations",
+        hints: [
+          "The gap needs a singular noun right after 'a single'—listen for what spreads through the soil.",
+        ],
+        explanation:
+          "The lecturer warns that without genetic diversity, a single aggressive fungus can wipe out entire plantations.",
+      },
+      {
+        id: "lsc-09",
+        type: "listening-gapfill",
+        difficulty: "band-7",
+        skillTag: "Part 4 · Comparative Adjective",
+        audioUrl: "/audio/listening/lsc-09.mp3",
+        contextTitle: "Biodegradable Seaweed Packaging",
+        wordLimit: "ONE WORD ONLY",
+        fieldLabel: "Practical limitations",
+        beforeBlank: "Seaweed film is currently less",
+        afterBlank: "than conventional plastic for shipping heavy goods.",
+        acceptedAnswers: ["durable"],
+        prompt: "Complete the lecture notes below.",
+        transcript:
+          "LECTURER: Packaging films manufactured from farmed brown seaweed have attracted wide interest because they break down in ordinary home compost within weeks. Even so, laboratory stress tests reveal a key practical drawback: seaweed wraps are currently far less durable than conventional petroleum plastic, making them unsuitable for shipping heavy or sharp-edged goods.",
+        evidenceQuote:
+          "seaweed wraps are currently far less durable than conventional petroleum plastic",
+        hints: [
+          "Predict the part of speech: 'less ___ than' requires an adjective.",
+        ],
+        explanation:
+          "The lecturer identifies the drawback directly: seaweed wraps are 'far less durable' than conventional plastic.",
+      },
+      {
+        id: "lsc-10",
+        type: "listening-gapfill",
+        difficulty: "band-8-plus",
+        skillTag: "Part 4 · Clinical Evidence",
+        audioUrl: "/audio/listening/lsc-10.mp3",
+        contextTitle: "Daylight in Hospital Design",
+        wordLimit: "ONE WORD ONLY",
+        fieldLabel: "Clinical findings",
+        beforeBlank:
+          "Hospital records confirmed that patients in sunlit wards needed less",
+        afterBlank: "during recovery.",
+        acceptedAnswers: ["medication"],
+        prompt: "Complete the lecture notes below.",
+        transcript:
+          "LECTURER: Architects designing modern hospitals increasingly pay close attention to natural window light in recovery wards. In one landmark review comparing surgical patients in bright, south-facing rooms with those in shaded wards, hospital records confirmed that patients exposed to steady daylight needed significantly less medication to manage post-operative pain.",
+        evidenceQuote:
+          "hospital records confirmed that patients exposed to steady daylight needed significantly less medication",
+        hints: [
+          "Listen after 'hospital records confirmed that...' for an uncountable noun following 'less'.",
+        ],
+        explanation:
+          "The lecturer reports that patients in sunlit wards needed significantly less medication to manage post-operative pain.",
+      },
+      {
+        id: "lsc-11",
+        type: "listening-gapfill",
+        difficulty: "band-7",
+        skillTag: "Part 4 · Ecological Mechanism",
+        audioUrl: "/audio/listening/lsc-11.mp3",
+        contextTitle: "Floating Solar Farms",
+        wordLimit: "ONE WORD ONLY",
+        fieldLabel: "Ecological side effects",
+        beforeBlank:
+          "Shading reservoir surfaces reduces evaporation and limits the growth of",
+        afterBlank: ".",
+        acceptedAnswers: ["algae"],
+        prompt: "Complete the lecture notes below.",
+        transcript:
+          "LECTURER: Installing solar panels on floating pontoons across drinking-water reservoirs solves two problems at once: it saves valuable farmland and keeps the panels cooler and more efficient. Ecologists have also noticed an unexpected bonus. By shading large patches of the water surface, the arrays curb evaporation and sharply restrict the growth of algae during hot summers.",
+        evidenceQuote:
+          "the arrays curb evaporation and sharply restrict the growth of algae",
+        hints: [
+          "'Curb' paraphrases 'reduces', and 'sharply restrict' paraphrases 'limits'.",
+        ],
+        explanation:
+          "The lecturer notes that floating arrays curb evaporation and sharply restrict the growth of algae.",
+      },
+      {
+        id: "lsc-12",
+        type: "listening-gapfill",
+        difficulty: "band-8-plus",
+        skillTag: "Part 4 · Solution Noun",
+        audioUrl: "/audio/listening/lsc-12.mp3",
+        contextTitle: "Tracking Urban Pollinators",
+        wordLimit: "ONE WORD ONLY",
+        fieldLabel: "Citizen monitoring",
+        beforeBlank: "Setting up a national",
+        afterBlank: "makes it easier for ecologists to track regional bee trends.",
+        acceptedAnswers: ["database"],
+        prompt: "Complete the lecture notes below.",
+        transcript:
+          "LECTURER: Monitoring wild bee populations across an entire country is far too costly for university teams to carry out alone. Conservation agencies are therefore encouraging gardeners and hikers to photograph pollinators on their phones and upload sightings to a shared national database, making it far easier for ecologists to track regional trends over time.",
+        evidenceQuote:
+          "upload sightings to a shared national database, making it far easier for ecologists to track regional trends",
+        hints: [
+          "Listen for the singular noun immediately after 'shared national'.",
+        ],
+        explanation:
+          "Volunteers upload sightings to a shared national database, enabling ecologists to track regional trends.",
+      },
+    ],
+  },
 ];
