@@ -10,7 +10,6 @@ import {
   getRecentLessonAccuracy,
   getUnitStats,
 } from "@/lib/engine/mastery";
-import { UnitIcon } from "@/components/ui/UnitIcon";
 import { cn } from "@/lib/utils";
 import type { Lesson, UnitMetadata, UnitSlug } from "@/types";
 
@@ -155,12 +154,9 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
                 key={unit.slug}
                 className="flex items-center justify-between gap-3 rounded-xl border border-dashed border-neutral-200 bg-white/60 px-5 py-4 sm:px-6"
               >
-                <div className="flex items-center gap-3 opacity-55">
-                  <UnitIcon icon={unit.icon} accent={unit.accent} size="md" />
-                  <h2 className="font-serif text-lg font-semibold text-neutral-700">
-                    {unit.title}
-                  </h2>
-                </div>
+                <h2 className="font-serif text-lg font-semibold text-neutral-500">
+                  {unit.title}
+                </h2>
                 <span className="text-xs font-medium text-neutral-400">
                   Coming soon
                 </span>
@@ -174,19 +170,16 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
               className="overflow-hidden rounded-xl border border-neutral-200 bg-white"
             >
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-100 px-5 py-4 sm:px-6">
-                <div className="flex items-center gap-3">
-                  <UnitIcon icon={unit.icon} accent={unit.accent} size="md" />
-                  <div className="flex flex-wrap items-baseline gap-x-2.5">
-                    <h2 className="font-serif text-lg font-semibold text-neutral-950">
-                      {unit.title}
-                    </h2>
-                    {stats.answered > 0 && (
-                      <span className="font-sans text-xs text-neutral-400 tabular-nums">
-                        {stats.answered} solved
-                        {stats.accuracy !== null && ` · ${stats.accuracy}%`}
-                      </span>
-                    )}
-                  </div>
+                <div className="flex flex-wrap items-baseline gap-x-2.5">
+                  <h2 className="font-serif text-lg font-semibold text-neutral-950">
+                    {unit.title}
+                  </h2>
+                  {stats.answered > 0 && (
+                    <span className="font-sans text-xs text-neutral-400 tabular-nums">
+                      {stats.answered} solved
+                      {stats.accuracy !== null && ` · ${stats.accuracy}%`}
+                    </span>
+                  )}
                 </div>
 
                 <Link
