@@ -258,9 +258,7 @@ export function WordBankClient() {
         <section className="mt-6">
           <div className="mb-3 flex items-center justify-between font-sans text-xs font-medium text-neutral-500 dark:text-neutral-400">
             <span className="tabular-nums">
-              {sessionReviewed > 0
-                ? `Reviewed: ${sessionReviewed} · Weakest first`
-                : "Weakest first"}
+              {sessionReviewed > 0 ? `Reviewed: ${sessionReviewed}` : ""}
             </span>
             <div className="flex items-center gap-2">
               <button
