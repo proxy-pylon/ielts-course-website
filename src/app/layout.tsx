@@ -19,16 +19,16 @@ const sourceSerif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
-  title: "IELTS Practice",
+  title: "IELTS Daily",
   description: "Your daily dose of IELTS improvement",
   openGraph: {
-    title: "IELTS Practice",
+    title: "IELTS Daily",
     description: "Your daily dose of IELTS improvement",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "IELTS Practice",
+    title: "IELTS Daily",
     description: "Your daily dose of IELTS improvement",
   },
 };

@@ -81,7 +81,7 @@ export function VocabProvider({ children }: { children: ReactNode }) {
 
   const [cards, setCards] = useState<VocabCard[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
-  const [miningEnabled, setMiningEnabled] = useState(false);
+  const [miningEnabled, setMiningEnabled] = useState(true);
 
   // Compact popover state
   const [activeRequest, setActiveRequest] = useState<MineRequest | null>(null);

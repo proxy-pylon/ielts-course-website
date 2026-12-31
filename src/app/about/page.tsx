@@ -3,9 +3,9 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "About — IELTS Practice",
+  title: "About — IELTS Daily",
   description:
-    "About IELTS Practice, created by Adilet Akimshe for IELTS students.",
+    "About IELTS Daily, created by Adilet Akimshe for IELTS students.",
 };
 
 export default function AboutPage() {

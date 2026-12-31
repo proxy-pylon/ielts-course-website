@@ -3,8 +3,8 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — IELTS Practice",
-  description: "How IELTS Practice stores and handles your account and study progress.",
+  title: "Privacy Policy — IELTS Daily",
+  description: "How IELTS Daily stores and handles your account and study progress.",
 };
 
 export default function PrivacyPage() {
@@ -32,7 +32,7 @@ export default function PrivacyPage() {
               1. Practicing Without an Account (Guest Mode)
             </h2>
             <p className="mt-1.5">
-              You can use IELTS Practice without signing in. In guest mode, your
+              You can use IELTS Daily without signing in. In guest mode, your
               answers, rolling accuracy, streaks, and missed questions are stored
               only in your browser&apos;s <code>localStorage</code> and are not
               sent to our servers.

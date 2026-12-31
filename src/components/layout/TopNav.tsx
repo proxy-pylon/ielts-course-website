@@ -56,14 +56,14 @@ export function TopNav() {
         <div className="flex min-w-0 items-center gap-6">
           <Link
             href="/"
-            aria-label="IELTS Practice Home"
+            aria-label="IELTS Daily Home"
             className="flex shrink-0 items-center gap-2.5 text-neutral-950 transition-opacity hover:opacity-80 dark:text-white"
           >
             <span className="flex h-7 w-7 items-center justify-center rounded-md bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-950">
               <GraduationCap className="h-4 w-4" />
             </span>
             <span className="font-serif text-base font-semibold tracking-tight">
-              IELTS Practice
+              IELTS Daily
             </span>
           </Link>
 
