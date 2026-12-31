@@ -32,6 +32,7 @@ export function WordBankClient() {
   const [recentIds, setRecentIds] = useState<string[]>([]);
   const [sessionReviewed, setSessionReviewed] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   // List & Add/Edit state
   const [search, setSearch] = useState("");
@@ -76,6 +77,7 @@ export function WordBankClient() {
 
       setSessionReviewed((n) => n + 1);
       setFlipped(false);
+      setConfirmDeleteId(null);
       if (next) {
         setActiveCardId(next.id);
         setRecentIds([...nextRecent.slice(-15), next.id]);
@@ -227,6 +229,12 @@ export function WordBankClient() {
             Add Word
           </button>
         </div>
+
+        {tab === "flashcards" && !showAddForm && sessionReviewed > 0 && (
+          <span className="pb-2.5 font-sans text-[11px] font-medium tracking-[0.1em] text-neutral-400 uppercase tabular-nums dark:text-neutral-500">
+            Reviewed: {sessionReviewed}
+          </span>
+        )}
       </div>
 
       {/* Empty State */}
@@ -264,48 +272,18 @@ export function WordBankClient() {
       {/* FLASHCARDS TAB (Endless, weakest-first printed index card) */}
       {tab === "flashcards" && !showAddForm && currentCard && (
         <section className="mt-7">
-          <div className="mb-3 flex items-center justify-between font-sans text-[11px] font-medium tracking-[0.08em] text-neutral-500 uppercase dark:text-neutral-400">
-            <span className="tabular-nums">
-              {sessionReviewed > 0 ? `Reviewed: ${sessionReviewed}` : ""}
-            </span>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => openEditor(currentCard)}
-                className="inline-flex cursor-pointer items-center gap-1 border border-neutral-300 bg-transparent px-2.5 py-1 text-[11px] font-semibold tracking-[0.08em] text-neutral-700 uppercase transition-colors hover:border-neutral-950 hover:text-neutral-950 dark:border-neutral-700 dark:text-neutral-300 dark:hover:border-neutral-200 dark:hover:text-white"
-                title="Edit card"
-              >
-                <Pencil className="h-3 w-3" />
-                <span>Edit</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  if (
-                    window.confirm(
-                      `Delete "${currentCard.word}" from Word Bank?`
-                    )
-                  ) {
-                    setFlipped(false);
-                    deleteCard(currentCard.id);
-                  }
-                }}
-                className="inline-flex cursor-pointer items-center gap-1 border border-neutral-300 bg-transparent px-2 py-1 text-neutral-500 transition-colors hover:border-rose-400 hover:text-rose-600 dark:border-neutral-700 dark:text-neutral-400 dark:hover:border-rose-700 dark:hover:text-rose-400"
-                title="Delete card"
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </div>
-
           {/* Printed Index Card */}
           <div
             role="button"
             tabIndex={0}
-            onClick={() => setFlipped((f) => !f)}
+            onClick={() => {
+              setConfirmDeleteId(null);
+              setFlipped((f) => !f);
+            }}
             onKeyDown={(e) => {
               if (e.key === " " || e.key === "Enter") {
                 e.preventDefault();
+                setConfirmDeleteId(null);
                 setFlipped((f) => !f);
               }
             }}
@@ -313,11 +291,63 @@ export function WordBankClient() {
           >
             {/* Locked Top Half: Context Sentence */}
             <div className="p-6 sm:p-10">
-              {currentCard.sourceTitle && (
-                <p className="mb-4 text-[10px] font-semibold tracking-[0.14em] text-neutral-400 uppercase dark:text-neutral-500">
-                  {currentCard.sourceTitle}
+              <div className="mb-5 flex items-center justify-between gap-3">
+                <p className="min-w-0 truncate text-[10px] font-semibold tracking-[0.14em] text-neutral-400 uppercase dark:text-neutral-500">
+                  {currentCard.sourceTitle || "\u00A0"}
                 </p>
-              )}
+
+                <div
+                  className="flex shrink-0 items-center gap-3 text-[10px] font-semibold tracking-[0.1em] uppercase"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {confirmDeleteId === currentCard.id ? (
+                    <div className="flex items-center gap-2">
+                      <span className="text-neutral-500 dark:text-neutral-400">
+                        Delete?
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setConfirmDeleteId(null);
+                          setFlipped(false);
+                          deleteCard(currentCard.id);
+                        }}
+                        className="cursor-pointer text-rose-700 underline underline-offset-4 hover:text-rose-900 dark:text-rose-400 dark:hover:text-rose-300"
+                      >
+                        Yes
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDeleteId(null)}
+                        className="cursor-pointer text-neutral-400 hover:text-neutral-950 dark:text-neutral-500 dark:hover:text-white"
+                      >
+                        No
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => openEditor(currentCard)}
+                        className="inline-flex cursor-pointer items-center gap-1 text-neutral-400 transition-colors hover:text-neutral-950 dark:text-neutral-500 dark:hover:text-white"
+                        title="Edit card"
+                      >
+                        <Pencil className="h-3 w-3" />
+                        <span>Edit</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDeleteId(currentCard.id)}
+                        className="inline-flex cursor-pointer items-center text-neutral-400 transition-colors hover:text-rose-600 dark:text-neutral-500 dark:hover:text-rose-400"
+                        title="Delete card"
+                        aria-label={`Delete ${currentCard.word}`}
+                      >
+                        <Trash2 className="h-3 w-3" />
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
 
               <p className="text-center text-lg leading-[1.8] text-neutral-950 sm:text-xl dark:text-neutral-100">
                 {highlightWordInSentence(
@@ -574,26 +604,49 @@ export function WordBankClient() {
                   </div>
 
                   <div className="flex shrink-0 items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => openEditor(card)}
-                      className="cursor-pointer p-2 text-neutral-400 hover:text-neutral-950 dark:hover:text-neutral-100"
-                      title="Edit"
-                    >
-                      <Pencil className="h-4 w-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (window.confirm(`Delete "${card.word}"?`)) {
-                          deleteCard(card.id);
-                        }
-                      }}
-                      className="cursor-pointer p-2 text-neutral-400 hover:text-rose-600 dark:hover:text-rose-400"
-                      title="Delete"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
+                    {confirmDeleteId === card.id ? (
+                      <div className="flex items-center gap-2 font-sans text-[10px] font-semibold tracking-[0.08em] uppercase">
+                        <span className="text-neutral-500 dark:text-neutral-400">
+                          Delete?
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setConfirmDeleteId(null);
+                            deleteCard(card.id);
+                          }}
+                          className="cursor-pointer text-rose-700 underline underline-offset-4 hover:text-rose-900 dark:text-rose-400 dark:hover:text-rose-300"
+                        >
+                          Yes
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeleteId(null)}
+                          className="cursor-pointer text-neutral-400 hover:text-neutral-950 dark:text-neutral-500 dark:hover:text-white"
+                        >
+                          No
+                        </button>
+                      </div>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => openEditor(card)}
+                          className="cursor-pointer p-2 text-neutral-400 hover:text-neutral-950 dark:hover:text-neutral-100"
+                          title="Edit"
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeleteId(card.id)}
+                          className="cursor-pointer p-2 text-neutral-400 hover:text-rose-600 dark:hover:text-rose-400"
+                          title="Delete"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </>
+                    )}
                   </div>
                 </div>
               );
