@@ -46,9 +46,9 @@ interface PracticeRunnerProps {
 }
 
 const DIFFICULTY_LABEL: Record<Question["difficulty"], string> = {
-  foundation: "Band 6.5",
-  "band-7": "Band 7.5",
-  "band-8-plus": "Band 8.5+",
+  foundation: "Foundation",
+  "band-7": "Intermediate",
+  "band-8-plus": "Advanced",
 };
 
 export function PracticeRunner({

@@ -6,7 +6,7 @@ export const linkingWordsLessons: Lesson[] = [
     unitSlug: "writing",
     title: "Linking Words: Contrast & Concession",
     studyTip: {
-      title: "Meaning + Grammar = Band 8 Cohesion",
+      title: "Meaning + Grammar = Strong Cohesion",
       bullets: [
         "'Despite' and 'In spite of' are prepositions—they take a noun phrase or -ing form, NEVER a full subject + verb clause.",
         "'Although', 'Even though', and 'Whereas' are subordinating conjunctions—they introduce a clause with a subject and verb.",
@@ -549,7 +549,7 @@ export const linkingWordsLessons: Lesson[] = [
         difficulty: "foundation",
         skillTag: "Balanced Policy Position",
         prompt:
-          "Which statement takes a measured, Band 8 position on taxing sugary drinks?",
+          "Which statement takes a measured, balanced position on taxing sugary drinks?",
         choices: [
           {
             id: "a",
@@ -806,7 +806,7 @@ export const linkingWordsLessons: Lesson[] = [
           "Which concise verb phrase means 'usually / generally have a tendency to'?",
         ],
         explanation:
-          "'Tend to' is one of the cleanest, most idiomatic Band 8+ hedging structures in IELTS Writing.",
+          "'Tend to' is one of the cleanest, most idiomatic hedging structures in academic writing.",
       },
       {
         id: "hedge-13",
@@ -835,7 +835,7 @@ export const linkingWordsLessons: Lesson[] = [
         ],
         answerId: "b",
         hints: [
-          "High-band IELTS essays treat opposing viewpoints respectfully before offering a measured rebuttal.",
+          "Strong academic essays treat opposing viewpoints respectfully before offering a measured rebuttal.",
         ],
         explanation:
           "Option B fairly summarises the strongest argument for fees ('fund laboratories') before qualifying its own stance ('yet income-contingent loans remain vital').",
@@ -1001,7 +1001,7 @@ export const linkingWordsLessons: Lesson[] = [
         context:
           "Original: \"The committee reached a conclusion that the clinic needed to carry out an expansion of its opening hours.\"",
         prompt:
-          "Which sentence removes the padded weak verbs while keeping a formal Band 8 tone?",
+          "Which sentence removes the padded weak verbs while keeping a formal academic tone?",
         choices: [
           {
             id: "a",
@@ -1103,7 +1103,7 @@ export const linkingWordsLessons: Lesson[] = [
         context:
           "Original: \"The introduction of the regulation of short-term rentals led to the stabilisation of neighbourhood housing prices.\"",
         prompt:
-          "Which revision strikes the best Band 8–9 balance between clarity and academic style?",
+          "Which revision strikes the best balance between clarity and academic style?",
         choices: [
           {
             id: "a",
@@ -1283,7 +1283,7 @@ export const linkingWordsLessons: Lesson[] = [
           "Convert 'increasingly rely on' into 'growing reliance on' while keeping the rest of the sentence driven by a strong verb ('has eroded').",
         ],
         explanation:
-          "Option B pairs a single smooth nominalisation ('growing reliance on social media') with a strong active verb ('has steadily eroded')—ideal Band 8–9 control.",
+          "Option B pairs a single smooth nominalisation ('growing reliance on social media') with a strong active verb ('has steadily eroded') for clear, natural academic style.",
       },
       {
         id: "nom-13",
@@ -1348,7 +1348,7 @@ export const linkingWordsLessons: Lesson[] = [
         context:
           "Sentence 1: \"Coastal wetlands are disappearing as developers drain marshes for seaside resorts.\"",
         prompt:
-          "Which follow-up sentence uses nominalisation most effectively to create Band 8–9 cohesion?",
+          "Which follow-up sentence uses nominalisation most effectively to create strong cohesion?",
         choices: [
           {
             id: "a",

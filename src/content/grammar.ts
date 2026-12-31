@@ -943,7 +943,7 @@ export const grammarLessons: Lesson[] = [
     unitSlug: "grammar",
     title: "Agreement & Relative Clauses",
     studyTip: {
-      title: "High-band clause checklist",
+      title: "Academic clause checklist",
       bullets: [
         "Find the true head noun of the subject—ignore words inside prepositional phrases ('of ...', 'among ...', 'in ...').",
         "Use 'which' (never 'that') in non-defining relative clauses set off by commas.",

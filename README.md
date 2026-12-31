@@ -8,7 +8,7 @@ A Khan Academy–inspired IELTS preparation platform built with **Next.js (App R
 - **Grammar Drills (`grammar`)**: Subject–verb agreement, non-defining relative clauses, dangling participles, process passive voice, formal conditionals, and negative inversion.
 - **Punctuation Drills (`punctuation`)**: Live sentence-preview drills for comma splices, introductory clauses, subject–verb boundaries, colons, semicolons, and possessives.
 - **Linking Words & Cohesion (`linking-words`)**: Contrast, concession, cause/effect, and academic addition markers with clause-syntax explanations.
-- **Academic Vocabulary (`vocabulary`)**: High-band academic collocations, IELTS paraphrasing, and context-clue drills.
+- **Academic Vocabulary (`vocabulary`)**: Academic collocations, IELTS paraphrasing, and context-clue drills.
 - **Local Progress & Review Queue**: Mastery levels (`Not started` → `Attempted` → `Familiar` → `Proficient` → `Mastered`), daily streak tracking, and an automatic `/review` queue for missed questions—abstracted behind `ProgressRepository` so Phase 2 account sync can drop in cleanly.
 
 ## Getting Started

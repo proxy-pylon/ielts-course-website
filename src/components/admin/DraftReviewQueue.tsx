@@ -94,7 +94,13 @@ export function DraftReviewQueue({
           <span>·</span>
           <span>{q.skillTag}</span>
           <span>·</span>
-          <span>{q.difficulty}</span>
+          <span>
+            {q.difficulty === "foundation"
+              ? "Foundation"
+              : q.difficulty === "band-7"
+              ? "Intermediate"
+              : "Advanced"}
+          </span>
         </div>
 
         <button

@@ -247,7 +247,7 @@ export const vocabularyExtraByLesson: Record<string, Question[]> = {
       options: ["address", "speak", "reply", "hit"],
       answer: "address",
       hints: ["Look for the formal verb meaning 'deal with a problem directly'."],
-      explanation: "'Address the root cause / issue / problem' is high-frequency Band 8 IELTS vocabulary.",
+      explanation: "'Address the root cause / issue / problem' is high-frequency academic IELTS vocabulary.",
     },
     {
       id: "vocab-23",
@@ -286,7 +286,7 @@ export const vocabularyExtraByLesson: Record<string, Question[]> = {
       options: ["widening", "tall", "steep", "heavy"],
       answer: "widening",
       hints: ["Think of a gap or disparity that is growing larger over time."],
-      explanation: "'A widening disparity / gap' is a natural Band 8+ academic collocation.",
+      explanation: "'A widening disparity / gap' is a natural academic collocation.",
     },
     {
       id: "vocab-26",
@@ -312,7 +312,7 @@ export const vocabularyExtraByLesson: Record<string, Question[]> = {
       options: ["far-reaching", "far-going", "long-walking", "wide-running"],
       answer: "far-reaching",
       hints: ["Pick the compound adjective meaning 'having wide, long-term effects'."],
-      explanation: "'Far-reaching consequences / implications' is a classic Band 8+ academic collocation.",
+      explanation: "'Far-reaching consequences / implications' is a classic academic collocation.",
     },
   ],
   "advanced-vocabulary": [

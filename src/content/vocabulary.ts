@@ -256,7 +256,7 @@ export const vocabularyLessons: Lesson[] = [
           "'Abolish' applies to laws or systems, not storm impacts.",
         ],
         explanation:
-          "'Mitigate the impact (of something)' is a core Band 8+ academic collocation meaning to reduce the severity of a harmful effect.",
+          "'Mitigate the impact (of something)' is a core academic collocation meaning to reduce the severity of a harmful effect.",
       },
       {
         id: "vocab-02",
@@ -365,7 +365,7 @@ export const vocabularyLessons: Lesson[] = [
           "Which adjective means 'convincing and hard to ignore' when modifying 'evidence' or 'argument'?",
         ],
         explanation:
-          "'Compelling evidence' is a natural Band 8+ academic collocation meaning strong, persuasive evidence.",
+          "'Compelling evidence' is a natural academic collocation meaning strong, persuasive evidence.",
       },
     ],
   },
@@ -374,7 +374,7 @@ export const vocabularyLessons: Lesson[] = [
     unitSlug: "vocabulary",
     title: "Advanced Vocabulary",
     studyTip: {
-      title: "Decoding Band 8–9 academic terms",
+      title: "Decoding advanced academic terms",
       bullets: [
         "Use contrast signals ('yet', 'whereas', 'although', 'once regarded as') to pin down the exact nuance of unfamiliar Passage 3 terms.",
         "Pay attention to register and precision—two choices may share a general tone while only one matches the exact logic of the sentence.",

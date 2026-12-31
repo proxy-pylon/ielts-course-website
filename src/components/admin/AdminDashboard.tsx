@@ -974,9 +974,9 @@ export function AdminDashboard({ units, lessons }: AdminDashboardProps) {
                 }
                 className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
               >
-                <option value="foundation">Band 6.5</option>
-                <option value="band-7">Band 7.5</option>
-                <option value="band-8-plus">Band 8.5+</option>
+                <option value="foundation">Foundation</option>
+                <option value="band-7">Intermediate</option>
+                <option value="band-8-plus">Advanced</option>
               </select>
             </div>
 

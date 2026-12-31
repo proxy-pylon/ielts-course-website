@@ -230,7 +230,7 @@ export const writingExtraByLesson: Record<string, Question[]> = {
       hints: [
         "Notice what follows is a noun phrase ('the need for...'), not a full clause.",
       ],
-      explanation: "'Hence + noun phrase' is a crisp Band 8+ way to state a logical consequence.",
+      explanation: "'Hence + noun phrase' is a crisp academic way to state a logical consequence.",
     },
     {
       id: "link-30",
@@ -350,7 +350,7 @@ export const writingExtraByLesson: Record<string, Question[]> = {
       type: "cloze",
       difficulty: "band-8-plus",
       skillTag: "Formal Adjective",
-      prompt: "Replace 'very important' with a higher-band academic adjective.",
+      prompt: "Replace 'very important' with a more precise academic adjective.",
       beforeBlank: "Transparent auditing is",
       afterBlank: "if municipalities wish to maintain public confidence in green bonds.",
       options: ["indispensable", "super key", "pretty huge", "really big"],
@@ -358,7 +358,7 @@ export const writingExtraByLesson: Record<string, Question[]> = {
       hints: [
         "Pick the formal adjective meaning 'absolutely necessary'.",
       ],
-      explanation: "'Indispensable' (or 'essential') expresses vital necessity with Band 8+ lexical precision.",
+      explanation: "'Indispensable' (or 'essential') expresses vital necessity with strong lexical precision.",
     },
     {
       id: "writ-14",
@@ -378,7 +378,7 @@ export const writingExtraByLesson: Record<string, Question[]> = {
       hints: [
         "Academic English frequently turns actions ('people adopting...') into compact noun phrases ('the adoption of...').",
       ],
-      explanation: "'The rapid adoption of generative software' is crisp nominalisation—a hallmark of Band 8+ Writing.",
+      explanation: "'The rapid adoption of generative software' is crisp nominalisation—clear, concise academic writing.",
     },
   ],
 };
