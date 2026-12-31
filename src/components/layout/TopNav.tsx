@@ -144,22 +144,13 @@ export function TopNav() {
             </time>
 
             <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-              <nav className="hidden items-center gap-1 sm:flex">
-                <Link href="/word-bank" className={navLinkClass(false)}>
-                  <span>Word Bank</span>
-                  {vocabCount > 0 && (
-                    <span className="font-sans text-[11px] font-normal text-neutral-400 tabular-nums dark:text-neutral-500">
-                      ({vocabCount})
-                    </span>
-                  )}
-                </Link>
-
-                {showAdmin && (
+              {showAdmin && (
+                <nav className="hidden items-center gap-1 sm:flex">
                   <Link href="/admin" className={navLinkClass(false)}>
                     Admin
                   </Link>
-                )}
-              </nav>
+                </nav>
+              )}
 
               <ThemeToggle />
               {authControls}

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useProgress } from "@/hooks/use-progress";
+import { useVocab } from "@/components/providers/VocabProvider";
 import {
   getAccuracyPercent,
   getMissedQuestionIds,
@@ -22,6 +23,7 @@ const LEFT_COLUMN_SLUGS = new Set<UnitSlug>(["listening", "reading", "writing"])
 
 export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
   const { progress, isLoaded, resetProgress } = useProgress();
+  const { cards, isLoaded: vocabLoaded } = useVocab();
   const [activeFilter, setActiveFilter] = useState<"all" | UnitSlug>("all");
   const [openTipKey, setOpenTipKey] = useState<string | null>(null);
   const [confirmResetOpen, setConfirmResetOpen] = useState(false);
@@ -33,6 +35,7 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
   const missedCount = isLoaded
     ? getMissedQuestionIds(progress.attempts).length
     : 0;
+  const vocabCount = vocabLoaded ? cards.length : 0;
 
   const visibleUnits =
     activeFilter === "all"
@@ -204,6 +207,15 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
         </p>
 
         <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/word-bank"
+            className="inline-flex items-center gap-1.5 border border-neutral-900 bg-transparent px-3.5 py-2 font-sans text-[11px] font-semibold tracking-[0.09em] text-neutral-950 uppercase transition-colors hover:bg-neutral-950 hover:text-white dark:border-neutral-300 dark:text-neutral-100 dark:hover:bg-neutral-100 dark:hover:text-neutral-950"
+          >
+            <span>
+              Word Bank{vocabCount > 0 ? ` (${vocabCount})` : ""}
+            </span>
+          </Link>
+
           {missedCount > 0 && (
             <Link
               href="/review"
