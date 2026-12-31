@@ -1376,4 +1376,455 @@ export const linkingWordsLessons: Lesson[] = [
       },
     ],
   },
+  {
+    slug: "handling-naysayers",
+    unitSlug: "writing",
+    title: "Handling Naysayers",
+    studyTip: {
+      title: "Planting a naysayer (\"They Say / I Say\")",
+      bullets: [
+        "As Gerald Graff and Cathy Birkenstein explain in \"They Say / I Say\", planting a naysayer—introducing a fair objection to your own view—makes your essay more persuasive, not weaker.",
+        "State the opposing view fairly (avoid strawmen) and signal the other side's voice clearly ('Critics argue that...', 'Admittedly...') so you never sound like you are contradicting yourself.",
+        "Answer the actual concern: admit what is reasonable in the objection, then pivot back ('However...', 'Even so...', 'While it is true that...') to show why your main point still holds.",
+      ],
+    },
+    questions: [
+      {
+        id: "nay-01",
+        type: "mcq",
+        difficulty: "foundation",
+        skillTag: "Fair Naysayer (No Strawman)",
+        context: "Your view: Schools should ban smartphones during class.",
+        prompt: "Which sentence states the opposing view fairly?",
+        choices: [
+          {
+            id: "a",
+            text: "People who disagree just want teenagers to stay addicted to their phones all day.",
+          },
+          {
+            id: "b",
+            text: "Some parents argue that students need their phones at school in case of an emergency.",
+          },
+          {
+            id: "c",
+            text: "Nobody who cares about education could ever support phones in school.",
+          },
+          {
+            id: "d",
+            text: "Opponents foolishly think texting is more important than learning.",
+          },
+        ],
+        answerId: "b",
+        hints: [
+          "In \"They Say / I Say\", a strong essay answers the smartest version of the other side, not a silly caricature.",
+        ],
+        explanation:
+          "Option B presents a real, reasonable concern (safety in an emergency). Options A, C, and D mock or exaggerate the other side (strawmanning).",
+      },
+      {
+        id: "nay-02",
+        type: "mcq",
+        difficulty: "foundation",
+        skillTag: "Fair Naysayer (No Strawman)",
+        context: "Your view: Cities should build more protected bike lanes.",
+        prompt:
+          "Which sentence introduces a reasonable naysayer rather than a strawman?",
+        choices: [
+          {
+            id: "a",
+            text: "Car drivers are simply too lazy to exercise and hate seeing cyclists on the road.",
+          },
+          {
+            id: "b",
+            text: "Some drivers worry that turning car lanes into bike lanes could make rush-hour traffic worse.",
+          },
+          {
+            id: "c",
+            text: "People who oppose bike lanes want cities to stay polluted forever.",
+          },
+          {
+            id: "d",
+            text: "Anyone against bike lanes obviously has no concern for human safety.",
+          },
+        ],
+        answerId: "b",
+        hints: [
+          "Look for a practical, respectful reason a real person might actually give.",
+        ],
+        explanation:
+          "Option B gives a realistic objection about rush-hour congestion that you can then answer directly. The other choices attack drivers' motives instead of their argument.",
+      },
+      {
+        id: "nay-03",
+        type: "mcq",
+        difficulty: "band-7",
+        skillTag: "Fair Naysayer (No Strawman)",
+        context:
+          "Your view: Traditional zoos should gradually be replaced by larger wildlife sanctuaries.",
+        prompt:
+          "Which sentence represents the opposing view fairly before you reply to it?",
+        choices: [
+          {
+            id: "a",
+            text: "People who like zoos just enjoy watching sad animals trapped in tiny cages.",
+          },
+          {
+            id: "b",
+            text: "Supporters of zoos point out that many zoos help protect endangered species and teach children about wildlife.",
+          },
+          {
+            id: "c",
+            text: "Zoo owners only care about ticket money and never feed their animals properly.",
+          },
+          {
+            id: "d",
+            text: "Nobody with basic kindness can make a single argument in favour of zoos.",
+          },
+        ],
+        answerId: "b",
+        hints: [
+          "Ask yourself: would someone who actually supports zoos recognise their own view in this sentence?",
+        ],
+        explanation:
+          "Option B states the strongest real case for zoos (conservation and education). Answering a strong objection makes your own essay far more convincing.",
+      },
+      {
+        id: "nay-04",
+        type: "cloze",
+        difficulty: "foundation",
+        skillTag: "Signalling the Other Voice",
+        prompt:
+          "Pick the opening that makes it clear you are introducing the opposing view, not stating your own opinion.",
+        beforeBlank: "",
+        afterBlank:
+          "a gap year can make it harder to get back into studying. However, most students return to university feeling more focused and motivated.",
+        options: [
+          "Critics argue that",
+          "I strongly believe that",
+          "It is a clear fact that",
+          "In my opinion,",
+        ],
+        answer: "Critics argue that",
+        hints: [
+          "Notice the second sentence pivots with 'However' to defend gap years—so the first sentence must belong to the other side.",
+        ],
+        explanation:
+          "'Critics argue that' clearly marks the first sentence as the naysayer's view so your reply in sentence 2 feels smooth instead of self-contradictory.",
+      },
+      {
+        id: "nay-05",
+        type: "cloze",
+        difficulty: "foundation",
+        skillTag: "Signalling the Other Voice",
+        prompt:
+          "Choose the word that signals a brief concession before you return to your main argument.",
+        beforeBlank: "",
+        afterBlank:
+          ", studying online gives students less face-to-face contact with teachers. Nevertheless, recorded lessons let learners review difficult topics at their own pace.",
+        options: ["Admittedly", "Therefore", "Finally", "Similarly"],
+        answer: "Admittedly",
+        hints: [
+          "Which adverb tells the reader, 'I accept this drawback is true, and now I am about to reply to it'?",
+        ],
+        explanation:
+          "'Admittedly' signals a fair concession to the naysayer and prepares the reader for the rebuttal introduced by 'Nevertheless'.",
+      },
+      {
+        id: "nay-06",
+        type: "mcq",
+        difficulty: "band-7",
+        skillTag: "Keeping Voices Separate",
+        context: "Your view: High schools should teach basic personal finance.",
+        prompt:
+          "Which pair of sentences introduces an objection clearly without sounding self-contradictory?",
+        choices: [
+          {
+            id: "a",
+            text: "School timetables are already too full for any new subjects. Schools should add personal finance lessons.",
+          },
+          {
+            id: "b",
+            text: "I believe school timetables have no room for extra classes, yet I think finance classes should be required.",
+          },
+          {
+            id: "c",
+            text: "Some teachers worry that school timetables are already full. However, even one short lesson a week can teach teenagers the basics of budgeting.",
+          },
+          {
+            id: "d",
+            text: "Personal finance is impossible to fit into school schedules, and therefore every school should teach it.",
+          },
+        ],
+        answerId: "c",
+        hints: [
+          "Make sure the opposing point is attributed to someone else ('Some teachers worry...') before you reply.",
+        ],
+        explanation:
+          "Option C cleanly separates the naysayer's voice ('Some teachers worry...') from the writer's reply ('However, even one short lesson a week...'). The other options sound like the writer is arguing against themselves.",
+      },
+      {
+        id: "nay-07",
+        type: "mcq",
+        difficulty: "foundation",
+        skillTag: "Answering the Actual Objection",
+        context:
+          "Naysayer: \"Some managers worry that employees who work from home can feel lonely.\"",
+        prompt: "Which reply directly answers this concern?",
+        choices: [
+          {
+            id: "a",
+            text: "However, working from home saves people a lot of money on bus tickets and petrol.",
+          },
+          {
+            id: "b",
+            text: "Still, I completely disagree because working from home is much better.",
+          },
+          {
+            id: "c",
+            text: "Even so, companies can prevent this by holding weekly team meetups and regular video calls.",
+          },
+          {
+            id: "d",
+            text: "Because of this, working from home is a bad idea and everyone should go back to the office.",
+          },
+        ],
+        answerId: "c",
+        hints: [
+          "Check which choice actually talks about loneliness rather than changing the subject or giving up your side.",
+        ],
+        explanation:
+          "Option C directly solves the loneliness concern (weekly meetups and video calls). Option A changes the topic to transport costs, B gives no reason, and D abandons your own view.",
+      },
+      {
+        id: "nay-08",
+        type: "mcq",
+        difficulty: "band-7",
+        skillTag: "Answering the Actual Objection",
+        context:
+          "Naysayer: \"Some parents worry that school uniforms stop children from expressing their personality.\"",
+        prompt:
+          "Which rebuttal directly addresses the concern about self-expression?",
+        choices: [
+          {
+            id: "a",
+            text: "However, school uniforms are usually much cheaper for families to buy.",
+          },
+          {
+            id: "b",
+            text: "Yet students can still express themselves through clubs, sports, art, and how they treat others.",
+          },
+          {
+            id: "c",
+            text: "Nevertheless, uniforms are a long tradition and schools should keep them.",
+          },
+          {
+            id: "d",
+            text: "Therefore, schools should cancel uniforms so children can wear whatever they want.",
+          },
+        ],
+        answerId: "b",
+        hints: [
+          "Don't switch to cost or tradition—reply specifically to the claim about expressing personality.",
+        ],
+        explanation:
+          "Option B answers the exact objection by showing that clothing is not the only way students express their personality.",
+      },
+      {
+        id: "nay-09",
+        type: "mcq",
+        difficulty: "band-8-plus",
+        skillTag: "Answering the Actual Objection",
+        context:
+          "Naysayer: \"Critics say that taxing fast food is unfair because lower-income families rely on cheap meals.\"",
+        prompt:
+          "Which reply engages directly with the fairness and cost objection?",
+        choices: [
+          {
+            id: "a",
+            text: "However, fast food causes serious health problems, so people should avoid it anyway.",
+          },
+          {
+            id: "b",
+            text: "Yet governments can use the tax revenue to make fresh fruit and vegetables cheaper for those same families.",
+          },
+          {
+            id: "c",
+            text: "Still, critics are wrong because healthy eating is more important than prices.",
+          },
+          {
+            id: "d",
+            text: "As a result, fast food taxes clearly hurt poor families and should never be used.",
+          },
+        ],
+        answerId: "b",
+        hints: [
+          "Look for the reply that solves the money problem for lower-income families rather than ignoring it.",
+        ],
+        explanation:
+          "Option B directly answers the cost objection by explaining how the tax money can lower the price of healthy food for the same families.",
+      },
+      {
+        id: "nay-10",
+        type: "mcq",
+        difficulty: "foundation",
+        skillTag: "Strategic Concession",
+        context: "Your view: University education should be free.",
+        prompt:
+          "Which sentence admits a real drawback while still defending your opinion?",
+        choices: [
+          {
+            id: "a",
+            text: "Making university free costs almost nothing and has no downsides at all.",
+          },
+          {
+            id: "b",
+            text: "Free university is too expensive for taxpayers, so students should pay for it themselves.",
+          },
+          {
+            id: "c",
+            text: "Admittedly, free university costs taxpayers money, but graduates usually earn more and pay higher taxes later.",
+          },
+          {
+            id: "d",
+            text: "Many people say university is expensive, and they are completely right that it should not be free.",
+          },
+        ],
+        answerId: "c",
+        hints: [
+          "A good concession admits a real point ('costs taxpayers money') and then explains why your main view still wins.",
+        ],
+        explanation:
+          "Option C avoids both traps: it does not pretend university is free to run (A), and it does not surrender to the other side (B, D).",
+      },
+      {
+        id: "nay-11",
+        type: "mcq",
+        difficulty: "band-7",
+        skillTag: "Strategic Concession",
+        context:
+          "Your view: A four-day workweek benefits both workers and companies.",
+        prompt:
+          "Which sentence concedes a fair limit without weakening your main argument?",
+        choices: [
+          {
+            id: "a",
+            text: "A four-day workweek works easily for every single job in the world with zero problems.",
+          },
+          {
+            id: "b",
+            text: "Because hospitals need staff seven days a week, a four-day workweek is impossible anywhere.",
+          },
+          {
+            id: "c",
+            text: "Of course, a four-day week may not fit every job, such as emergency medicine, yet in most offices staff get the same work done with less burnout.",
+          },
+          {
+            id: "d",
+            text: "Some employers complain about shorter weeks, and they are right that workers need five full days.",
+          },
+        ],
+        answerId: "c",
+        hints: [
+          "Notice how narrowing the scope ('may not fit every job, ... yet in most offices...') keeps your claim realistic and strong.",
+        ],
+        explanation:
+          "Option C uses strategic concession: it admits an obvious exception (emergency medicine) so the main claim about office jobs becomes much harder to attack.",
+      },
+      {
+        id: "nay-12",
+        type: "mcq",
+        difficulty: "band-8-plus",
+        skillTag: "Strategic Concession",
+        context:
+          "Your view: Schools should teach students how to use AI tools responsibly rather than banning them.",
+        prompt:
+          "Which sentence concedes a valid concern while keeping your main argument intact?",
+        choices: [
+          {
+            id: "a",
+            text: "Students would never use AI to copy homework, so banning it makes no sense.",
+          },
+          {
+            id: "b",
+            text: "Because students might use AI to cheat, schools should ban all AI tools completely.",
+          },
+          {
+            id: "c",
+            text: "While it is true that some students may use AI to copy homework, teaching them how to check and question its answers prepares them better for real jobs.",
+          },
+          {
+            id: "d",
+            text: "Teachers are right that AI ruins student writing, so it does not belong in classrooms.",
+          },
+        ],
+        answerId: "c",
+        hints: [
+          "Look for 'admit the real risk → show why your approach is still better'.",
+        ],
+        explanation:
+          "Option C acknowledges the cheating risk honestly ('While it is true that...') and pivots cleanly to a stronger reason for guided AI education.",
+      },
+      {
+        id: "nay-13",
+        type: "cloze",
+        difficulty: "foundation",
+        skillTag: "Concession & Pivot Grammar",
+        prompt:
+          "Complete the sentence so the concession and reply flow smoothly.",
+        beforeBlank: "",
+        afterBlank:
+          "daily homework can build good study habits, giving young children hours of extra work leaves them too tired to play and rest.",
+        options: ["While it is true that", "Despite", "However,", "Because"],
+        answer: "While it is true that",
+        hints: [
+          "The first half is a full clause ('daily homework can build...') followed by a comma and the opposite point.",
+        ],
+        explanation:
+          "'While it is true that' introduces a full concessive clause smoothly before you pivot to your main point in the second half of the sentence.",
+      },
+      {
+        id: "nay-14",
+        type: "cloze",
+        difficulty: "band-7",
+        skillTag: "Concession & Pivot Grammar",
+        prompt:
+          "Choose the transition that pivots cleanly from the naysayer to your reply after a semicolon.",
+        beforeBlank:
+          "Some people say living abroad makes students feel homesick;",
+        afterBlank:
+          ", dealing with a new culture helps young people become much more independent.",
+        options: ["however", "although", "despite", "because"],
+        answer: "however",
+        hints: [
+          "Look at the punctuation: there is a semicolon before the blank and a comma right after it.",
+        ],
+        explanation:
+          "After a semicolon (and before a comma), 'however' pivots cleanly from the objection to your counter-point. 'Although' and 'despite' cannot sit between a semicolon and a comma here.",
+      },
+      {
+        id: "nay-15",
+        type: "cloze",
+        difficulty: "band-8-plus",
+        skillTag: "Naysayer Pivot Phrase",
+        prompt:
+          "Pick the natural academic phrase that connects the objection to what it misses.",
+        beforeBlank:
+          "A common objection is that everyone can read online now;",
+        afterBlank:
+          "many low-income families still depend on public libraries for free books, quiet study space, and internet access.",
+        options: [
+          "this view overlooks the fact that",
+          "despite the fact that",
+          "although it is true that",
+          "for example because",
+        ],
+        answer: "this view overlooks the fact that",
+        hints: [
+          "After a semicolon, you need a complete clause ('this view overlooks...') that introduces the gap in the naysayer's argument.",
+        ],
+        explanation:
+          "'This view overlooks the fact that...' is a clear, flexible \"They Say / I Say\" template for pointing out what a counterargument leaves out.",
+      },
+    ],
+  },
 ];
