@@ -1,15 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" fill="#121212" />
-  <text
-    x="16"
-    y="22.5"
-    text-anchor="middle"
-    fill="#f9f8f4"
-    font-family="Georgia, 'Times New Roman', serif"
-    font-size="18.5"
-    font-weight="700"
-    letter-spacing="-0.8"
-  >
-    ID
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Warm newsprint square with crisp ink frame -->
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" fill="#f9f8f4" stroke="#121212" stroke-width="1.5" />
+
+  <!-- Top and bottom masthead rules -->
+  <rect x="5" y="4.5" width="22" height="2" fill="#121212" />
+  <rect x="5" y="25.5" width="22" height="1.5" fill="#121212" />
+
+  <!-- Fancy engraved Didone serif "I" -->
+  <path
+    d="M9.8 8.8 H22.2 V10.3 C19.8 10.4 18.6 11.1 18.6 13.0 V19.0 C18.6 20.9 19.8 21.6 22.2 21.7 V23.2 H9.8 V21.7 C12.2 21.6 13.4 20.9 13.4 19.0 V13.0 C13.4 11.1 12.2 10.4 9.8 10.3 Z"
+    fill="#121212"
+  />
+  <!-- Classic engraved newspaper inline highlight -->
+  <rect x="15.35" y="10.8" width="1.3" height="10.4" fill="#f9f8f4" />
+
+  <!-- Subtle symmetrical printer's diamond ornaments -->
+  <polygon points="8.6,16 9.9,14.7 11.2,16 9.9,17.3" fill="#121212" />
+  <polygon points="20.8,16 22.1,14.7 23.4,16 22.1,17.3" fill="#121212" />
 </svg>
