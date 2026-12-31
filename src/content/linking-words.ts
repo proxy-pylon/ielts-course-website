@@ -890,4 +890,490 @@ export const linkingWordsLessons: Lesson[] = [
       },
     ],
   },
+  {
+    slug: "nominalisation",
+    unitSlug: "writing",
+    title: "Nominalisation",
+    studyTip: {
+      title: "Using nominalisation strategically",
+      bullets: [
+        "Avoid weak verb + noun bloat: prefer strong verbs ('decided to implement', 'examined') over padded phrases ('made a decision to give an implementation to').",
+        "Avoid noun-stacking: piling three or four 'of' nouns into one sentence ('the prevention of the deterioration of...') makes writing stiff—unpack them into clear verbs.",
+        "Use nominalisation purposefully to paraphrase prompts ('Governments should invest...' → 'Investment by governments should...') and to link sentences cohesively ('...moving to cities. This migration...').",
+      ],
+    },
+    questions: [
+      {
+        id: "nom-01",
+        type: "mcq",
+        difficulty: "foundation",
+        skillTag: "Cutting Weak Verbs",
+        context:
+          "Original: \"The government made a decision to give an implementation to the new law.\"",
+        prompt:
+          "Which revision replaces the weak verb constructions with clear, direct academic verbs?",
+        choices: [
+          {
+            id: "a",
+            text: "The government made the implementation of a decision regarding the new law.",
+          },
+          {
+            id: "b",
+            text: "The government decided to implement the new law.",
+          },
+          {
+            id: "c",
+            text: "A decision was given by the government for the implementation of the new law.",
+          },
+          {
+            id: "d",
+            text: "The government did a decision and gave implementation to the new law.",
+          },
+        ],
+        answerId: "b",
+        hints: [
+          "Spot the hidden actions trapped inside nouns: 'made a decision' → 'decided', 'give an implementation' → 'implement'.",
+        ],
+        explanation:
+          "Option B turns padded weak-verb phrases ('made a decision', 'give an implementation') back into crisp main verbs ('decided to implement').",
+      },
+      {
+        id: "nom-02",
+        type: "cloze",
+        difficulty: "foundation",
+        skillTag: "Strong Verb Replacement",
+        prompt:
+          "Replace the wordy phrase 'conducted an examination of' with a single strong verb.",
+        beforeBlank: "Before approving the rail corridor, municipal engineers",
+        afterBlank: "the soil stability along the riverbank.",
+        options: [
+          "examined",
+          "made an examination for",
+          "gave an analysis to",
+          "did a check on",
+        ],
+        answer: "examined",
+        hints: [
+          "Choose the direct action verb instead of a weak support verb ('made', 'gave', 'did') + noun.",
+        ],
+        explanation:
+          "'Examined' expresses the exact meaning in one formal word, eliminating unnecessary weak-verb padding.",
+      },
+      {
+        id: "nom-03",
+        type: "mcq",
+        difficulty: "band-7",
+        skillTag: "Cutting Weak Verbs",
+        context:
+          "Original: \"Local schools should take action to make an improvement to their sports facilities.\"",
+        prompt:
+          "Which revision expresses the same idea more concisely without weak verbs?",
+        choices: [
+          {
+            id: "a",
+            text: "Local schools should give an improvement to their sports facilities through action.",
+          },
+          {
+            id: "b",
+            text: "Local schools should improve their sports facilities.",
+          },
+          {
+            id: "c",
+            text: "The taking of action for facility improvement should be done by local schools.",
+          },
+          {
+            id: "d",
+            text: "Local schools should make better improvement of their sports facilities.",
+          },
+        ],
+        answerId: "b",
+        hints: [
+          "Ask what the real action is: 'take action to make an improvement to' simply means 'improve'.",
+        ],
+        explanation:
+          "Option B removes two empty verb phrases ('take action', 'make an improvement to') and lets the strong verb 'improve' carry the sentence.",
+      },
+      {
+        id: "nom-04",
+        type: "mcq",
+        difficulty: "band-7",
+        skillTag: "Avoiding Redundant Support Verbs",
+        context:
+          "Original: \"The committee reached a conclusion that the clinic needed to carry out an expansion of its opening hours.\"",
+        prompt:
+          "Which sentence removes the padded weak verbs while keeping a formal Band 8 tone?",
+        choices: [
+          {
+            id: "a",
+            text: "The committee concluded that the clinic needed to expand its opening hours.",
+          },
+          {
+            id: "b",
+            text: "The committee gave a conclusion that an expansion of opening hours had to be made by the clinic.",
+          },
+          {
+            id: "c",
+            text: "A conclusion was reached by the committee regarding the carrying out of an expansion of clinic hours.",
+          },
+          {
+            id: "d",
+            text: "The committee made a conclusion that the clinic should do an expansion of its hours.",
+          },
+        ],
+        answerId: "a",
+        hints: [
+          "Turn 'reached a conclusion' into 'concluded' and 'carry out an expansion of' into 'expand'.",
+        ],
+        explanation:
+          "Option A replaces both weak-verb constructions with 'concluded' and 'expand', producing tighter, more authoritative academic prose.",
+      },
+      {
+        id: "nom-05",
+        type: "mcq",
+        difficulty: "foundation",
+        skillTag: "Unpacking Noun Chains",
+        context:
+          "Original: \"The prevention of the deterioration of the environment requires the reduction of pollution.\"",
+        prompt:
+          "This sentence stacks too many nominalisations. Which revision is clearest and most natural?",
+        choices: [
+          {
+            id: "a",
+            text: "The reduction of pollution is required for the prevention of environmental deterioration.",
+          },
+          {
+            id: "b",
+            text: "To prevent the environment from deteriorating, we must reduce pollution.",
+          },
+          {
+            id: "c",
+            text: "Environmental deterioration prevention requires pollution reduction implementation.",
+          },
+          {
+            id: "d",
+            text: "Preventing the deterioration of the environment is the requirement of reducing pollution.",
+          },
+        ],
+        answerId: "b",
+        hints: [
+          "Unpack the chain of abstract nouns ('prevention', 'deterioration', 'reduction') back into natural verbs.",
+        ],
+        explanation:
+          "Option B turns three stacked nominalisations ('prevention', 'deterioration', 'reduction') into clean verbs ('prevent', 'deteriorating', 'reduce'), making the sentence immediately readable.",
+      },
+      {
+        id: "nom-06",
+        type: "mcq",
+        difficulty: "band-7",
+        skillTag: "Unpacking Noun Chains",
+        context:
+          "Original: \"The achievement of the improvement of urban air quality depends on the restriction of the use of older diesel vehicles.\"",
+        prompt:
+          "Which revision breaks up the heavy 'of' chain while keeping a formal IELTS Task 2 register?",
+        choices: [
+          {
+            id: "a",
+            text: "Improving urban air quality depends on restricting older diesel vehicles.",
+          },
+          {
+            id: "b",
+            text: "The improvement of urban air quality is dependent upon the restriction of older diesel vehicle usage.",
+          },
+          {
+            id: "c",
+            text: "Urban air quality improvement achievement requires older diesel vehicle use restriction.",
+          },
+          {
+            id: "d",
+            text: "Achieving the improvement of air quality in cities needs the restriction of the use of diesel cars.",
+          },
+        ],
+        answerId: "a",
+        hints: [
+          "Eliminate redundant nouns like 'achievement' and 'use', and use concise -ing gerunds ('Improving...', 'restricting...').",
+        ],
+        explanation:
+          "Option A cuts four stacked 'of' phrases down to two crisp gerund clauses ('Improving...' and 'restricting...') with zero loss of meaning.",
+      },
+      {
+        id: "nom-07",
+        type: "mcq",
+        difficulty: "band-8-plus",
+        skillTag: "Balancing Nouns and Verbs",
+        context:
+          "Original: \"The introduction of the regulation of short-term rentals led to the stabilisation of neighbourhood housing prices.\"",
+        prompt:
+          "Which revision strikes the best Band 8–9 balance between clarity and academic style?",
+        choices: [
+          {
+            id: "a",
+            text: "The regulation introduction for short-term rentals caused housing price stabilisation in neighbourhoods.",
+          },
+          {
+            id: "b",
+            text: "Regulating short-term rentals helped stabilise neighbourhood housing prices.",
+          },
+          {
+            id: "c",
+            text: "The introduction of regulations on the renting of short-term homes led to the stabilisation of prices.",
+          },
+          {
+            id: "d",
+            text: "Short-term rentals got regulated, so neighbourhood housing prices stopped going crazy.",
+          },
+        ],
+        answerId: "b",
+        hints: [
+          "Reject both clunky noun pile-ups (A, C) and overly casual phrasing (D).",
+        ],
+        explanation:
+          "Option B unpacks three stacked nominalisations ('introduction', 'regulation', 'stabilisation') into a tight, formal academic sentence.",
+      },
+      {
+        id: "nom-08",
+        type: "mcq",
+        difficulty: "band-8-plus",
+        skillTag: "Spotting Artificial Nominalisation",
+        prompt:
+          "Which Task 2 sentence avoids unnatural over-nominalisation while maintaining formal academic style?",
+        choices: [
+          {
+            id: "a",
+            text: "The provision of the funding of public libraries enables the promotion of literacy among children.",
+          },
+          {
+            id: "b",
+            text: "The existence of the lack of affordable childcare causes the limitation of parental employment.",
+          },
+          {
+            id: "c",
+            text: "Funding public libraries effectively promotes early literacy among disadvantaged children.",
+          },
+          {
+            id: "d",
+            text: "The implementation of the expansion of bike lanes results in the enhancement of commuter safety.",
+          },
+        ],
+        answerId: "c",
+        hints: [
+          "Watch for repetitive 'The [noun] of the [noun] of...' patterns—those are classic signs of over-nominalisation.",
+        ],
+        explanation:
+          "Option C keeps the sentence energetic and formal with clear verbs ('Funding', 'promotes'). Options A, B, and D bury their ideas under heavy chains of abstract nouns.",
+      },
+      {
+        id: "nom-09",
+        type: "mcq",
+        difficulty: "foundation",
+        skillTag: "Paraphrasing Essay Prompts",
+        context:
+          "IELTS Prompt: \"Governments should invest more in public transport.\"",
+        prompt:
+          "Which paraphrase uses nominalisation naturally without sounding bloated?",
+        choices: [
+          {
+            id: "a",
+            text: "Investment in public transport by governments should be increased.",
+          },
+          {
+            id: "b",
+            text: "The making of investments into public transport should be done more by governments.",
+          },
+          {
+            id: "c",
+            text: "Public transport is something governments should put a lot more cash into.",
+          },
+          {
+            id: "d",
+            text: "The increase of the investment of governments in the transport of the public is necessary.",
+          },
+        ],
+        answerId: "a",
+        hints: [
+          "Nominalise just one key verb ('invest' → 'Investment') to shift the sentence structure cleanly.",
+        ],
+        explanation:
+          "Option A uses a single targeted nominalisation ('invest' → 'Investment in public transport') to paraphrase the prompt smoothly without stacking awkward 'of' chains or weak verbs.",
+      },
+      {
+        id: "nom-10",
+        type: "cloze",
+        difficulty: "band-7",
+        skillTag: "Paraphrasing Essay Prompts",
+        prompt:
+          "Nominalise 'people are consuming more processed food' to paraphrase the prompt concisely.",
+        beforeBlank: "Rising",
+        afterBlank: "has contributed to higher rates of diet-related illness.",
+        options: [
+          "consumption of processed food",
+          "consume of processed food",
+          "making consumption in processed food",
+          "consuming people of processed food",
+        ],
+        answer: "consumption of processed food",
+        hints: [
+          "What is the standard noun form of the verb 'consume', and which preposition links it to 'processed food'?",
+        ],
+        explanation:
+          "'Rising consumption of processed food' cleanly nominalises the clause 'people are consuming more processed food' into an academic noun phrase.",
+      },
+      {
+        id: "nom-11",
+        type: "mcq",
+        difficulty: "band-7",
+        skillTag: "Paraphrasing Essay Prompts",
+        context:
+          "IELTS Prompt: \"Many historic buildings are being demolished to make room for modern apartments.\"",
+        prompt:
+          "Which Task 2 opening uses nominalisation accurately to paraphrase this prompt?",
+        choices: [
+          {
+            id: "a",
+            text: "The demolition of historic buildings to make way for modern apartments has sparked concern among urban planners.",
+          },
+          {
+            id: "b",
+            text: "The demolishment of the building of historic places for the construction of modern flats is a big issue.",
+          },
+          {
+            id: "c",
+            text: "Demolishing is being done to many old buildings because developers want modern apartments.",
+          },
+          {
+            id: "d",
+            text: "The making of demolitions of historic structures has led to the creation of the concern of planners.",
+          },
+        ],
+        answerId: "a",
+        hints: [
+          "Turn the passive verb 'are being demolished' into the clean noun phrase 'The demolition of historic buildings'.",
+        ],
+        explanation:
+          "Option A uses one accurate nominalisation ('The demolition of historic buildings') as the subject, avoiding non-standard forms ('demolishment') and awkward 'of' chains.",
+      },
+      {
+        id: "nom-12",
+        type: "mcq",
+        difficulty: "band-8-plus",
+        skillTag: "Paraphrasing Essay Prompts",
+        context:
+          "IELTS Prompt: \"Young people increasingly rely on social media for daily news rather than traditional newspapers.\"",
+        prompt:
+          "Which sentence best uses targeted nominalisation to paraphrase the prompt?",
+        choices: [
+          {
+            id: "a",
+            text: "The increase of the reliance of young people on social media instead of newspapers is happening fast.",
+          },
+          {
+            id: "b",
+            text: "Young people's growing reliance on social media for daily news has steadily eroded newspaper readership.",
+          },
+          {
+            id: "c",
+            text: "A reliance is being made by young people on social media rather than doing newspaper reading.",
+          },
+          {
+            id: "d",
+            text: "Social media reliance growth among youth news consumers causes newspaper reading reduction.",
+          },
+        ],
+        answerId: "b",
+        hints: [
+          "Convert 'increasingly rely on' into 'growing reliance on' while keeping the rest of the sentence driven by a strong verb ('has eroded').",
+        ],
+        explanation:
+          "Option B pairs a single smooth nominalisation ('growing reliance on social media') with a strong active verb ('has steadily eroded')—ideal Band 8–9 control.",
+      },
+      {
+        id: "nom-13",
+        type: "cloze",
+        difficulty: "foundation",
+        skillTag: "Cohesive Nominalisation",
+        prompt:
+          "Choose the nominalised summary noun that links smoothly back to the first sentence.",
+        beforeBlank: "More people are moving to cities to find jobs. This",
+        afterBlank: "is putting pressure on local housing.",
+        options: ["migration", "moving", "job", "housing"],
+        answer: "migration",
+        hints: [
+          "Which formal noun encapsulates 'people moving to cities' so Sentence 2 flows seamlessly from Sentence 1?",
+        ],
+        explanation:
+          "'This migration' summarises the entire previous action ('More people are moving to cities') in two words, creating tight academic cohesion.",
+      },
+      {
+        id: "nom-14",
+        type: "cloze",
+        difficulty: "band-7",
+        skillTag: "Cohesive Nominalisation",
+        prompt:
+          "Select the precise nominalisation to link Sentence 2 back to the policy in Sentence 1.",
+        beforeBlank:
+          "Several European cities have lowered off-peak metro fares to attract commuters. This",
+        afterBlank:
+          "has noticeably eased rush-hour congestion on ring roads.",
+        options: ["reduction", "cheapness", "attraction", "distance"],
+        answer: "reduction",
+        hints: [
+          "Nominalise the key verb 'have lowered' into a formal noun that pairs naturally with 'This'.",
+        ],
+        explanation:
+          "'This reduction' refers directly back to 'have lowered off-peak metro fares', linking cause and effect smoothly without repeating the whole first sentence.",
+      },
+      {
+        id: "nom-15",
+        type: "cloze",
+        difficulty: "band-7",
+        skillTag: "Cohesive Nominalisation",
+        prompt:
+          "Complete the cohesive link by nominalising 'are rapidly shifting' from the first sentence.",
+        beforeBlank:
+          "Consumers are rapidly shifting from cash payments to contactless mobile wallets. This",
+        afterBlank:
+          "has forced small retailers to upgrade their point-of-sale terminals.",
+        options: ["transition", "wallet", "cash", "purchase"],
+        answer: "transition",
+        hints: [
+          "Pick the abstract noun meaning 'a move or shift from one system to another'.",
+        ],
+        explanation:
+          "'This transition' neatly compresses 'shifting from cash payments to contactless mobile wallets' into a cohesive subject for the next sentence.",
+      },
+      {
+        id: "nom-16",
+        type: "mcq",
+        difficulty: "band-8-plus",
+        skillTag: "Cohesive Summary Nouns",
+        context:
+          "Sentence 1: \"Coastal wetlands are disappearing as developers drain marshes for seaside resorts.\"",
+        prompt:
+          "Which follow-up sentence uses nominalisation most effectively to create Band 8–9 cohesion?",
+        choices: [
+          {
+            id: "a",
+            text: "This disappearing of coastal wetlands from developers draining marshes leaves towns vulnerable to storm surges.",
+          },
+          {
+            id: "b",
+            text: "This loss of natural flood barriers leaves nearby towns far more vulnerable to storm surges.",
+          },
+          {
+            id: "c",
+            text: "This is leaving nearby towns far more vulnerable to storm surges.",
+          },
+          {
+            id: "d",
+            text: "The disappearance of the draining of wetlands creates vulnerability to storm surges.",
+          },
+        ],
+        answerId: "b",
+        hints: [
+          "Compare vague standalone 'This' (C) and clunky repetition (A) against 'This + [concise summary noun]'.",
+        ],
+        explanation:
+          "Option B uses anaphoric nominalisation ('This loss of natural flood barriers') both to refer smoothly back to disappearing wetlands and to add analytical precision.",
+      },
+    ],
+  },
 ];
