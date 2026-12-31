@@ -43,7 +43,10 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
       : units.filter((u) => u.slug === activeFilter);
 
   const leftColumnUnits = units.filter((u) => LEFT_COLUMN_SLUGS.has(u.slug));
-  const rightColumnUnits = units.filter((u) => !LEFT_COLUMN_SLUGS.has(u.slug));
+  const rightColumnUnits = [
+    ...units.filter((u) => !LEFT_COLUMN_SLUGS.has(u.slug) && !u.comingSoon),
+    ...units.filter((u) => !LEFT_COLUMN_SLUGS.has(u.slug) && u.comingSoon),
+  ];
 
   const renderUnitSection = (unit: UnitMetadata) => {
     const unitLessons = lessons.filter((l) => l.unitSlug === unit.slug);
@@ -193,7 +196,7 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
               <button
                 type="button"
                 onClick={() => setConfirmResetOpen(true)}
-                className="cursor-pointer font-medium text-neutral-400 underline-offset-4 transition-colors hover:text-neutral-950 hover:underline dark:text-neutral-500 dark:hover:text-neutral-200"
+                className="cursor-pointer font-medium text-neutral-400 uppercase underline-offset-4 transition-colors hover:text-neutral-950 hover:underline dark:text-neutral-500 dark:hover:text-neutral-200"
               >
                 Reset
               </button>

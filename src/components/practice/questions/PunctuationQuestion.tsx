@@ -32,7 +32,7 @@ export function PunctuationQuestion({
   };
 
   return (
-    <div className="mx-auto max-w-3xl rounded-xl border border-neutral-200 bg-white p-6 sm:p-8 dark:border-neutral-800 dark:bg-[#141414]">
+    <div className="mx-auto max-w-3xl border border-neutral-300/90 bg-[#fdfcf9] p-6 sm:p-8 dark:border-neutral-800 dark:bg-[#141413]">
       <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase dark:text-neutral-500">
         {question.prompt}
       </p>
@@ -50,7 +50,7 @@ export function PunctuationQuestion({
           </span>
           <span
             className={cn(
-              "mx-1 inline-flex min-w-8 items-center justify-center rounded-md border px-2 py-0.5 font-mono text-base font-bold transition-all",
+              "mx-1 inline-flex min-w-8 items-center justify-center border px-2 py-0.5 font-mono text-base font-bold transition-all",
               !hasSelection &&
                 "border-dashed border-neutral-400 bg-white text-neutral-500 dark:border-neutral-600 dark:bg-neutral-900 dark:text-neutral-400",
               hasSelection &&
@@ -67,7 +67,7 @@ export function PunctuationQuestion({
             {renderSlotChip(selected)}
           </span>
           {isChecked && !isCorrect && (
-            <span className="mr-1 inline-flex min-w-8 items-center justify-center rounded-md border border-emerald-600 bg-emerald-100 px-2 py-0.5 font-mono text-base font-bold text-emerald-900">
+            <span className="mr-1 inline-flex min-w-8 items-center justify-center border border-emerald-600 bg-emerald-100 px-2 py-0.5 font-mono text-base font-bold text-emerald-900">
               {renderSlotChip(question.answer)}
             </span>
           )}
@@ -80,7 +80,7 @@ export function PunctuationQuestion({
             />
           </span>
         </p>
-        <p className="mt-3 text-xs text-slate-500">
+        <p className="mt-3 text-xs text-neutral-500 dark:text-neutral-400">
           Select an option below to preview how the punctuation affects the sentence rhythm.
         </p>
       </div>
@@ -96,7 +96,7 @@ export function PunctuationQuestion({
           const isCorrectOption = opt.value === question.answer;
 
           let stateStyle =
-            "border-neutral-200 bg-white text-neutral-800 hover:border-neutral-400 hover:bg-neutral-50/70 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-200 dark:hover:border-neutral-600 dark:hover:bg-neutral-900";
+            "border-neutral-300/80 bg-transparent text-neutral-800 hover:border-neutral-900 hover:bg-neutral-100/50 dark:border-neutral-800 dark:bg-transparent dark:text-neutral-200 dark:hover:border-neutral-500 dark:hover:bg-neutral-900";
           if (!isChecked && isSelected) {
             stateStyle =
               "border-neutral-900 bg-neutral-50 text-neutral-950 ring-1 ring-neutral-900 dark:border-neutral-200 dark:bg-neutral-900 dark:text-white dark:ring-neutral-200";
@@ -120,7 +120,7 @@ export function PunctuationQuestion({
               disabled={isChecked}
               onClick={() => onSelect(opt.value)}
               className={cn(
-                "flex items-center justify-between gap-2 rounded-lg border px-4 py-3.5 text-left text-sm font-medium transition-all sm:text-base",
+                "flex items-center justify-between gap-2 border px-4 py-3.5 text-left text-sm font-medium transition-all sm:text-base",
                 stateStyle,
                 !isChecked && "cursor-pointer"
               )}

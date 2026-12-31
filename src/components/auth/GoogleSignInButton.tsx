@@ -125,7 +125,7 @@ export function GoogleSignInButton({
           }
         >
           {!scriptReady && (
-            <div className="h-10 w-full animate-pulse rounded-xl border border-slate-200 bg-slate-50" />
+            <div className="h-10 w-full animate-pulse border border-neutral-200 bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-900" />
           )}
         </div>
       </div>
@@ -137,7 +137,7 @@ export function GoogleSignInButton({
       type="button"
       disabled={disabled}
       onClick={handleFallbackOAuth}
-      className="mt-5 flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-2xs transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+      className="mt-5 flex w-full cursor-pointer items-center justify-center gap-2.5 border border-neutral-300 bg-white px-4 py-2.5 font-sans text-sm font-medium text-neutral-800 transition-colors hover:border-neutral-950 hover:text-neutral-950 disabled:cursor-not-allowed disabled:opacity-60 dark:border-neutral-700 dark:bg-[#0d0d0d] dark:text-neutral-200 dark:hover:border-neutral-300 dark:hover:text-white"
     >
       <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
         <path

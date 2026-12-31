@@ -34,7 +34,7 @@ export function SentenceCompletionQuestion({
     <div className="grid gap-6 lg:grid-cols-12">
       {/* Left: Short Reading Passage */}
       <div className="lg:col-span-7">
-        <div className="flex h-full flex-col rounded-xl border border-neutral-200 bg-white p-6 sm:p-7 dark:border-neutral-800 dark:bg-[#141414]">
+        <div className="flex h-full flex-col border border-neutral-300/90 bg-[#fdfcf9] p-6 sm:p-7 dark:border-neutral-800 dark:bg-[#141413]">
           <h3 className="text-lg font-semibold text-neutral-950 sm:text-xl dark:text-white">
             {question.passageTitle}
           </h3>
@@ -69,7 +69,7 @@ export function SentenceCompletionQuestion({
       </div>
 
       {/* Right: Fill-in-the-blank sentence */}
-      <div className="flex flex-col justify-between rounded-xl border border-neutral-200 bg-white p-6 sm:p-7 lg:col-span-5 dark:border-neutral-800 dark:bg-[#141414]">
+      <div className="flex flex-col justify-between border border-neutral-300/90 bg-[#fdfcf9] p-6 sm:p-7 lg:col-span-5 dark:border-neutral-800 dark:bg-[#141413]">
         <div>
           <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase dark:text-neutral-500">
             Complete the sentence below.
@@ -95,7 +95,7 @@ export function SentenceCompletionQuestion({
                 spellCheck={false}
                 aria-label="Fill in the blank"
                 className={cn(
-                  "mx-1 inline-block w-40 rounded-lg border-2 bg-white px-2.5 py-1 font-sans text-sm font-semibold outline-none transition-colors sm:w-44 sm:text-base dark:bg-[#0e0e0e]",
+                  "mx-1 inline-block w-40 border-2 bg-white px-2.5 py-1 font-sans text-sm font-semibold outline-none transition-colors sm:w-44 sm:text-base dark:bg-[#0d0d0d]",
                   !isChecked &&
                     "border-neutral-300 text-neutral-950 focus:border-neutral-900 focus:ring-2 focus:ring-neutral-200 dark:border-neutral-700 dark:text-white dark:focus:border-neutral-200 dark:focus:ring-neutral-800",
                   isChecked &&
@@ -107,7 +107,7 @@ export function SentenceCompletionQuestion({
                 )}
               />
               {isChecked && !isCorrect && (
-                <span className="ml-1 inline-block rounded-lg border border-emerald-500 bg-emerald-100 px-2.5 py-0.5 font-sans text-sm font-semibold text-emerald-900 sm:text-base">
+                <span className="ml-1 inline-block border border-emerald-500 bg-emerald-100 px-2.5 py-0.5 font-sans text-sm font-semibold text-emerald-900 sm:text-base">
                   {question.acceptedAnswers[0]}
                 </span>
               )}

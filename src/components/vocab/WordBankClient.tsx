@@ -166,10 +166,10 @@ export function WordBankClient() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
-      {/* Typographic Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 dark:border-neutral-800">
-        <div className="flex items-center gap-1">
+    <div className="mx-auto max-w-4xl px-4 py-7 sm:px-6">
+      {/* Broadsheet Section Tabs */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-300/90 dark:border-neutral-800">
+        <div className="flex items-center gap-5">
           <button
             type="button"
             onClick={() => {
@@ -177,15 +177,15 @@ export function WordBankClient() {
               setShowAddForm(false);
             }}
             className={cn(
-              "inline-flex cursor-pointer items-center gap-1.5 border-b-2 px-3.5 py-2.5 text-sm font-medium transition-colors",
+              "inline-flex cursor-pointer items-center gap-1.5 border-b-2 pb-2.5 font-sans text-[11px] tracking-[0.12em] uppercase transition-colors",
               tab === "flashcards" && !showAddForm
-                ? "border-neutral-900 text-neutral-950 dark:border-neutral-100 dark:text-white"
-                : "border-transparent text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+                ? "border-neutral-950 font-bold text-neutral-950 dark:border-neutral-100 dark:text-white"
+                : "border-transparent font-medium text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
             )}
           >
             <span>Flashcards</span>
-            <span className="font-sans text-xs text-neutral-400 tabular-nums dark:text-neutral-500">
-              {cards.length}
+            <span className="font-normal text-neutral-400 tabular-nums dark:text-neutral-500">
+              ({cards.length})
             </span>
           </button>
 
@@ -196,10 +196,10 @@ export function WordBankClient() {
               setShowAddForm(false);
             }}
             className={cn(
-              "cursor-pointer border-b-2 px-3.5 py-2.5 text-sm font-medium transition-colors",
+              "cursor-pointer border-b-2 pb-2.5 font-sans text-[11px] tracking-[0.12em] uppercase transition-colors",
               tab === "list" && !showAddForm
-                ? "border-neutral-900 text-neutral-950 dark:border-neutral-100 dark:text-white"
-                : "border-transparent text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+                ? "border-neutral-950 font-bold text-neutral-950 dark:border-neutral-100 dark:text-white"
+                : "border-transparent font-medium text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
             )}
           >
             My Words
@@ -209,10 +209,10 @@ export function WordBankClient() {
             type="button"
             onClick={openNewForm}
             className={cn(
-              "cursor-pointer border-b-2 px-3.5 py-2.5 text-sm font-medium transition-colors",
+              "cursor-pointer border-b-2 pb-2.5 font-sans text-[11px] tracking-[0.12em] uppercase transition-colors",
               showAddForm && !editingCard
-                ? "border-neutral-900 text-neutral-950 dark:border-neutral-100 dark:text-white"
-                : "border-transparent text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+                ? "border-neutral-950 font-bold text-neutral-950 dark:border-neutral-100 dark:text-white"
+                : "border-transparent font-medium text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
             )}
           >
             Add Word
@@ -222,41 +222,40 @@ export function WordBankClient() {
 
       {/* Empty State */}
       {cards.length === 0 && !showAddForm && (
-        <div className="mt-6 rounded-xl border border-dashed border-neutral-300 bg-white p-10 text-center dark:border-neutral-800 dark:bg-[#141414]">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
+        <div className="mt-7 border border-dashed border-neutral-300 bg-[#fdfcf9] p-10 text-center dark:border-neutral-800 dark:bg-[#141413]">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center border border-neutral-300 text-neutral-700 dark:border-neutral-700 dark:text-neutral-300">
             <Bookmark className="h-5 w-5" />
           </div>
-          <h2 className="mt-4 text-base font-semibold text-neutral-950 dark:text-white">
+          <h2 className="mt-4 font-display text-xl font-bold text-neutral-950 dark:text-white">
             Your Word Bank is empty
           </h2>
-          <p className="mx-auto mt-1.5 max-w-md font-sans text-sm text-neutral-500 dark:text-neutral-400">
-            Turn on <strong>Mine words</strong> while practicing and click any
-            unknown word to save a flashcard here.
+          <p className="mx-auto mt-2 max-w-md font-sans text-sm text-neutral-600 dark:text-neutral-400">
+            Click any unknown word while practicing to save a flashcard here.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               href="/practice/reading"
-              className="inline-flex items-center gap-2 rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
+              className="inline-flex items-center gap-2 border border-neutral-950 bg-neutral-950 px-4 py-2 font-sans text-[11px] font-semibold tracking-[0.09em] text-white uppercase hover:bg-neutral-800 dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
             >
-              <BookOpen className="h-4 w-4" />
+              <BookOpen className="h-3.5 w-3.5" />
               <span>Practice Reading</span>
             </Link>
             <button
               type="button"
               onClick={openNewForm}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-700 hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-200 dark:hover:border-neutral-600"
+              className="inline-flex cursor-pointer items-center gap-1.5 border border-neutral-900 bg-transparent px-4 py-2 font-sans text-[11px] font-semibold tracking-[0.09em] text-neutral-950 uppercase hover:bg-neutral-950 hover:text-white dark:border-neutral-300 dark:text-neutral-100 dark:hover:bg-neutral-100 dark:hover:text-neutral-950"
             >
-              <Plus className="h-4 w-4" />
+              <Plus className="h-3.5 w-3.5" />
               <span>Add Custom Card</span>
             </button>
           </div>
         </div>
       )}
 
-      {/* FLASHCARDS TAB (Endless, weakest-first) */}
+      {/* FLASHCARDS TAB (Endless, weakest-first printed index card) */}
       {tab === "flashcards" && !showAddForm && currentCard && (
-        <section className="mt-6">
-          <div className="mb-3 flex items-center justify-between font-sans text-xs font-medium text-neutral-500 dark:text-neutral-400">
+        <section className="mt-7">
+          <div className="mb-3 flex items-center justify-between font-sans text-[11px] font-medium tracking-[0.08em] text-neutral-500 uppercase dark:text-neutral-400">
             <span className="tabular-nums">
               {sessionReviewed > 0 ? `Reviewed: ${sessionReviewed}` : ""}
             </span>
@@ -264,10 +263,10 @@ export function WordBankClient() {
               <button
                 type="button"
                 onClick={() => openEditor(currentCard)}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-700 hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-white"
+                className="inline-flex cursor-pointer items-center gap-1 border border-neutral-300 bg-transparent px-2.5 py-1 text-[11px] font-semibold tracking-[0.08em] text-neutral-700 uppercase transition-colors hover:border-neutral-950 hover:text-neutral-950 dark:border-neutral-700 dark:text-neutral-300 dark:hover:border-neutral-200 dark:hover:text-white"
                 title="Edit card"
               >
-                <Pencil className="h-3.5 w-3.5" />
+                <Pencil className="h-3 w-3" />
                 <span>Edit</span>
               </button>
               <button
@@ -282,7 +281,7 @@ export function WordBankClient() {
                     deleteCard(currentCard.id);
                   }
                 }}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-500 hover:border-rose-300 hover:text-rose-600 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-400 dark:hover:border-rose-800 dark:hover:text-rose-400"
+                className="inline-flex cursor-pointer items-center gap-1 border border-neutral-300 bg-transparent px-2 py-1 text-neutral-500 transition-colors hover:border-rose-400 hover:text-rose-600 dark:border-neutral-700 dark:text-neutral-400 dark:hover:border-rose-700 dark:hover:text-rose-400"
                 title="Delete card"
               >
                 <Trash2 className="h-3.5 w-3.5" />
@@ -290,7 +289,7 @@ export function WordBankClient() {
             </div>
           </div>
 
-          {/* Anki-style Reveal Card */}
+          {/* Printed Index Card */}
           <div
             role="button"
             tabIndex={0}
@@ -301,12 +300,12 @@ export function WordBankClient() {
                 setFlipped((f) => !f);
               }
             }}
-            className="cursor-pointer overflow-hidden rounded-xl border border-neutral-200 bg-white font-sans transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:bg-[#141414] dark:hover:border-neutral-600"
+            className="cursor-pointer border border-neutral-300/90 border-t-2 border-t-neutral-950 bg-[#fdfcf9] font-sans transition-colors hover:border-neutral-500 dark:border-neutral-800 dark:border-t-neutral-100 dark:bg-[#141413] dark:hover:border-neutral-600"
           >
             {/* Locked Top Half: Context Sentence */}
-            <div className="p-6 sm:p-9">
+            <div className="p-6 sm:p-10">
               {currentCard.sourceTitle && (
-                <p className="mb-4 text-xs font-medium text-neutral-400 dark:text-neutral-500">
+                <p className="mb-4 text-[10px] font-semibold tracking-[0.14em] text-neutral-400 uppercase dark:text-neutral-500">
                   {currentCard.sourceTitle}
                 </p>
               )}
@@ -319,7 +318,7 @@ export function WordBankClient() {
                   seg.highlighted ? (
                     <mark
                       key={i}
-                      className="rounded-sm bg-neutral-900 px-1.5 py-0.5 font-semibold text-white dark:bg-neutral-100 dark:text-neutral-950"
+                      className="bg-neutral-950 px-1.5 py-0.5 font-semibold text-white dark:bg-neutral-100 dark:text-neutral-950"
                     >
                       {seg.text}
                     </mark>
@@ -331,28 +330,28 @@ export function WordBankClient() {
             </div>
 
             {/* Fixed-height Bottom Half: Answer Reveal Zone */}
-            <div className="flex min-h-44 flex-col items-center justify-center border-t border-neutral-100 bg-neutral-50/60 px-6 py-6 text-center sm:px-9 dark:border-neutral-800/80 dark:bg-neutral-900/50">
+            <div className="flex min-h-44 flex-col items-center justify-center border-t border-neutral-200/90 bg-[#f5f3ec]/60 px-6 py-6 text-center sm:px-10 dark:border-neutral-800 dark:bg-neutral-900/50">
               {!flipped ? (
-                <p className="text-sm font-medium text-neutral-400 dark:text-neutral-500">
-                  Click card to show answer
+                <p className="font-sans text-[11px] font-semibold tracking-[0.12em] text-neutral-400 uppercase dark:text-neutral-500">
+                  Click card to reveal meaning
                 </p>
               ) : (
                 <div className="w-full">
-                  <div className="inline-flex flex-wrap items-baseline justify-center gap-2">
-                    <h2 className="text-xl font-bold text-neutral-950 sm:text-2xl dark:text-white">
+                  <div className="inline-flex flex-wrap items-baseline justify-center gap-2.5">
+                    <h2 className="font-display text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl dark:text-white">
                       {currentCard.word}
                     </h2>
                     {currentCard.partOfSpeech && (
-                      <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-medium text-neutral-600 italic ring-1 ring-neutral-200 dark:bg-neutral-800 dark:text-neutral-300 dark:ring-neutral-700">
+                      <span className="font-serif text-sm text-neutral-500 italic dark:text-neutral-400">
                         {currentCard.partOfSpeech}
                       </span>
                     )}
                   </div>
-                  <p className="mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-neutral-700 sm:text-base dark:text-neutral-300">
+                  <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-neutral-800 sm:text-base dark:text-neutral-300">
                     {currentCard.meaning}
                   </p>
                   {currentCard.note && (
-                    <p className="mx-auto mt-3 max-w-lg rounded-lg border border-neutral-200 bg-white px-3.5 py-2 text-xs text-neutral-700 sm:text-sm dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-300">
+                    <p className="mx-auto mt-3 max-w-lg border-l-2 border-neutral-400 bg-[#fdfcf9] px-3.5 py-2 text-left text-xs text-neutral-700 sm:text-sm dark:border-neutral-600 dark:bg-[#141413] dark:text-neutral-300">
                       {currentCard.note}
                     </p>
                   )}
@@ -364,25 +363,25 @@ export function WordBankClient() {
           {/* Rating Controls: Bad / Okay / Good */}
           <div className="mt-5 flex min-h-11 items-center justify-center">
             {flipped && (
-              <div className="grid w-full max-w-md grid-cols-3 gap-2.5">
+              <div className="grid w-full max-w-md grid-cols-3 gap-2.5 font-sans">
                 <button
                   type="button"
                   onClick={() => handleRate("bad")}
-                  className="cursor-pointer rounded-lg border border-neutral-200 bg-white py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:border-rose-400 hover:bg-rose-50/70 hover:text-rose-800 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-200 dark:hover:border-rose-700 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
+                  className="cursor-pointer border border-neutral-300 bg-[#fdfcf9] py-2.5 text-[11px] font-semibold tracking-[0.1em] text-neutral-800 uppercase transition-colors hover:border-rose-500 hover:bg-rose-50/70 hover:text-rose-800 dark:border-neutral-700 dark:bg-[#141413] dark:text-neutral-200 dark:hover:border-rose-700 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
                 >
                   Bad
                 </button>
                 <button
                   type="button"
                   onClick={() => handleRate("okay")}
-                  className="cursor-pointer rounded-lg border border-neutral-200 bg-white py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:border-neutral-500 hover:bg-neutral-100 hover:text-neutral-950 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-200 dark:hover:border-neutral-500 dark:hover:bg-neutral-800 dark:hover:text-white"
+                  className="cursor-pointer border border-neutral-300 bg-[#fdfcf9] py-2.5 text-[11px] font-semibold tracking-[0.1em] text-neutral-800 uppercase transition-colors hover:border-neutral-950 hover:bg-neutral-100 hover:text-neutral-950 dark:border-neutral-700 dark:bg-[#141413] dark:text-neutral-200 dark:hover:border-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white"
                 >
                   Okay
                 </button>
                 <button
                   type="button"
                   onClick={() => handleRate("good")}
-                  className="cursor-pointer rounded-lg border border-neutral-200 bg-white py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:border-emerald-500 hover:bg-emerald-50/70 hover:text-emerald-800 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-200 dark:hover:border-emerald-700 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300"
+                  className="cursor-pointer border border-neutral-300 bg-[#fdfcf9] py-2.5 text-[11px] font-semibold tracking-[0.1em] text-neutral-800 uppercase transition-colors hover:border-emerald-600 hover:bg-emerald-50/70 hover:text-emerald-800 dark:border-neutral-700 dark:bg-[#141413] dark:text-neutral-200 dark:hover:border-emerald-700 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300"
                 >
                   Good
                 </button>
@@ -396,10 +395,10 @@ export function WordBankClient() {
       {showAddForm && (
         <form
           onSubmit={handleSubmitForm}
-          className="mt-6 space-y-3.5 rounded-xl border border-neutral-200 bg-white p-5 font-sans sm:p-6 dark:border-neutral-800 dark:bg-[#141414]"
+          className="mt-7 space-y-4 border border-neutral-300/90 border-t-2 border-t-neutral-950 bg-[#fdfcf9] p-6 font-sans sm:p-7 dark:border-neutral-800 dark:border-t-neutral-100 dark:bg-[#141413]"
         >
           <div className="flex items-center justify-between">
-            <h2 className="font-serif text-lg font-semibold text-neutral-950 dark:text-white">
+            <h2 className="font-display text-xl font-bold text-neutral-950 dark:text-white">
               {editingCard ? `Edit "${editingCard.word}"` : "Add New Word"}
             </h2>
             <button
@@ -408,7 +407,7 @@ export function WordBankClient() {
                 setShowAddForm(false);
                 setEditingCard(null);
               }}
-              className="cursor-pointer rounded-lg p-1 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700 dark:hover:bg-neutral-800 dark:hover:text-neutral-200"
+              className="cursor-pointer p-1 text-neutral-400 hover:text-neutral-950 dark:hover:text-neutral-200"
             >
               <X className="h-4 w-4" />
             </button>
@@ -416,7 +415,7 @@ export function WordBankClient() {
 
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-medium text-neutral-600 dark:text-neutral-400">
+              <label className="block text-[11px] font-semibold tracking-[0.08em] text-neutral-600 uppercase dark:text-neutral-400">
                 Unknown Word
               </label>
               <input
@@ -425,11 +424,11 @@ export function WordBankClient() {
                 value={wordInput}
                 onChange={(e) => setWordInput(e.target.value)}
                 placeholder="e.g. precarious"
-                className="mt-1 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-950 outline-none focus:border-neutral-900 dark:border-neutral-700 dark:bg-[#0e0e0e] dark:text-white dark:focus:border-neutral-300"
+                className="mt-1.5 w-full border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-950 outline-none focus:border-neutral-950 dark:border-neutral-700 dark:bg-[#0d0d0d] dark:text-white dark:focus:border-neutral-300"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-neutral-600 dark:text-neutral-400">
+              <label className="block text-[11px] font-semibold tracking-[0.08em] text-neutral-600 uppercase dark:text-neutral-400">
                 Part of speech
               </label>
               <input
@@ -437,13 +436,13 @@ export function WordBankClient() {
                 value={posInput}
                 onChange={(e) => setPosInput(e.target.value)}
                 placeholder="adjective"
-                className="mt-1 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-950 outline-none focus:border-neutral-900 dark:border-neutral-700 dark:bg-[#0e0e0e] dark:text-white dark:focus:border-neutral-300"
+                className="mt-1.5 w-full border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-950 outline-none focus:border-neutral-950 dark:border-neutral-700 dark:bg-[#0d0d0d] dark:text-white dark:focus:border-neutral-300"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-neutral-600 dark:text-neutral-400">
+            <label className="block text-[11px] font-semibold tracking-[0.08em] text-neutral-600 uppercase dark:text-neutral-400">
               Sentence (Card Front)
             </label>
             <textarea
@@ -452,12 +451,12 @@ export function WordBankClient() {
               value={sentenceInput}
               onChange={(e) => setSentenceInput(e.target.value)}
               placeholder="Paste the sentence containing this word…"
-              className="mt-1 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-950 outline-none focus:border-neutral-900 dark:border-neutral-700 dark:bg-[#0e0e0e] dark:text-white dark:focus:border-neutral-300"
+              className="mt-1.5 w-full border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-950 outline-none focus:border-neutral-950 dark:border-neutral-700 dark:bg-[#0d0d0d] dark:text-white dark:focus:border-neutral-300"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-neutral-600 dark:text-neutral-400">
+            <label className="block text-[11px] font-semibold tracking-[0.08em] text-neutral-600 uppercase dark:text-neutral-400">
               Meaning (Card Back)
             </label>
             <textarea
@@ -466,12 +465,12 @@ export function WordBankClient() {
               value={meaningInput}
               onChange={(e) => setMeaningInput(e.target.value)}
               placeholder="Definition or translation…"
-              className="mt-1 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-950 outline-none focus:border-neutral-900 dark:border-neutral-700 dark:bg-[#0e0e0e] dark:text-white dark:focus:border-neutral-300"
+              className="mt-1.5 w-full border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-950 outline-none focus:border-neutral-950 dark:border-neutral-700 dark:bg-[#0d0d0d] dark:text-white dark:focus:border-neutral-300"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-neutral-600 dark:text-neutral-400">
+            <label className="block text-[11px] font-semibold tracking-[0.08em] text-neutral-600 uppercase dark:text-neutral-400">
               Note (optional)
             </label>
             <input
@@ -479,7 +478,7 @@ export function WordBankClient() {
               value={noteInput}
               onChange={(e) => setNoteInput(e.target.value)}
               placeholder="Personal note or translation"
-              className="mt-1 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-950 outline-none focus:border-neutral-900 dark:border-neutral-700 dark:bg-[#0e0e0e] dark:text-white dark:focus:border-neutral-300"
+              className="mt-1.5 w-full border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-950 outline-none focus:border-neutral-950 dark:border-neutral-700 dark:bg-[#0d0d0d] dark:text-white dark:focus:border-neutral-300"
             />
           </div>
 
@@ -490,13 +489,13 @@ export function WordBankClient() {
                 setShowAddForm(false);
                 setEditingCard(null);
               }}
-              className="cursor-pointer rounded-lg border border-neutral-200 px-4 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-50 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-900"
+              className="cursor-pointer border border-neutral-300 px-4 py-2 text-[11px] font-semibold tracking-[0.08em] text-neutral-700 uppercase hover:border-neutral-950 hover:text-neutral-950 dark:border-neutral-700 dark:text-neutral-300 dark:hover:border-neutral-200 dark:hover:text-white"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="cursor-pointer rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
+              className="cursor-pointer border border-neutral-950 bg-neutral-950 px-4 py-2 text-[11px] font-semibold tracking-[0.08em] text-white uppercase hover:bg-neutral-800 dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
             >
               {editingCard ? "Save Changes" : "Add to Word Bank"}
             </button>
@@ -506,7 +505,7 @@ export function WordBankClient() {
 
       {/* LIST TAB (sorted weakest first) */}
       {tab === "list" && !showAddForm && cards.length > 0 && (
-        <section className="mt-6 space-y-4 font-sans">
+        <section className="mt-7 space-y-5 font-sans">
           <div className="relative">
             <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-neutral-400" />
             <input
@@ -514,33 +513,33 @@ export function WordBankClient() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search words, sentences, or meanings…"
-              className="w-full rounded-lg border border-neutral-200 bg-white py-2 pr-3 pl-9 text-sm text-neutral-950 outline-none focus:border-neutral-900 dark:border-neutral-800 dark:bg-[#141414] dark:text-white dark:focus:border-neutral-400"
+              className="w-full border border-neutral-300 bg-[#fdfcf9] py-2 pr-3 pl-9 text-sm text-neutral-950 outline-none focus:border-neutral-950 dark:border-neutral-800 dark:bg-[#141413] dark:text-white dark:focus:border-neutral-400"
             />
           </div>
 
-          <div className="divide-y divide-neutral-100 overflow-hidden rounded-xl border border-neutral-200 bg-white dark:divide-neutral-800/80 dark:border-neutral-800 dark:bg-[#141414]">
+          <div className="divide-y divide-neutral-200/90 border-t-2 border-b border-t-neutral-950 border-b-neutral-200/90 dark:divide-neutral-800 dark:border-t-neutral-100 dark:border-b-neutral-800">
             {filteredList.map((card) => {
               const strengthLabel = getStrengthLabel(card);
               return (
                 <div
                   key={card.id}
-                  className="flex items-start justify-between gap-4 px-5 py-4"
+                  className="flex items-start justify-between gap-4 py-4"
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-baseline gap-2">
-                      <span className="text-base font-semibold text-neutral-950 dark:text-white">
+                      <span className="font-display text-lg font-bold text-neutral-950 dark:text-white">
                         {card.word}
                       </span>
                       {card.partOfSpeech && (
-                        <span className="text-xs text-neutral-400 italic dark:text-neutral-500">
+                        <span className="font-serif text-xs text-neutral-500 italic dark:text-neutral-400">
                           {card.partOfSpeech}
                         </span>
                       )}
-                      <span className="text-[11px] font-medium text-neutral-400 dark:text-neutral-500">
+                      <span className="text-[10px] font-semibold tracking-[0.08em] text-neutral-400 uppercase dark:text-neutral-500">
                         · {strengthLabel}
                       </span>
                     </div>
-                    <p className="mt-1 text-sm text-neutral-700 dark:text-neutral-300">
+                    <p className="mt-1 text-sm text-neutral-800 dark:text-neutral-300">
                       {card.meaning}
                     </p>
                     <p className="mt-1.5 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
@@ -569,7 +568,7 @@ export function WordBankClient() {
                     <button
                       type="button"
                       onClick={() => openEditor(card)}
-                      className="cursor-pointer rounded-lg p-2 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-800 dark:hover:bg-neutral-800 dark:hover:text-neutral-200"
+                      className="cursor-pointer p-2 text-neutral-400 hover:text-neutral-950 dark:hover:text-neutral-100"
                       title="Edit"
                     >
                       <Pencil className="h-4 w-4" />
@@ -581,7 +580,7 @@ export function WordBankClient() {
                           deleteCard(card.id);
                         }
                       }}
-                      className="cursor-pointer rounded-lg p-2 text-neutral-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40 dark:hover:text-rose-400"
+                      className="cursor-pointer p-2 text-neutral-400 hover:text-rose-600 dark:hover:text-rose-400"
                       title="Delete"
                     >
                       <Trash2 className="h-4 w-4" />

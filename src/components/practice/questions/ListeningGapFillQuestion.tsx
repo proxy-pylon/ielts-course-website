@@ -137,7 +137,7 @@ export function ListeningGapFillQuestion({
       />
 
       {/* Compact 1-Row Audio Bar */}
-      <div className="rounded-xl border border-neutral-200 bg-white px-5 py-4 dark:border-neutral-800 dark:bg-[#141414]">
+      <div className="border border-neutral-300/90 bg-[#fdfcf9] px-5 py-4 dark:border-neutral-800 dark:bg-[#141413]">
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -189,7 +189,7 @@ export function ListeningGapFillQuestion({
           <button
             type="button"
             onClick={cycleSpeed}
-            className="shrink-0 cursor-pointer rounded-md border border-neutral-200 px-2 py-1 text-xs font-medium text-neutral-600 tabular-nums transition-colors hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-white"
+            className="shrink-0 cursor-pointer border border-neutral-300 px-2 py-1 text-xs font-medium text-neutral-600 tabular-nums transition-colors hover:border-neutral-900 hover:text-neutral-950 dark:border-neutral-700 dark:text-neutral-300 dark:hover:border-neutral-300 dark:hover:text-white"
             title="Change playback speed"
           >
             {speed}x
@@ -204,7 +204,7 @@ export function ListeningGapFillQuestion({
       </div>
 
       {/* IELTS Form Completion Card */}
-      <div className="rounded-xl border border-neutral-200 bg-white p-6 sm:p-7 dark:border-neutral-800 dark:bg-[#141414]">
+      <div className="border border-neutral-300/90 bg-[#fdfcf9] p-6 sm:p-7 dark:border-neutral-800 dark:bg-[#141413]">
         <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase dark:text-neutral-500">
           {question.prompt}
         </p>
@@ -240,7 +240,7 @@ export function ListeningGapFillQuestion({
                   spellCheck={false}
                   aria-label={question.fieldLabel}
                   className={cn(
-                    "inline-block w-48 rounded-lg border-2 bg-white px-3 py-1.5 text-sm font-semibold tracking-wide outline-none transition-colors sm:w-56 sm:text-base dark:bg-[#0e0e0e]",
+                    "inline-block w-48 border-2 bg-white px-3 py-1.5 text-sm font-semibold tracking-wide outline-none transition-colors sm:w-56 sm:text-base dark:bg-[#0d0d0d]",
                     !isChecked &&
                       "border-neutral-300 text-neutral-950 focus:border-neutral-900 focus:ring-2 focus:ring-neutral-200 dark:border-neutral-700 dark:text-white dark:focus:border-neutral-200 dark:focus:ring-neutral-800",
                     isChecked &&
@@ -252,7 +252,7 @@ export function ListeningGapFillQuestion({
                   )}
                 />
                 {isChecked && !isCorrect && (
-                  <span className="inline-block rounded-lg border border-emerald-500 bg-emerald-100 px-2.5 py-1 text-sm font-semibold tracking-wide text-emerald-900 sm:text-base dark:border-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-200">
+                  <span className="inline-block border border-emerald-500 bg-emerald-100 px-2.5 py-1 text-sm font-semibold tracking-wide text-emerald-900 sm:text-base dark:border-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-200">
                     {question.acceptedAnswers[0]}
                   </span>
                 )}
@@ -287,7 +287,7 @@ export function ListeningGapFillQuestion({
                     spellCheck={false}
                     aria-label={question.fieldLabel || "Fill in the blank"}
                     className={cn(
-                      "mx-1 inline-block w-40 rounded-lg border-2 bg-white px-2.5 py-1 text-sm font-semibold outline-none transition-colors sm:w-44 sm:text-base dark:bg-[#0e0e0e]",
+                      "mx-1 inline-block w-40 border-2 bg-white px-2.5 py-1 text-sm font-semibold outline-none transition-colors sm:w-44 sm:text-base dark:bg-[#0d0d0d]",
                       !isChecked &&
                         "border-neutral-300 text-neutral-950 focus:border-neutral-900 focus:ring-2 focus:ring-neutral-200 dark:border-neutral-700 dark:text-white dark:focus:border-neutral-200 dark:focus:ring-neutral-800",
                       isChecked &&
@@ -299,7 +299,7 @@ export function ListeningGapFillQuestion({
                     )}
                   />
                   {isChecked && !isCorrect && (
-                    <span className="ml-1 inline-block rounded-lg border border-emerald-500 bg-emerald-100 px-2.5 py-0.5 text-sm font-semibold text-emerald-900 sm:text-base dark:border-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-200">
+                    <span className="ml-1 inline-block border border-emerald-500 bg-emerald-100 px-2.5 py-0.5 text-sm font-semibold text-emerald-900 sm:text-base dark:border-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-200">
                       {question.acceptedAnswers[0]}
                     </span>
                   )}
@@ -341,7 +341,7 @@ export function ListeningGapFillQuestion({
 
       {/* Post-Check Audio Transcript */}
       {isChecked && (
-        <div className="rounded-xl border border-neutral-200 bg-white p-6 sm:p-7 dark:border-neutral-800 dark:bg-[#141414]">
+        <div className="border border-neutral-300/90 bg-[#fdfcf9] p-6 sm:p-7 dark:border-neutral-800 dark:bg-[#141413]">
           <p className="border-b border-neutral-100 pb-3 text-xs font-medium tracking-wide text-neutral-400 uppercase dark:border-neutral-800/80 dark:text-neutral-500">
             Audio Transcript
           </p>

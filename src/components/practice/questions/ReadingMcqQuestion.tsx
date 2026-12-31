@@ -34,7 +34,7 @@ export function ReadingMcqQuestion({
     <div className="grid gap-6 lg:grid-cols-12">
       {/* Left: Reading Passage */}
       <div className="lg:col-span-7">
-        <div className="flex h-full flex-col rounded-xl border border-neutral-200 bg-white p-6 sm:p-7 dark:border-neutral-800 dark:bg-[#141414]">
+        <div className="flex h-full flex-col border border-neutral-300/90 bg-[#fdfcf9] p-6 sm:p-7 dark:border-neutral-800 dark:bg-[#141413]">
           <h3 className="text-lg font-semibold text-neutral-950 sm:text-xl dark:text-white">
             {question.passageTitle}
           </h3>
@@ -67,7 +67,7 @@ export function ReadingMcqQuestion({
           </p>
 
           {isChecked && question.evidenceQuote && (
-            <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-xs leading-relaxed text-emerald-900">
+            <div className="mt-4 border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-xs leading-relaxed text-emerald-900 dark:border-emerald-800/70 dark:bg-emerald-950/35 dark:text-emerald-200">
               <span className="font-semibold">Key evidence highlighted:</span>{" "}
               Compare how the writer expresses this point with the paraphrase in
               the correct option.
@@ -77,7 +77,7 @@ export function ReadingMcqQuestion({
       </div>
 
       {/* Right: IELTS Multiple Choice */}
-      <div className="flex flex-col justify-between rounded-xl border border-neutral-200 bg-white p-6 sm:p-7 lg:col-span-5 dark:border-neutral-800 dark:bg-[#141414]">
+      <div className="flex flex-col justify-between border border-neutral-300/90 bg-[#fdfcf9] p-6 sm:p-7 lg:col-span-5 dark:border-neutral-800 dark:bg-[#141413]">
         <div>
           <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase dark:text-neutral-500">
             Choose the correct letter, A, B, C or D.
@@ -97,7 +97,7 @@ export function ReadingMcqQuestion({
               const isCorrectChoice = choice.id === question.answerId;
 
               let stateStyle =
-                "border-neutral-200 bg-white hover:border-neutral-400 hover:bg-neutral-50/70 dark:border-neutral-800 dark:bg-[#141414] dark:hover:border-neutral-600 dark:hover:bg-neutral-900";
+                "border-neutral-300/80 bg-transparent hover:border-neutral-900 hover:bg-neutral-100/50 dark:border-neutral-800 dark:bg-transparent dark:hover:border-neutral-500 dark:hover:bg-neutral-900";
               if (!isChecked && isSelected) {
                 stateStyle =
                   "border-neutral-900 bg-neutral-50 ring-1 ring-neutral-900 dark:border-neutral-200 dark:bg-neutral-900 dark:ring-neutral-200";
@@ -121,7 +121,7 @@ export function ReadingMcqQuestion({
                   disabled={isChecked}
                   onClick={() => onSelect(choice.id)}
                   className={cn(
-                    "flex w-full items-start gap-3 rounded-lg border p-3.5 text-left transition-all",
+                    "flex w-full items-start gap-3 border p-3.5 text-left transition-all",
                     stateStyle,
                     !isChecked && "cursor-pointer"
                   )}

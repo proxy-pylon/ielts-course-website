@@ -19,7 +19,7 @@ export function McqQuestion({
   onSelect,
 }: McqQuestionProps) {
   return (
-    <div className="mx-auto max-w-3xl rounded-xl border border-neutral-200 bg-white p-6 sm:p-8 dark:border-neutral-800 dark:bg-[#141414]">
+    <div className="mx-auto max-w-3xl border border-neutral-300/90 bg-[#fdfcf9] p-6 sm:p-8 dark:border-neutral-800 dark:bg-[#141413]">
       {question.context && (
         <div className="mb-5 border-b border-neutral-100 pb-5 dark:border-neutral-800/80">
           <p className="text-base leading-[1.75] text-neutral-800 sm:text-[17px] dark:text-neutral-200">
@@ -41,7 +41,7 @@ export function McqQuestion({
           const isCorrectChoice = choice.id === question.answerId;
 
           let stateStyle =
-            "border-neutral-200 bg-white hover:border-neutral-400 hover:bg-neutral-50/70 dark:border-neutral-800 dark:bg-[#141414] dark:hover:border-neutral-600 dark:hover:bg-neutral-900";
+            "border-neutral-300/80 bg-transparent hover:border-neutral-900 hover:bg-neutral-100/50 dark:border-neutral-800 dark:bg-transparent dark:hover:border-neutral-500 dark:hover:bg-neutral-900";
           if (!isChecked && isSelected) {
             stateStyle =
               "border-neutral-900 bg-neutral-50 ring-1 ring-neutral-900 dark:border-neutral-200 dark:bg-neutral-900 dark:ring-neutral-200";
@@ -65,7 +65,7 @@ export function McqQuestion({
               disabled={isChecked}
               onClick={() => onSelect(choice.id)}
               className={cn(
-                "flex w-full items-start gap-3.5 rounded-lg border p-4 text-left transition-all",
+                "flex w-full items-start gap-3.5 border p-4 text-left transition-all",
                 stateStyle,
                 !isChecked && "cursor-pointer"
               )}

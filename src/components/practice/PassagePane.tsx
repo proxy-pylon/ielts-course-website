@@ -23,7 +23,7 @@ export function PassagePane({ question, showEvidence }: PassagePaneProps) {
   });
 
   return (
-    <div className="flex h-full flex-col rounded-xl border border-neutral-200 bg-white p-6 sm:p-7 dark:border-neutral-800 dark:bg-[#141414]">
+    <div className="flex h-full flex-col border border-neutral-300/90 bg-[#fdfcf9] p-6 sm:p-7 dark:border-neutral-800 dark:bg-[#141413]">
       <h3 className="text-lg font-semibold text-neutral-950 sm:text-xl dark:text-white">
         {question.passageTitle}
       </h3>
@@ -63,7 +63,7 @@ export function PassagePane({ question, showEvidence }: PassagePaneProps) {
       {showEvidence && question.evidenceQuote && (
         <div
           className={cn(
-            "mt-4 rounded-lg border px-3.5 py-2.5 text-xs leading-relaxed",
+            "mt-4 border px-3.5 py-2.5 text-xs leading-relaxed",
             isNotGiven
               ? "border-amber-200 bg-amber-50/70 text-amber-900 dark:border-amber-800/70 dark:bg-amber-950/35 dark:text-amber-200"
               : "border-emerald-200 bg-emerald-50/70 text-emerald-900 dark:border-emerald-800/70 dark:bg-emerald-950/35 dark:text-emerald-200"
