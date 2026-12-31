@@ -63,44 +63,42 @@ export default function RootLayout({
             <main className="flex-1">{children}</main>
             <footer className="mt-12 bg-[#f9f8f4] pb-8 pt-1 dark:bg-[#0d0d0d]">
               <div className="mx-auto max-w-5xl px-4 sm:px-6">
-                <div className="border-t-2 border-neutral-900 pt-[3px] dark:border-neutral-200">
-                  <div className="border-t border-neutral-300 pt-6 dark:border-neutral-700">
-                    <div className="flex flex-col items-center gap-2.5 text-center">
-                      <p className="font-display text-sm text-neutral-500 italic dark:text-neutral-400">
-                        Your daily dose of IELTS improvement
-                      </p>
-                      <div className="flex items-center justify-center gap-3 font-sans text-[11px] font-medium tracking-[0.12em] text-neutral-500 uppercase dark:text-neutral-400">
-                        <Link
-                          href="/about"
-                          className="transition-colors hover:text-neutral-950 dark:hover:text-neutral-100"
-                        >
-                          About
-                        </Link>
-                        <span
-                          className="text-neutral-300 dark:text-neutral-700"
-                          aria-hidden="true"
-                        >
-                          ·
-                        </span>
-                        <Link
-                          href="/resources"
-                          className="transition-colors hover:text-neutral-950 dark:hover:text-neutral-100"
-                        >
-                          Resources
-                        </Link>
-                        <span
-                          className="text-neutral-300 dark:text-neutral-700"
-                          aria-hidden="true"
-                        >
-                          ·
-                        </span>
-                        <Link
-                          href="/privacy"
-                          className="transition-colors hover:text-neutral-950 dark:hover:text-neutral-100"
-                        >
-                          Privacy Policy
-                        </Link>
-                      </div>
+                <div className="border-t border-neutral-300 pt-6 dark:border-neutral-800">
+                  <div className="flex flex-col items-center gap-2.5 text-center">
+                    <p className="font-display text-sm text-neutral-500 italic dark:text-neutral-400">
+                      Your daily dose of IELTS improvement
+                    </p>
+                    <div className="flex items-center justify-center gap-3 font-sans text-[11px] font-medium tracking-[0.12em] text-neutral-500 uppercase dark:text-neutral-400">
+                      <Link
+                        href="/about"
+                        className="transition-colors hover:text-neutral-950 dark:hover:text-neutral-100"
+                      >
+                        About
+                      </Link>
+                      <span
+                        className="text-neutral-300 dark:text-neutral-700"
+                        aria-hidden="true"
+                      >
+                        ·
+                      </span>
+                      <Link
+                        href="/resources"
+                        className="transition-colors hover:text-neutral-950 dark:hover:text-neutral-100"
+                      >
+                        Resources
+                      </Link>
+                      <span
+                        className="text-neutral-300 dark:text-neutral-700"
+                        aria-hidden="true"
+                      >
+                        ·
+                      </span>
+                      <Link
+                        href="/privacy"
+                        className="transition-colors hover:text-neutral-950 dark:hover:text-neutral-100"
+                      >
+                        Privacy Policy
+                      </Link>
                     </div>
                   </div>
                 </div>

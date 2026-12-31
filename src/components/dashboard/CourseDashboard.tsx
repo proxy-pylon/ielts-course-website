@@ -245,9 +245,9 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
           aria-selected={activeFilter === "all"}
           onClick={() => setActiveFilter("all")}
           className={cn(
-            "shrink-0 cursor-pointer pb-1 font-sans text-[11px] tracking-[0.12em] uppercase transition-colors",
+            "shrink-0 cursor-pointer font-sans text-[11px] tracking-[0.12em] uppercase transition-colors",
             activeFilter === "all"
-              ? "border-b-2 border-neutral-950 font-bold text-neutral-950 dark:border-neutral-100 dark:text-white"
+              ? "font-bold text-neutral-950 dark:text-white"
               : "font-medium text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
           )}
         >
@@ -261,9 +261,9 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
             aria-selected={activeFilter === unit.slug}
             onClick={() => setActiveFilter(unit.slug)}
             className={cn(
-              "inline-flex shrink-0 cursor-pointer items-center gap-1.5 pb-1 font-sans text-[11px] tracking-[0.12em] uppercase transition-colors",
+              "inline-flex shrink-0 cursor-pointer items-center gap-1.5 font-sans text-[11px] tracking-[0.12em] uppercase transition-colors",
               activeFilter === unit.slug
-                ? "border-b-2 border-neutral-950 font-bold text-neutral-950 dark:border-neutral-100 dark:text-white"
+                ? "font-bold text-neutral-950 dark:text-white"
                 : "font-medium text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
             )}
           >

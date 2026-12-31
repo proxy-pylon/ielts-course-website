@@ -111,10 +111,8 @@ export function TopNav() {
             </Link>
           </div>
 
-          {/* Signature Double Broadsheet Rule */}
-          <div className="border-b-2 border-neutral-950 pb-[3px] dark:border-neutral-200">
-            <div className="border-b border-neutral-300 dark:border-neutral-700" />
-          </div>
+          {/* Single Crisp Masthead Rule */}
+          <div className="border-b-2 border-neutral-950 dark:border-neutral-200" />
         </div>
       </header>
     );
