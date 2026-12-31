@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useProgress } from "@/hooks/use-progress";
 import {
   getAccuracyPercent,
@@ -133,28 +133,14 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
                       aria-expanded={tipOpen}
                       onClick={() => setOpenTipKey(tipOpen ? null : rowKey)}
                       className={cn(
-                        "inline-flex cursor-pointer items-center gap-0.5 px-1.5 py-0.5 font-sans text-[10px] font-semibold tracking-[0.08em] uppercase transition-colors",
+                        "cursor-pointer px-1.5 py-0.5 font-sans text-[10px] font-semibold tracking-[0.08em] uppercase transition-colors",
                         tipOpen
                           ? "bg-neutral-950 text-white dark:bg-neutral-100 dark:text-neutral-950"
                           : "text-neutral-400 hover:text-neutral-950 dark:text-neutral-500 dark:hover:text-neutral-100"
                       )}
                     >
-                      <span>Tips</span>
-                      <ChevronDown
-                        className={cn(
-                          "h-2.5 w-2.5 transition-transform",
-                          tipOpen && "rotate-180"
-                        )}
-                      />
+                      Tips
                     </button>
-
-                    <Link
-                      href={`/practice/${lesson.unitSlug}/${lesson.slug}`}
-                      aria-label={`Practice ${lesson.title}`}
-                      className="inline-flex items-center text-neutral-400 transition-all group-hover:translate-x-0.5 group-hover:text-neutral-950 dark:text-neutral-500 dark:group-hover:text-white"
-                    >
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
                   </div>
                 </div>
 
