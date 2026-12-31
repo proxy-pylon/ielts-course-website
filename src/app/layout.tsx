@@ -73,6 +73,18 @@ export default function RootLayout({
                     ·
                   </span>
                   <Link
+                    href="/resources"
+                    className="font-medium text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100"
+                  >
+                    Resources
+                  </Link>
+                  <span
+                    className="text-neutral-300 dark:text-neutral-700"
+                    aria-hidden="true"
+                  >
+                    ·
+                  </span>
+                  <Link
                     href="/privacy"
                     className="font-medium text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100"
                   >

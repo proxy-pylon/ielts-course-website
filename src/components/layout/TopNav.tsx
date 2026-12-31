@@ -79,6 +79,13 @@ export function TopNav() {
               )}
             </Link>
 
+            <Link
+              href="/resources"
+              className={navLinkClass(pathname === "/resources")}
+            >
+              Resources
+            </Link>
+
             {showAdmin && (
               <Link
                 href="/admin"
@@ -178,6 +185,14 @@ export function TopNav() {
                   {vocabCount}
                 </span>
               )}
+            </Link>
+
+            <Link
+              href="/resources"
+              onClick={() => setMobileMenuOpen(false)}
+              className={mobileLinkClass(pathname === "/resources")}
+            >
+              <span>Resources</span>
             </Link>
 
             {showAdmin && (
