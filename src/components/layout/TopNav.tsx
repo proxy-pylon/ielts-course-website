@@ -7,7 +7,6 @@ import { Cloud, CloudOff, GraduationCap, Menu, X } from "lucide-react";
 import { useProgress } from "@/hooks/use-progress";
 import { useVocab } from "@/components/providers/VocabProvider";
 import { isAdminEmail } from "@/lib/auth/admin";
-import { getMissedQuestionIds } from "@/lib/engine/mastery";
 import { ThemeToggle } from "./ThemeToggle";
 import { cn } from "@/lib/utils";
 
@@ -15,8 +14,6 @@ export function TopNav() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const {
-    progress,
-    isLoaded,
     user,
     authLoading,
     syncStatus,
@@ -24,9 +21,6 @@ export function TopNav() {
     signOut,
   } = useProgress();
   const { cards, isLoaded: vocabLoaded } = useVocab();
-  const missedCount = isLoaded
-    ? getMissedQuestionIds(progress.attempts).length
-    : 0;
   const vocabCount = vocabLoaded ? cards.length : 0;
   const showAdmin = isAdminEmail(user?.email);
 
@@ -71,25 +65,6 @@ export function TopNav() {
           <nav className="hidden items-center gap-1 sm:flex">
             <Link href="/" className={navLinkClass(pathname === "/")}>
               Skills
-            </Link>
-
-            <Link
-              href="/practice/all"
-              className={navLinkClass(pathname === "/practice/all")}
-            >
-              Mixed
-            </Link>
-
-            <Link
-              href="/review"
-              className={navLinkClass(pathname === "/review")}
-            >
-              <span>Review</span>
-              {missedCount > 0 && (
-                <span className="font-sans text-xs font-medium text-neutral-400 tabular-nums dark:text-neutral-500">
-                  {missedCount}
-                </span>
-              )}
             </Link>
 
             <Link
@@ -190,27 +165,6 @@ export function TopNav() {
               className={mobileLinkClass(pathname === "/")}
             >
               <span>Skills</span>
-            </Link>
-
-            <Link
-              href="/practice/all"
-              onClick={() => setMobileMenuOpen(false)}
-              className={mobileLinkClass(pathname === "/practice/all")}
-            >
-              <span>Mixed Practice</span>
-            </Link>
-
-            <Link
-              href="/review"
-              onClick={() => setMobileMenuOpen(false)}
-              className={mobileLinkClass(pathname === "/review")}
-            >
-              <span>Review</span>
-              {missedCount > 0 && (
-                <span className="font-sans text-xs font-medium text-neutral-400 tabular-nums dark:text-neutral-500">
-                  {missedCount}
-                </span>
-              )}
             </Link>
 
             <Link
