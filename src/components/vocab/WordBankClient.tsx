@@ -338,11 +338,12 @@ export function WordBankClient() {
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteId(currentCard.id)}
-                        className="inline-flex cursor-pointer items-center text-neutral-400 transition-colors hover:text-rose-600 dark:text-neutral-500 dark:hover:text-rose-400"
+                        className="inline-flex cursor-pointer items-center gap-1 text-neutral-400 transition-colors hover:text-rose-600 dark:text-neutral-500 dark:hover:text-rose-400"
                         title="Delete card"
                         aria-label={`Delete ${currentCard.word}`}
                       >
                         <Trash2 className="h-3 w-3" />
+                        <span>Delete</span>
                       </button>
                     </>
                   )}
