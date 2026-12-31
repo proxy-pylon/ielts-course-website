@@ -410,27 +410,27 @@ export function VocabProvider({ children }: { children: ReactNode }) {
     >
       {children}
 
-      {/* Compact Floating Popover */}
+      {/* Compact Floating Dictionary Popover */}
       {activeRequest && (
         <div
           ref={popoverRef}
           role="dialog"
-          aria-label={`Save ${draftWord} to Word Bank`}
+          aria-label={`Dictionary entry for ${draftWord}`}
           style={popoverStyle}
-          className="fixed z-50 w-80 rounded-xl border border-neutral-200 bg-white p-3.5 font-sans shadow-xl ring-1 ring-black/5 dark:border-neutral-800 dark:bg-[#141414] dark:ring-white/5"
+          className="fixed z-50 w-80 border border-neutral-300 border-t-2 border-t-neutral-950 bg-[#fdfcf9] p-4 font-sans shadow-xl dark:border-neutral-700 dark:border-t-neutral-100 dark:bg-[#141413]"
         >
           <div className="flex items-start justify-between gap-2">
             <div className="flex flex-wrap items-baseline gap-1.5">
-              <span className="text-sm font-bold text-neutral-950 dark:text-white">
+              <span className="font-display text-base font-bold text-neutral-950 dark:text-white">
                 {draftWord}
               </span>
               {draftPos && (
-                <span className="text-[11px] text-neutral-400 italic dark:text-neutral-500">
+                <span className="font-serif text-xs text-neutral-500 italic dark:text-neutral-400">
                   {draftPos}
                 </span>
               )}
               {existingCardId && (
-                <span className="rounded-full bg-neutral-100 px-1.5 py-0.5 text-[10px] font-medium text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">
+                <span className="border border-neutral-300 px-1.5 py-0.5 text-[9px] font-semibold tracking-[0.08em] text-neutral-600 uppercase dark:border-neutral-700 dark:text-neutral-300">
                   Saved
                 </span>
               )}
@@ -438,7 +438,7 @@ export function VocabProvider({ children }: { children: ReactNode }) {
             <button
               type="button"
               onClick={() => setActiveRequest(null)}
-              className="cursor-pointer rounded-md p-0.5 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700 dark:hover:bg-neutral-800 dark:hover:text-neutral-200"
+              className="cursor-pointer p-0.5 text-neutral-400 hover:text-neutral-950 dark:hover:text-neutral-100"
               aria-label="Close"
             >
               <X className="h-3.5 w-3.5" />
@@ -458,11 +458,11 @@ export function VocabProvider({ children }: { children: ReactNode }) {
                 </p>
               )}
 
-              <div className="mt-3 flex items-center justify-between gap-2">
+              <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-neutral-200/80 pt-2.5 dark:border-neutral-800">
                 <button
                   type="button"
                   onClick={() => setEditExpanded(true)}
-                  className="inline-flex cursor-pointer items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white"
+                  className="inline-flex cursor-pointer items-center gap-1 text-[10px] font-semibold tracking-[0.08em] text-neutral-500 uppercase hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
                 >
                   <Pencil className="h-3 w-3" />
                   <span>Edit / Note</span>
@@ -472,9 +472,9 @@ export function VocabProvider({ children }: { children: ReactNode }) {
                   type="button"
                   disabled={lookingUp || !draftMeaning.trim()}
                   onClick={commitSave}
-                  className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-neutral-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
+                  className="inline-flex cursor-pointer items-center gap-1 border border-neutral-950 bg-neutral-950 px-3 py-1 text-[10px] font-semibold tracking-[0.09em] text-white uppercase hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50 dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
                 >
-                  <BookmarkPlus className="h-3.5 w-3.5" />
+                  <BookmarkPlus className="h-3 w-3" />
                   <span>{existingCardId ? "Update" : "Save"}</span>
                 </button>
               </div>
@@ -482,7 +482,7 @@ export function VocabProvider({ children }: { children: ReactNode }) {
           ) : (
             <form onSubmit={handleFormSubmit} className="mt-2.5 space-y-2.5">
               <div>
-                <label className="block text-[11px] font-semibold text-neutral-600 dark:text-neutral-400">
+                <label className="block text-[10px] font-semibold tracking-[0.08em] text-neutral-600 uppercase dark:text-neutral-400">
                   {lookupMissing ? "Meaning (not found — type yours)" : "Meaning"}
                 </label>
                 <textarea
@@ -492,12 +492,12 @@ export function VocabProvider({ children }: { children: ReactNode }) {
                   value={draftMeaning}
                   onChange={(e) => setDraftMeaning(e.target.value)}
                   placeholder="Definition or translation…"
-                  className="mt-1 w-full rounded-lg border border-neutral-300 bg-white px-2.5 py-1.5 text-xs text-neutral-950 outline-none focus:border-neutral-900 dark:border-neutral-700 dark:bg-[#0e0e0e] dark:text-white dark:focus:border-neutral-300"
+                  className="mt-1 w-full border border-neutral-300 bg-white px-2.5 py-1.5 text-xs text-neutral-950 outline-none focus:border-neutral-950 dark:border-neutral-700 dark:bg-[#0d0d0d] dark:text-white dark:focus:border-neutral-300"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-neutral-600 dark:text-neutral-400">
+                <label className="block text-[10px] font-semibold tracking-[0.08em] text-neutral-600 uppercase dark:text-neutral-400">
                   Note (optional)
                 </label>
                 <input
@@ -505,23 +505,23 @@ export function VocabProvider({ children }: { children: ReactNode }) {
                   value={draftNote}
                   onChange={(e) => setDraftNote(e.target.value)}
                   placeholder="Translation or memory cue"
-                  className="mt-1 w-full rounded-lg border border-neutral-300 bg-white px-2.5 py-1.5 text-xs text-neutral-950 outline-none focus:border-neutral-900 dark:border-neutral-700 dark:bg-[#0e0e0e] dark:text-white dark:focus:border-neutral-300"
+                  className="mt-1 w-full border border-neutral-300 bg-white px-2.5 py-1.5 text-xs text-neutral-950 outline-none focus:border-neutral-950 dark:border-neutral-700 dark:bg-[#0d0d0d] dark:text-white dark:focus:border-neutral-300"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-1.5 pt-0.5">
+              <div className="flex items-center justify-end gap-2 pt-0.5">
                 <button
                   type="button"
                   onClick={() => setActiveRequest(null)}
-                  className="cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-500 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800"
+                  className="cursor-pointer px-2 py-1 text-[10px] font-semibold tracking-[0.08em] text-neutral-500 uppercase hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-neutral-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
+                  className="inline-flex cursor-pointer items-center gap-1 border border-neutral-950 bg-neutral-950 px-3 py-1 text-[10px] font-semibold tracking-[0.09em] text-white uppercase hover:bg-neutral-800 dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200"
                 >
-                  <BookmarkPlus className="h-3.5 w-3.5" />
+                  <BookmarkPlus className="h-3 w-3" />
                   <span>{existingCardId ? "Update" : "Save"}</span>
                 </button>
               </div>
@@ -534,9 +534,9 @@ export function VocabProvider({ children }: { children: ReactNode }) {
       {savedToast && (
         <div
           role="status"
-          className="fixed right-4 bottom-6 z-50 flex items-center gap-2 rounded-xl border border-neutral-800 bg-neutral-900 px-3.5 py-2 font-sans text-xs font-medium text-white shadow-lg dark:border-neutral-200 dark:bg-neutral-100 dark:text-neutral-950"
+          className="fixed right-4 bottom-6 z-50 flex items-center gap-2 border border-neutral-950 bg-neutral-950 px-3.5 py-2 font-sans text-xs font-medium text-white shadow-lg dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950"
         >
-          <CheckCircle2 className="h-4 w-4" />
+          <CheckCircle2 className="h-3.5 w-3.5" />
           <span>{savedToast}</span>
         </div>
       )}

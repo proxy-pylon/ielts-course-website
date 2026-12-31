@@ -23,12 +23,12 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="mt-1.5 font-sans text-[11px] font-medium tracking-[0.08em] text-neutral-500 uppercase dark:text-neutral-400">
-          Last updated: December 29, 2026
+          Last updated: December 31, 2026
         </p>
 
         <div className="mt-7 space-y-6 text-[15px] leading-[1.75] text-neutral-800 dark:text-neutral-300 [&_h2]:font-display [&_h2]:text-lg [&_h2]:font-bold [&_h2]:text-neutral-950 dark:[&_h2]:text-white">
           <section>
-            <h2 className="text-base font-bold text-slate-900">
+            <h2>
               1. Practicing Without an Account (Guest Mode)
             </h2>
             <p className="mt-1.5">
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-base font-bold text-slate-900">
+            <h2>
               2. Information We Store When You Sign In
             </h2>
             <p className="mt-1.5">
@@ -69,7 +69,7 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-base font-bold text-slate-900">
+            <h2>
               3. How We Use Your Data
             </h2>
             <p className="mt-1.5">
@@ -81,7 +81,7 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-base font-bold text-slate-900">
+            <h2>
               4. Data Access &amp; Security
             </h2>
             <p className="mt-1.5">
@@ -94,14 +94,15 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-base font-bold text-slate-900">
+            <h2>
               5. Deleting Your Progress or Account
             </h2>
             <ul className="mt-2 list-disc space-y-1 pl-5">
               <li>
                 <strong>Reset practice data:</strong> You can delete all of your
                 saved question attempts and streaks at any time by clicking{" "}
-                <strong>Reset stats</strong> at the bottom of the home page.
+                <strong>Reset</strong> in the stats bar at the top of the home
+                page.
               </li>
               <li>
                 <strong>Delete your account:</strong> To permanently remove your

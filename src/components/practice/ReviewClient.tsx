@@ -15,7 +15,7 @@ export function ReviewClient({ allItems }: ReviewClientProps) {
 
   if (!isLoaded) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-14 text-center text-sm text-slate-500">
+      <div className="mx-auto max-w-3xl px-4 py-14 text-center text-sm text-neutral-500 dark:text-neutral-400">
         Loading review queue…
       </div>
     );

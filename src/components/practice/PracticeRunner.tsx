@@ -6,7 +6,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Award,
-  BookmarkPlus,
+  BookOpen,
   CheckCircle2,
   Flame,
   Lightbulb,
@@ -297,7 +297,7 @@ export function PracticeRunner({
                 ? "text-neutral-900 hover:text-neutral-600 dark:text-neutral-200 dark:hover:text-neutral-400"
                 : "text-neutral-400 hover:text-neutral-800 dark:text-neutral-500 dark:hover:text-neutral-200"
             )}
-            title="Toggle click-to-save words in sentences and passages"
+            title="Toggle click-to-look-up and save words in sentences and passages"
           >
             <span
               className={cn(
@@ -308,8 +308,8 @@ export function PracticeRunner({
               )}
               aria-hidden="true"
             />
-            <BookmarkPlus className="h-3.5 w-3.5" />
-            <span>{miningEnabled ? "Mine: On" : "Mine: Off"}</span>
+            <BookOpen className="h-3.5 w-3.5" />
+            <span>{miningEnabled ? "Dictionary: On" : "Dictionary: Off"}</span>
           </button>
 
           {studyTip && (
