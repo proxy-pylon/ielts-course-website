@@ -12,21 +12,21 @@ export default function PrivacyPage() {
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
       <Link
         href="/"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+        className="inline-flex items-center gap-1.5 font-sans text-[11px] font-semibold tracking-[0.11em] text-neutral-500 uppercase transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
       >
-        <ArrowLeft className="h-4 w-4" />
+        <ArrowLeft className="h-3.5 w-3.5" />
         <span>Back to skills</span>
       </Link>
 
-      <article className="mt-5 rounded-xl border border-neutral-200 bg-white p-7 sm:p-9 dark:border-neutral-800 dark:bg-[#141414]">
-        <h1 className="font-serif text-3xl font-semibold tracking-tight text-neutral-950 dark:text-white">
+      <article className="mt-6 border-t-2 border-neutral-950 pt-6 dark:border-neutral-200">
+        <h1 className="font-display text-3xl font-bold tracking-tight text-neutral-950 sm:text-4xl dark:text-white">
           Privacy Policy
         </h1>
-        <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+        <p className="mt-1.5 font-sans text-[11px] font-medium tracking-[0.08em] text-neutral-500 uppercase dark:text-neutral-400">
           Last updated: December 29, 2026
         </p>
 
-        <div className="mt-6 space-y-6 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300 [&_h2]:text-neutral-950 dark:[&_h2]:text-white">
+        <div className="mt-7 space-y-6 text-[15px] leading-[1.75] text-neutral-800 dark:text-neutral-300 [&_h2]:font-display [&_h2]:text-lg [&_h2]:font-bold [&_h2]:text-neutral-950 dark:[&_h2]:text-white">
           <section>
             <h2 className="text-base font-bold text-slate-900">
               1. Practicing Without an Account (Guest Mode)

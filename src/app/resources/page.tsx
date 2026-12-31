@@ -91,26 +91,26 @@ export default function ResourcesPage() {
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
       <Link
         href="/"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+        className="inline-flex items-center gap-1.5 font-sans text-[11px] font-semibold tracking-[0.11em] text-neutral-500 uppercase transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
       >
-        <ArrowLeft className="h-4 w-4" />
+        <ArrowLeft className="h-3.5 w-3.5" />
         <span>Back to skills</span>
       </Link>
 
-      <header className="mt-5">
-        <h1 className="font-serif text-3xl font-semibold tracking-tight text-neutral-950 dark:text-white">
+      <header className="mt-6 border-t-2 border-neutral-950 pt-6 dark:border-neutral-200">
+        <h1 className="font-display text-3xl font-bold tracking-tight text-neutral-950 sm:text-4xl dark:text-white">
           Resources
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-neutral-600 sm:text-[15px] dark:text-neutral-400">
+        <p className="mt-2.5 text-[15px] leading-relaxed text-neutral-600 dark:text-neutral-400">
           Books I regularly recommend for official practice tests, solid
           grammar, natural vocabulary, and clear academic writing.
         </p>
       </header>
 
-      <div className="mt-7 divide-y divide-neutral-200 rounded-xl border border-neutral-200 bg-white dark:divide-neutral-800 dark:border-neutral-800 dark:bg-[#141414]">
+      <div className="mt-8 divide-y divide-neutral-200/90 border-t border-neutral-300 dark:divide-neutral-800 dark:border-neutral-800">
         {RESOURCES.map((book) => (
-          <article key={book.title} className="p-6 sm:p-7">
-            <h2 className="font-serif text-xl font-semibold tracking-tight text-neutral-950 dark:text-white">
+          <article key={book.title} className="py-6">
+            <h2 className="font-display text-xl font-bold tracking-tight text-neutral-950 sm:text-2xl dark:text-white">
               {book.title}
             </h2>
             {book.subtitle && (
@@ -119,26 +119,26 @@ export default function ResourcesPage() {
               </p>
             )}
 
-            <p className="mt-1 font-sans text-xs text-neutral-500 dark:text-neutral-400">
+            <p className="mt-1 font-sans text-[11px] font-medium tracking-[0.06em] text-neutral-500 uppercase dark:text-neutral-400">
               {book.author}
             </p>
 
-            <p className="mt-3.5 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+            <p className="mt-3.5 text-[15px] leading-[1.75] text-neutral-800 dark:text-neutral-300">
               {book.summary}
             </p>
 
             <div className="mt-4 flex flex-wrap items-center gap-2 pt-1 font-sans">
-              <span className="text-xs text-neutral-400 dark:text-neutral-500">
+              <span className="text-[11px] tracking-[0.08em] text-neutral-400 uppercase dark:text-neutral-500">
                 Practice here:
               </span>
               {book.practiceLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="inline-flex items-center gap-1 rounded-md border border-neutral-200 px-2.5 py-1 text-xs font-medium text-neutral-700 transition-colors hover:border-neutral-900 hover:text-neutral-950 dark:border-neutral-800 dark:text-neutral-300 dark:hover:border-neutral-400 dark:hover:text-white"
+                  className="inline-flex items-center gap-1 border border-neutral-300 px-2.5 py-1 text-[11px] font-semibold tracking-[0.06em] text-neutral-800 uppercase transition-colors hover:border-neutral-950 hover:bg-neutral-950 hover:text-white dark:border-neutral-700 dark:text-neutral-200 dark:hover:border-neutral-200 dark:hover:bg-neutral-100 dark:hover:text-neutral-950"
                 >
                   <span>{link.label}</span>
-                  <ArrowUpRight className="h-3 w-3 text-neutral-400" />
+                  <ArrowUpRight className="h-3 w-3 opacity-60" />
                 </Link>
               ))}
             </div>

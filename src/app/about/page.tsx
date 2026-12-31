@@ -13,18 +13,18 @@ export default function AboutPage() {
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
       <Link
         href="/"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+        className="inline-flex items-center gap-1.5 font-sans text-[11px] font-semibold tracking-[0.11em] text-neutral-500 uppercase transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
       >
-        <ArrowLeft className="h-4 w-4" />
+        <ArrowLeft className="h-3.5 w-3.5" />
         <span>Back to skills</span>
       </Link>
 
-      <article className="mt-5 rounded-xl border border-neutral-200 bg-white p-7 sm:p-9 dark:border-neutral-800 dark:bg-[#141414]">
-        <h1 className="font-serif text-3xl font-semibold tracking-tight text-neutral-950 dark:text-white">
+      <article className="mt-6 border-t-2 border-neutral-950 pt-6 dark:border-neutral-200">
+        <h1 className="font-display text-3xl font-bold tracking-tight text-neutral-950 sm:text-4xl dark:text-white">
           About
         </h1>
 
-        <div className="mt-6 space-y-4 text-sm leading-relaxed text-neutral-700 sm:text-[15px] dark:text-neutral-300">
+        <div className="mt-6 space-y-4 text-[15px] leading-[1.8] text-neutral-800 sm:text-base dark:text-neutral-300">
           <p>Hi!,</p>
 
           <p>
