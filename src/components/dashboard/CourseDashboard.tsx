@@ -76,25 +76,20 @@ export function CourseDashboard({ units, lessons }: CourseDashboardProps) {
         className="border-t-2 border-neutral-950 pt-3 dark:border-neutral-200"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2.5">
-          <div className="flex flex-wrap items-baseline gap-x-2.5">
-            <h2 className="font-sans text-[11px] font-bold tracking-[0.14em] text-neutral-950 uppercase dark:text-neutral-100">
+          <h2 className="font-sans text-[11px] font-bold tracking-[0.14em] text-neutral-950 uppercase dark:text-neutral-100">
+            <Link
+              href={`/practice/${unit.slug}`}
+              className="underline-offset-4 hover:underline"
+            >
               {unit.title}
-            </h2>
-            {stats.answered > 0 && (
-              <span className="font-sans text-[11px] text-neutral-400 tabular-nums dark:text-neutral-500">
-                {stats.answered} solved
-                {stats.accuracy !== null && ` · ${stats.accuracy}%`}
-              </span>
-            )}
-          </div>
-
-          <Link
-            href={`/practice/${unit.slug}`}
-            className="inline-flex items-center gap-1 font-sans text-[11px] font-semibold tracking-[0.08em] text-neutral-700 uppercase underline-offset-4 transition-colors hover:text-neutral-950 hover:underline dark:text-neutral-300 dark:hover:text-white"
-          >
-            <span>Practice all</span>
-            <ArrowRight className="h-3 w-3" />
-          </Link>
+            </Link>
+          </h2>
+          {stats.answered > 0 && (
+            <span className="font-sans text-[11px] text-neutral-400 tabular-nums dark:text-neutral-500">
+              {stats.answered} solved
+              {stats.accuracy !== null && ` · ${stats.accuracy}%`}
+            </span>
+          )}
         </div>
 
         <div className="divide-y divide-neutral-200/90 border-t border-neutral-200/90 dark:divide-neutral-800 dark:border-neutral-800">
