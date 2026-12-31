@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
+  ArrowLeft,
   Bookmark,
   BookOpen,
   Pencil,
@@ -167,6 +168,14 @@ export function WordBankClient() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-7 sm:px-6">
+      <Link
+        href="/"
+        className="mb-5 inline-flex items-center gap-1.5 font-sans text-[11px] font-semibold tracking-[0.11em] text-neutral-500 uppercase transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" />
+        <span>Back to skills</span>
+      </Link>
+
       {/* Broadsheet Section Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-300/90 dark:border-neutral-800">
         <div className="flex items-center gap-5">
